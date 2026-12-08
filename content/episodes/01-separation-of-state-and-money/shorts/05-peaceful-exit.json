@@ -1,0 +1,114 @@
+{
+  "id": "05-peaceful-exit",
+  "episode": "01-separation-of-state-and-money",
+  "locale": "en",
+  "series": "FREEDOM TECHNOLOGY",
+  "title": "Money as a Human Right",
+  "hook": "In stable democracies, banking feels boring. For four billion people living under authoritarianism, neutral money is a lifeline.",
+  "bridge": "human-rights",
+  "cta": {
+    "headline": "Freedom Technology",
+    "subline": "Read The Second Enlightenment — link in description"
+  },
+  "social": {
+    "youtubeTitle": "A Peaceful Exit: Why Neutral Money Is a Human Right",
+    "description": "Over 4 billion people live under authoritarian governments where bank accounts can be frozen overnight. Here is why permissionless money matters far beyond Western investing. Full essay: [LINK_TO_ESSAY]",
+    "hashtags": ["#HumanRights", "#FreedomTech", "#Bitcoin", "#Economics", "#Liberty"]
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "title-card",
+      "narration": "If you live in a stable democracy, money feels invisible. Tap a card, move on. For most of humanity, it isn't that simple.",
+      "durationSec": 7.5,
+      "accent": "ivory",
+      "visual": {
+        "kicker": "FREEDOM TECHNOLOGY",
+        "headline": "A Peaceful Exit",
+        "subtitle": "Why neutral money is a global human rights issue."
+      }
+    },
+    {
+      "id": "global-reality",
+      "type": "stat-reveal",
+      "narration": "Over four billion people live under authoritarian regimes, and hundreds of millions face double- or triple-digit inflation that wipes out life savings in years.",
+      "durationSec": 9.0,
+      "accent": "crimson",
+      "visual": {
+        "kicker": "THE GLOBAL REALITY",
+        "value": "4B+",
+        "unit": "PEOPLE",
+        "label": "Live under authoritarian governments",
+        "sublabel": "Where accounts can be frozen and currencies collapse"
+      }
+    },
+    {
+      "id": "udhr-quote",
+      "type": "quote-moment",
+      "narration": "Article 17 of the Universal Declaration of Human Rights is simple: no one shall be arbitrarily deprived of their property.",
+      "durationSec": 7.5,
+      "accent": "gold",
+      "visual": {
+        "quote": "No one shall be arbitrarily deprived of his property.",
+        "author": "United Nations",
+        "year": "1948",
+        "context": "Universal Declaration of Human Rights, Article 17"
+      }
+    },
+    {
+      "id": "control-vs-freedom",
+      "type": "split-compare",
+      "narration": "When state and money are fused, journalists get debanked overnight and fleeing families face capital controls. A neutral network changes that balance of power.",
+      "durationSec": 9.0,
+      "accent": "emerald",
+      "visual": {
+        "heading": "When Money Is Political",
+        "left": {
+          "label": "Controlled Rails",
+          "badge": "VULNERABLE",
+          "points": [
+            "Frozen bank accounts",
+            "Strict border controls",
+            "Runaway local inflation"
+          ],
+          "tone": "crimson"
+        },
+        "right": {
+          "label": "Open Monetary Network",
+          "badge": "NEUTRAL",
+          "points": [
+            "Same rules for everyone",
+            "Portable across borders",
+            "No central kill switch"
+          ],
+          "tone": "emerald"
+        }
+      }
+    },
+    {
+      "id": "neutral-network",
+      "type": "diagram-flow",
+      "narration": "Bitcoin is not a violent revolution. It is a peaceful exit—giving a nurse in Lagos and a saver in Zurich the exact same rules.",
+      "durationSec": 8.5,
+      "accent": "emerald",
+      "visual": {
+        "heading": "Equal Rules Everywhere",
+        "mode": "centralized-vs-p2p",
+        "caption": "No ID gatekeeper. No border checkpoint.",
+        "nodes": ["Frozen & Censored", "Open & Permissionless"]
+      }
+    },
+    {
+      "id": "cta",
+      "type": "call-to-action",
+      "narration": "You don't need to love crypto culture to care about human freedom. Read the full essay in the description.",
+      "durationSec": 7.0,
+      "accent": "gold",
+      "visual": {
+        "headline": "Freedom Technology",
+        "subline": "Read The Second Enlightenment — link in description",
+        "thesisTag": "SEPARATION OF STATE & MONEY"
+      }
+    }
+  ]
+}

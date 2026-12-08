@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Rendered videos & stills
+out/
+
+# Generated TTS audio assets & local timing manifests (regenerated via `npm run voice`)
+public/audio/
+*.timing.json
+
+# Environment variables
+.env
+.env.local
+
+# OS & temporary artifacts
+.DS_Store
+*.aiff
+*.log

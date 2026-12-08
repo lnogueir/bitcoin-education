@@ -1,0 +1,147 @@
+{
+  "id": "02-seven-properties",
+  "episode": "02-the-debt-snowball-and-bitcoin",
+  "locale": "en",
+  "series": "THE INVESTOR THESIS",
+  "title": "7 Properties That Make Bitcoin Different",
+  "hook": "Beachfront property can be hit by a hurricane. A tech stock can crash overnight over a CEO scandal. Every scarce asset has tradeoffs.",
+  "bridge": "investor-thesis",
+  "cta": {
+    "headline": "Now Weigh the Risks",
+    "subline": "Part 3: Bitcoin's 4 honest cons — link in description"
+  },
+  "social": {
+    "youtubeTitle": "Beachfront Property vs Tech Stocks vs Bitcoin (7 Properties)",
+    "description": "Every scarce asset has tradeoffs—from illiquid real estate and hurricane risk to tech-stock CEO scandals. Here are the 7 unique properties that make Bitcoin a distinct asset class. Full essay: [LINK_TO_ESSAY]",
+    "hashtags": ["#Investing", "#Bitcoin", "#RealEstate", "#Stocks", "#Economics"]
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "title-card",
+      "narration": "To protect against currency dilution, people buy scarce assets. But every single asset carries its own hidden tradeoffs.",
+      "durationSec": 6.5,
+      "accent": "gold",
+      "visual": {
+        "kicker": "COMPARING SCARCE ASSETS",
+        "headline": "Why Bitcoin Is Different",
+        "subtitle": "7 unique properties — with zero hype."
+      }
+    },
+    {
+      "id": "property-vs-stocks",
+      "type": "split-compare",
+      "narration": "Beachfront property is scarce, but you can't sell a hallway on Sunday night, and hurricanes hit. Tech stocks grow, but competitors—or a CEO scandal—can wreck them.",
+      "durationSec": 9.0,
+      "accent": "ivory",
+      "visual": {
+        "heading": "Traditional Asset Tradeoffs",
+        "left": {
+          "label": "Beachfront Property",
+          "badge": "ILLIQUID",
+          "points": [
+            "Scarce & desirable",
+            "Can't sell 5% on Sunday",
+            "Property taxes & hurricanes"
+          ],
+          "tone": "gold"
+        },
+        "right": {
+          "label": "Tech Stocks",
+          "badge": "ISSUER RISK",
+          "points": [
+            "Cash flow & growth",
+            "Competitor disruption",
+            "CEO scandal risk"
+          ],
+          "tone": "muted"
+        }
+      }
+    },
+    {
+      "id": "asset-matrix",
+      "type": "diagram-flow",
+      "narration": "Bitcoin is simply another asset to consider—distinct because of seven rare properties combined in one open network.",
+      "durationSec": 8.0,
+      "accent": "emerald",
+      "visual": {
+        "heading": "The Scarce Asset Matrix",
+        "mode": "asset-matrix",
+        "caption": "Comparing portability, divisibility, scarcity, and issuer risk.",
+        "nodes": ["24/7", "Divisible", "21M Cap", "Bearer"]
+      }
+    },
+    {
+      "id": "liquidity-scarcity",
+      "type": "split-compare",
+      "narration": "First, it's a permissionless bearer asset. Second, it trades twenty-four seven globally—even at three a.m. Saturday. Third, it's divisible into tiny chunks. Fourth, strictly capped at twenty-one million.",
+      "durationSec": 11.0,
+      "accent": "emerald",
+      "visual": {
+        "heading": "Properties 1 to 4",
+        "left": {
+          "label": "Access & Flow",
+          "badge": "BORDERLESS",
+          "points": [
+            "1. Permissionless bearer asset",
+            "2. 24/7 global liquidity (3am Sat)",
+            "3. Fungible & finely divisible"
+          ],
+          "tone": "emerald"
+        },
+        "right": {
+          "label": "Hard Math",
+          "badge": "FIXED SUPPLY",
+          "points": [
+            "4. Absolute 21M hard cap",
+            "Auditable by anyone",
+            "Zero dilution by decree"
+          ],
+          "tone": "gold"
+        }
+      }
+    },
+    {
+      "id": "sovereign-properties",
+      "type": "split-compare",
+      "narration": "Fifth, asymmetric upside while few truly understand it. Sixth, a leaderless commodity with no CEO to commit fraud. Seventh, nearly impossible to confiscate—you can store it in your head.",
+      "durationSec": 11.0,
+      "accent": "gold",
+      "visual": {
+        "heading": "Properties 5 to 7",
+        "left": {
+          "label": "Neutral Commodity",
+          "badge": "NO CEO",
+          "points": [
+            "5. Asymmetric early adoption",
+            "6. Commodity, not a security",
+            "No issuer to defraud or censor"
+          ],
+          "tone": "gold"
+        },
+        "right": {
+          "label": "Self-Sovereignty",
+          "badge": "PORTABLE",
+          "points": [
+            "7. Hardest asset to confiscate",
+            "Secured by a 12-word phrase",
+            "Portable in your own memory"
+          ],
+          "tone": "emerald"
+        }
+      }
+    },
+    {
+      "id": "cta",
+      "type": "call-to-action",
+      "narration": "Sounds great—so what's the catch? Follow for Part Three, where we lay out Bitcoin's four real risks honestly.",
+      "durationSec": 6.5,
+      "accent": "crimson",
+      "visual": {
+        "headline": "Now Weigh the Risks",
+        "subline": "Part 3: Bitcoin's 4 honest cons — link in description",
+        "thesisTag": "DEBT SNOWBALL SERIES"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+name: CI Validation
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: |
+          rm -f package-lock.json
+          npm install --no-audit --no-fund --registry=https://registry.npmjs.org/ || {
+            tail -n 80 /home/runner/.npm/_logs/*.log 2>/dev/null || true
+            exit 1
+          }
+
+      - name: Sync shorts registry
+        run: npm run sync
+
+      - name: Validate content scripts
+        run: npm run validate
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Run unit tests
+        run: npm test

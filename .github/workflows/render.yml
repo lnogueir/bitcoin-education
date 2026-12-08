@@ -1,0 +1,180 @@
+name: Render Shorts
+
+on:
+  workflow_dispatch:
+    inputs:
+      short:
+        description: 'Short ID (e.g. "01-debt-snowball") or "all"'
+        required: true
+        type: string
+        default: "all"
+      format:
+        description: "Output aspect ratio"
+        required: true
+        type: choice
+        default: "9:16"
+        options:
+          - "9:16"
+          - "16:9"
+      provider:
+        description: "Voiceover TTS provider"
+        required: true
+        type: choice
+        default: "auto"
+        options:
+          - "auto"
+          - "edge-tts"
+          - "openai"
+          - "elevenlabs"
+      voice:
+        description: "Optional voice name / ID override"
+        required: false
+        type: string
+        default: ""
+      include_thumbnails:
+        description: "Also render PNG cover thumbnails"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install Node dependencies
+        run: |
+          rm -f package-lock.json
+          npm install --no-audit --no-fund --registry=https://registry.npmjs.org/ || {
+            tail -n 80 /home/runner/.npm/_logs/*.log 2>/dev/null || true
+            exit 1
+          }
+
+      - name: Install ffmpeg, Unicode fonts, Chromium libs, and edge-tts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg \
+            python3-venv \
+            fonts-noto-core \
+            fonts-dejavu-core \
+            fonts-liberation \
+            libnss3 \
+            libgbm1 \
+            libxkbcommon0 \
+            libdrm2
+          python3 -m venv "$RUNNER_TEMP/venv-tts"
+          "$RUNNER_TEMP/venv-tts/bin/pip" install --no-cache-dir --upgrade pip
+          "$RUNNER_TEMP/venv-tts/bin/pip" install --no-cache-dir "edge-tts>=7.0,<8"
+          echo "$RUNNER_TEMP/venv-tts/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/venv-tts/bin/edge-tts" --version
+          ffprobe -version | head -n 1
+
+      - name: Sync registry, validate content, typecheck, and run tests
+        run: |
+          npm run sync
+          npm run validate
+          npm run typecheck
+          npm test
+
+      - name: Normalize target input and artifact suffix
+        id: meta
+        env:
+          SHORT_TARGET: ${{ inputs.short }}
+        run: |
+          trimmed="$(printf '%s' "$SHORT_TARGET" | tr '\r\n' '  ' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+          if [ -z "$trimmed" ]; then
+            trimmed="all"
+          fi
+          suffix="$(printf '%s' "$trimmed" | tr -cs 'a-zA-Z0-9._-' '-' | sed 's/^-//;s/-$//' | cut -c1-60)"
+          if [ -z "$suffix" ]; then
+            suffix="shorts"
+          fi
+          safe_summary="$(printf '%s' "$trimmed" | tr -cd 'a-zA-Z0-9._/-')"
+          if [ -z "$safe_summary" ]; then
+            safe_summary="all"
+          fi
+          echo "target=$trimmed" >> "$GITHUB_OUTPUT"
+          echo "suffix=$suffix" >> "$GITHUB_OUTPUT"
+          echo "safe_summary=$safe_summary" >> "$GITHUB_OUTPUT"
+
+      - name: Generate voiceover audio and timing manifests
+        env:
+          SHORT_TARGET: ${{ steps.meta.outputs.target }}
+          TTS_PROVIDER: ${{ inputs.provider }}
+          TTS_VOICE: ${{ inputs.voice }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          args=()
+          if [ "$SHORT_TARGET" = "all" ]; then
+            args+=(--all)
+          else
+            args+=(--short "$SHORT_TARGET")
+          fi
+          args+=(--provider "$TTS_PROVIDER" --force)
+          if [ -n "$TTS_VOICE" ]; then
+            args+=(--voice "$TTS_VOICE")
+          fi
+          npm run voice -- "${args[@]}"
+
+      - name: Render videos with Remotion
+        env:
+          SHORT_TARGET: ${{ steps.meta.outputs.target }}
+          VIDEO_FORMAT: ${{ inputs.format }}
+          INCLUDE_THUMBS: ${{ inputs.include_thumbnails }}
+        run: |
+          args=()
+          if [ "$SHORT_TARGET" = "all" ]; then
+            args+=(--all)
+          else
+            args+=(--short "$SHORT_TARGET")
+          fi
+          args+=(--format "$VIDEO_FORMAT")
+          if [ "$INCLUDE_THUMBS" = "true" ]; then
+            args+=(--thumb)
+          fi
+          npm run render -- "${args[@]}"
+
+      - name: Write render summary
+        env:
+          SAFE_TARGET: ${{ steps.meta.outputs.safe_summary }}
+          VIDEO_FORMAT: ${{ inputs.format }}
+          TTS_PROVIDER: ${{ inputs.provider }}
+        run: |
+          {
+            echo "## Rendered Shorts Summary"
+            echo ""
+            echo "- **Target:** \`$SAFE_TARGET\`"
+            echo "- **Format:** \`$VIDEO_FORMAT\`"
+            echo "- **TTS Provider:** \`$TTS_PROVIDER\`"
+            echo ""
+            echo "| Output File | Size |"
+            echo "| --- | ---: |"
+            if [ -d out ]; then
+              while IFS= read -r -d '' file; do
+                size="$(du -h "$file" | cut -f1)"
+                echo "| \`$file\` | $size |"
+              done < <(find out -type f -print0 | sort -z)
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload rendered artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-shorts-${{ steps.meta.outputs.suffix }}-${{ github.run_number }}
+          path: out/**
+          retention-days: 30
+          if-no-files-found: error

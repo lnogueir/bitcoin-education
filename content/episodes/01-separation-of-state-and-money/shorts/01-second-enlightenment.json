@@ -1,0 +1,133 @@
+{
+  "id": "01-second-enlightenment",
+  "episode": "01-separation-of-state-and-money",
+  "locale": "en",
+  "series": "THE SECOND ENLIGHTENMENT",
+  "title": "The Separation of State and Money",
+  "hook": "In 1689, the Enlightenment began separating church and state. Four centuries later, one monopoly was still untouched: money.",
+  "bridge": "history-philosophy",
+  "cta": {
+    "headline": "Rules Without Rulers",
+    "subline": "Read the full Second Enlightenment essay — link in description"
+  },
+  "social": {
+    "youtubeTitle": "1689 Separated Church & State. 2009 Separated State & Money.",
+    "description": "The Enlightenment broke monopolies over faith and information, but left the state's monopoly on money untouched. Explore the calm historical thesis behind Bitcoin—zero hype, zero jargon. Full essay: [LINK_TO_ESSAY]",
+    "hashtags": ["#Bitcoin", "#History", "#Economics", "#Philosophy", "#Enlightenment"]
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "title-card",
+      "narration": "For most of history, one throne controlled three things: your faith, your books, and your money. Questioning any of them meant treason.",
+      "durationSec": 7.5,
+      "accent": "gold",
+      "visual": {
+        "kicker": "THE UNFINISHED ENLIGHTENMENT",
+        "headline": "Church. Press. Money.",
+        "subtitle": "One monopoly survived the Enlightenment intact."
+      }
+    },
+    {
+      "id": "enlightenment-arc",
+      "type": "timeline",
+      "narration": "Slowly, humanity learned to limit unchecked power. In 1450, the printing press freed information. In 1689, John Locke argued to separate church and state. Yet money stayed fused to government.",
+      "durationSec": 11.5,
+      "accent": "ivory",
+      "visual": {
+        "heading": "Breaking Three Monopolies",
+        "items": [
+          {
+            "year": "1450",
+            "title": "Printing Press",
+            "detail": "Information freed from gatekeepers"
+          },
+          {
+            "year": "1689",
+            "title": "Enlightenment",
+            "detail": "Church separated from state"
+          },
+          {
+            "year": "1971",
+            "title": "Pure Fiat Era",
+            "detail": "Money unanchored from gold"
+          },
+          {
+            "year": "2009",
+            "title": "Bitcoin",
+            "detail": "State separated from money",
+            "highlight": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "hayek-quote",
+      "type": "quote-moment",
+      "narration": "Economist Friedrich Hayek warned in 1984 that we would never have sound money again until we took it out of political hands.",
+      "durationSec": 7.5,
+      "accent": "gold",
+      "visual": {
+        "quote": "We shall never have a good money again before we take the thing out of the hands of government.",
+        "author": "Friedrich Hayek",
+        "year": "1984",
+        "context": "Nobel Laureate in Economics"
+      }
+    },
+    {
+      "id": "architecture-shift",
+      "type": "diagram-flow",
+      "narration": "In 2009, Bitcoin introduced a neutral network run by open math instead of central committees. No single ruler can print more or freeze your savings.",
+      "durationSec": 8.5,
+      "accent": "emerald",
+      "visual": {
+        "heading": "From Rulers to Open Rules",
+        "mode": "centralized-vs-p2p",
+        "caption": "No central gatekeeper. Anyone can verify.",
+        "nodes": ["Central Gatekeepers", "Peer-to-Peer Bitcoin"]
+      }
+    },
+    {
+      "id": "two-eras",
+      "type": "split-compare",
+      "narration": "The Enlightenment didn't abolish government. It drew healthy boundaries around power. First belief. Then speech. Now money.",
+      "durationSec": 8.0,
+      "accent": "gold",
+      "visual": {
+        "heading": "Healthy Boundaries",
+        "left": {
+          "label": "State Money",
+          "badge": "DISCRETION",
+          "points": [
+            "Supply expands by decree",
+            "Accounts can be frozen",
+            "Trust the committee"
+          ],
+          "tone": "crimson"
+        },
+        "right": {
+          "label": "Bitcoin",
+          "badge": "OPEN RULES",
+          "points": [
+            "Fixed 21M hard cap",
+            "Permissionless access",
+            "Verify the math"
+          ],
+          "tone": "emerald"
+        }
+      }
+    },
+    {
+      "id": "cta",
+      "type": "call-to-action",
+      "narration": "Forget the crypto hype. Ask the deeper question: what happens when money follows rules, not rulers? Follow for the full series.",
+      "durationSec": 7.0,
+      "accent": "gold",
+      "visual": {
+        "headline": "Rules Without Rulers",
+        "subline": "Read the full Second Enlightenment essay — link in description",
+        "thesisTag": "SEPARATION OF STATE & MONEY"
+      }
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "id": "03-silent-tax",
+  "episode": "01-separation-of-state-and-money",
+  "locale": "en",
+  "series": "EVERYDAY ECONOMICS",
+  "title": "The Silent Tax on Your Time",
+  "hook": "Why does working harder today feel like running faster on a treadmill that keeps speeding up?",
+  "bridge": "everyday-economics",
+  "cta": {
+    "headline": "Protect Your Time",
+    "subline": "Read the full essay — link in description"
+  },
+  "social": {
+    "youtubeTitle": "The Silent Tax: Why Working Harder Feels Like Falling Behind",
+    "description": "Since 1971, even the US dollar has lost over 85% of its purchasing power—and inflation never hits everyone equally. Here is why money was supposed to be a fixed measuring stick. Full essay: [LINK_TO_ESSAY]",
+    "hashtags": ["#Inflation", "#Economics", "#PersonalFinance", "#Bitcoin", "#PurchasingPower"]
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "title-card",
+      "narration": "Why could one income support a family fifty years ago, while two incomes today still feel stretched thin? Part of the answer hides inside money itself.",
+      "durationSec": 7.5,
+      "accent": "crimson",
+      "visual": {
+        "kicker": "EVERYDAY ECONOMICS",
+        "headline": "The Silent Tax",
+        "subtitle": "Why working harder still feels like falling behind."
+      }
+    },
+    {
+      "id": "purchasing-power",
+      "type": "stat-reveal",
+      "narration": "Since 1971, the US dollar—the world's strongest currency—has lost over 85 percent of its purchasing power. One dollar buys roughly thirteen cents of what it did.",
+      "durationSec": 9.0,
+      "accent": "crimson",
+      "visual": {
+        "kicker": "US DOLLAR PURCHASING POWER",
+        "value": "-85%",
+        "unit": "SINCE 1971",
+        "label": "Purchasing power quietly erased",
+        "sublabel": "Even in the world's reserve currency",
+        "comparison": {
+          "fromLabel": "1971 Dollar",
+          "fromValue": 100,
+          "toLabel": "Today",
+          "toValue": 13,
+          "unit": "¢"
+        }
+      }
+    },
+    {
+      "id": "keynes-quote",
+      "type": "quote-moment",
+      "narration": "Even John Maynard Keynes noted in 1919 that continuous inflation lets governments quietly confiscate citizens' wealth without passing a tax bill.",
+      "durationSec": 8.5,
+      "accent": "gold",
+      "visual": {
+        "quote": "By a continuing process of inflation, governments can confiscate, secretly and unobserved, an important part of the wealth of their citizens.",
+        "author": "John Maynard Keynes",
+        "year": "1919",
+        "context": "The Economic Consequences of the Peace"
+      }
+    },
+    {
+      "id": "cantillon-effect",
+      "type": "split-compare",
+      "narration": "Worse, new money never spreads evenly. Asset owners receive it first. Wage earners and savers absorb higher groceries and rent last.",
+      "durationSec": 9.5,
+      "accent": "gold",
+      "visual": {
+        "heading": "Who Pays the Silent Tax?",
+        "left": {
+          "label": "Asset Holders",
+          "badge": "FIRST IN LINE",
+          "points": [
+            "Own stocks & real estate",
+            "Asset prices rise early",
+            "Hedged against dilution"
+          ],
+          "tone": "gold"
+        },
+        "right": {
+          "label": "Wage Earners",
+          "badge": "LAST IN LINE",
+          "points": [
+            "Save in cash",
+            "Pay higher rent & food",
+            "Forced into market risk"
+          ],
+          "tone": "crimson"
+        }
+      }
+    },
+    {
+      "id": "fixed-measuring-stick",
+      "type": "stat-reveal",
+      "narration": "Imagine building a bridge if an inch shrank every year. Bitcoin proposes a fixed measuring stick: twenty-one million coins, never diluted by policy.",
+      "durationSec": 8.5,
+      "accent": "emerald",
+      "visual": {
+        "kicker": "A FIXED MEASURING STICK",
+        "value": "21M",
+        "unit": "HARD CAP",
+        "label": "Maximum bitcoin that can ever exist",
+        "sublabel": "Transparent supply schedule audited by anyone"
+      }
+    },
+    {
+      "id": "cta",
+      "type": "call-to-action",
+      "narration": "Money should store your time, not leak it. Read our jargon-free guide to sound money in the description.",
+      "durationSec": 7.0,
+      "accent": "gold",
+      "visual": {
+        "headline": "Protect Your Time",
+        "subline": "Read the full essay — link in description",
+        "thesisTag": "SEPARATION OF STATE & MONEY"
+      }
+    }
+  ]
+}

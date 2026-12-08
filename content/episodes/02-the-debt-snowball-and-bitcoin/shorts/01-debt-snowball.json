@@ -1,0 +1,113 @@
+{
+  "id": "01-debt-snowball",
+  "episode": "02-the-debt-snowball-and-bitcoin",
+  "locale": "en",
+  "series": "THE INVESTOR THESIS",
+  "title": "The Debt Snowball & The Water Bottle Rule",
+  "hook": "When a government's debt grows faster than its economy, math leaves only one political exit—and your savings pay the price.",
+  "bridge": "investor-thesis",
+  "cta": {
+    "headline": "Understand the Tradeoffs",
+    "subline": "Part 2: Comparing scarce assets — link in description"
+  },
+  "social": {
+    "youtubeTitle": "The Debt Snowball & The 100 Water Bottles Rule",
+    "description": "US interest payments now exceed education spending—and cutting healthcare or Social Security is politically impossible. Here is how the debt snowball leads to dilution, explained with 100 bottles of water. Full essay: [LINK_TO_ESSAY]",
+    "hashtags": ["#Economics", "#NationalDebt", "#Inflation", "#Investing", "#Bitcoin"]
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "title-card",
+      "narration": "Government debt is now growing faster than GDP. Once it starts rolling downhill, it behaves like a snowball that won't stop.",
+      "durationSec": 7.0,
+      "accent": "crimson",
+      "visual": {
+        "kicker": "THE INVESTOR THESIS",
+        "headline": "The Debt Snowball",
+        "subtitle": "Why dilution becomes a mathematical inevitability."
+      }
+    },
+    {
+      "id": "interest-vs-education",
+      "type": "stat-reveal",
+      "narration": "More debt means higher interest payments. Today, the United States spends more just paying interest on its debt than it spends on education.",
+      "durationSec": 8.5,
+      "accent": "crimson",
+      "visual": {
+        "kicker": "US FEDERAL BUDGET REALITY",
+        "value": "Interest > Education",
+        "label": "Debt service now eclipses federal education spending",
+        "sublabel": "Squeezing tax revenue left for infrastructure and services"
+      }
+    },
+    {
+      "id": "snowball-loop",
+      "type": "diagram-flow",
+      "narration": "Cutting healthcare or social security would be a political disaster. So when taxes run short, governments with their own currency issue more of it.",
+      "durationSec": 9.5,
+      "accent": "crimson",
+      "visual": {
+        "heading": "The Fiscal Trap",
+        "mode": "debt-snowball",
+        "caption": "Rising interest crowds out taxes — pushing governments toward new money.",
+        "nodes": ["Debt", "Interest", "Deficits", "Print", "Dilution"]
+      }
+    },
+    {
+      "id": "water-bottles",
+      "type": "diagram-flow",
+      "narration": "Think of it simply. If only one hundred bottles of water existed on Earth, each would be priceless. Create one hundred billion, and each bottle becomes cheap.",
+      "durationSec": 9.5,
+      "accent": "gold",
+      "visual": {
+        "heading": "The Water Bottle Rule",
+        "mode": "scarcity-bottles",
+        "caption": "100 bottles = priceless. 100 billion bottles = diluted.",
+        "nodes": ["100 Billion Bottles (Diluted)", "100 Bottles / 21M Cap"]
+      }
+    },
+    {
+      "id": "cash-vs-scarce",
+      "type": "split-compare",
+      "narration": "That is dilution. People who notice it stop hoarding melting cash and move into scarce assets—real estate, equities, gold, or Bitcoin.",
+      "durationSec": 8.5,
+      "accent": "emerald",
+      "visual": {
+        "heading": "How Savers Respond",
+        "left": {
+          "label": "Holding Cash",
+          "badge": "EXPANDING",
+          "points": [
+            "Supply grows to fund deficits",
+            "Purchasing power slowly melts",
+            "Guaranteed long-term drag"
+          ],
+          "tone": "crimson"
+        },
+        "right": {
+          "label": "Scarce Assets",
+          "badge": "LIMITED",
+          "points": [
+            "Real estate & equities",
+            "Gold & hard commodities",
+            "Bitcoin (21M hard cap)"
+          ],
+          "tone": "emerald"
+        }
+      }
+    },
+    {
+      "id": "cta",
+      "type": "call-to-action",
+      "narration": "Every scarce asset has pros and cons. Follow for Part Two, where we compare beachfront property, tech stocks, and Bitcoin.",
+      "durationSec": 7.0,
+      "accent": "gold",
+      "visual": {
+        "headline": "Understand the Tradeoffs",
+        "subline": "Part 2: Comparing scarce assets — link in description",
+        "thesisTag": "DEBT SNOWBALL SERIES"
+      }
+    }
+  ]
+}

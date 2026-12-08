@@ -1,0 +1,144 @@
+{
+  "id": "03-honest-cons",
+  "episode": "02-the-debt-snowball-and-bitcoin",
+  "locale": "en",
+  "series": "THE INVESTOR THESIS",
+  "title": "4 Real Risks of Bitcoin (Honest Cons)",
+  "hook": "If someone explains Bitcoin without mentioning its flaws, they are selling you something. Here are four real risks every investor should weigh.",
+  "bridge": "investor-thesis",
+  "cta": {
+    "headline": "Think Independently",
+    "subline": "Read the full Debt Snowball essay — link in description"
+  },
+  "social": {
+    "youtubeTitle": "4 Real Risks of Bitcoin Every Investor Should Weigh Honestly",
+    "description": "Volatility, an 18-year Lindy track record, regulatory uncertainty, and zero cash flow. An intellectually honest look at Bitcoin's real downsides—zero hype. Full essay: [LINK_TO_ESSAY]",
+    "hashtags": ["#Bitcoin", "#Investing", "#RiskManagement", "#PersonalFinance", "#Economics"]
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "title-card",
+      "narration": "Anyone who pitches Bitcoin as risk-free isn't being honest with you. Before owning a single satoshi, weigh these four real drawbacks.",
+      "durationSec": 7.0,
+      "accent": "crimson",
+      "visual": {
+        "kicker": "INTELLECTUAL HONESTY",
+        "headline": "4 Real Risks of Bitcoin",
+        "subtitle": "Every scarce asset carries real tradeoffs."
+      }
+    },
+    {
+      "id": "con-volatility",
+      "type": "stat-reveal",
+      "narration": "Risk one: severe volatility. Because Bitcoin's supply is rigidly fixed, every swing in global demand hits the price directly—causing painful fifty-percent drawdowns.",
+      "durationSec": 8.5,
+      "accent": "crimson",
+      "visual": {
+        "kicker": "CON #1 — VOLATILITY",
+        "value": "±50%",
+        "unit": "CYCLE SWINGS",
+        "label": "Fixed supply absorbs every shift in demand",
+        "sublabel": "Poor fit for short-term cash you need soon"
+      }
+    },
+    {
+      "id": "con-lindy",
+      "type": "timeline",
+      "narration": "Risk two: youth. Under the Lindy Effect, survival predicts longevity. Gold has five thousand years of trust; Bitcoin has roughly eighteen.",
+      "durationSec": 9.0,
+      "accent": "ivory",
+      "visual": {
+        "heading": "CON #2 — The Lindy Effect",
+        "items": [
+          {
+            "year": "~3000 BCE",
+            "title": "Gold",
+            "detail": "5,000+ years as a store of value"
+          },
+          {
+            "year": "1602",
+            "title": "Public Equities",
+            "detail": "400+ years of stock markets"
+          },
+          {
+            "year": "2009",
+            "title": "Bitcoin",
+            "detail": "Only ~18 years of live history",
+            "highlight": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "cons-3-and-4",
+      "type": "split-compare",
+      "narration": "Risk three: regulatory uncertainty—governments can tax, restrict exchanges, or slow adoption. Risk four: zero cash flow. Unlike a business or rental home, Bitcoin produces no income unless you lend it and take extra risk.",
+      "durationSec": 12.0,
+      "accent": "gold",
+      "visual": {
+        "heading": "Cons #3 & #4",
+        "left": {
+          "label": "Policy Risk",
+          "badge": "UNCERTAIN",
+          "points": [
+            "3. Shifting tax & legal rules",
+            "Restrictions on bank ramps",
+            "Governments guard control"
+          ],
+          "tone": "crimson"
+        },
+        "right": {
+          "label": "Zero Yield",
+          "badge": "NON-PRODUCTIVE",
+          "points": [
+            "4. Produces no cash flow",
+            "No dividends or rent",
+            "Lending adds custody risk"
+          ],
+          "tone": "muted"
+        }
+      }
+    },
+    {
+      "id": "weighing-tradeoffs",
+      "type": "split-compare",
+      "narration": "Bitcoin isn't magic. It's simply one distinct asset profile—worth understanding calmly alongside stocks, property, and gold.",
+      "durationSec": 8.0,
+      "accent": "emerald",
+      "visual": {
+        "heading": "Every Asset Has a Profile",
+        "left": {
+          "label": "Structural Risks",
+          "badge": "MARKET & AGE",
+          "points": [
+            "Violent price volatility",
+            "Short ~18-year track record"
+          ],
+          "tone": "crimson"
+        },
+        "right": {
+          "label": "Practical Risks",
+          "badge": "POLICY & YIELD",
+          "points": [
+            "Uncertain regulation & taxes",
+            "No native cash flow"
+          ],
+          "tone": "muted"
+        }
+      }
+    },
+    {
+      "id": "cta",
+      "type": "call-to-action",
+      "narration": "Calm education beats hype every time. Read our full Debt Snowball and Bitcoin breakdown in the description.",
+      "durationSec": 7.0,
+      "accent": "gold",
+      "visual": {
+        "headline": "Think Independently",
+        "subline": "Read the full Debt Snowball essay — link in description",
+        "thesisTag": "DEBT SNOWBALL SERIES"
+      }
+    }
+  ]
+}

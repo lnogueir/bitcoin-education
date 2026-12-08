@@ -1,0 +1,128 @@
+{
+  "id": "02-printing-press-of-money",
+  "episode": "01-separation-of-state-and-money",
+  "locale": "en",
+  "series": "THE SECOND ENLIGHTENMENT",
+  "title": "The Printing Press of Money",
+  "hook": "In 1440, copying a book required a royal gatekeeper. Gutenberg didn't argue with gatekeepers—he changed the architecture.",
+  "bridge": "history-philosophy",
+  "cta": {
+    "headline": "Architecture Changes History",
+    "subline": "Explore the full essay in the description"
+  },
+  "social": {
+    "youtubeTitle": "Why Bitcoin Is the Printing Press of Money",
+    "description": "Gutenberg didn't persuade monarchs to allow free speech—movable type made censorship impractical. Here is why Bitcoin applies the exact same architectural shift to money. Full essay: [LINK_TO_ESSAY]",
+    "hashtags": ["#Bitcoin", "#History", "#PrintingPress", "#Economics", "#Technology"]
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "title-card",
+      "narration": "Before 1450, copying a single book took months by hand. Whoever controlled the scribes controlled what entire nations were allowed to think.",
+      "durationSec": 7.5,
+      "accent": "gold",
+      "visual": {
+        "kicker": "ARCHITECTURE OVER PERMISSION",
+        "headline": "The Printing Press of Money",
+        "subtitle": "How technology breaks monopolies without violence."
+      }
+    },
+    {
+      "id": "gutenberg-to-bitcoin",
+      "type": "timeline",
+      "narration": "Johannes Gutenberg didn't beg kings to allow free speech. His movable-type press made censorship impractical, unlocking modern science, literacy, and democracy.",
+      "durationSec": 9.0,
+      "accent": "ivory",
+      "visual": {
+        "heading": "When Gatekeepers Disappear",
+        "items": [
+          {
+            "year": "1450",
+            "title": "Movable Type",
+            "detail": "Permissionless books & science"
+          },
+          {
+            "year": "1990s",
+            "title": "Open Internet",
+            "detail": "Permissionless global publishing"
+          },
+          {
+            "year": "2009",
+            "title": "Bitcoin Protocol",
+            "detail": "Permissionless digital scarcity",
+            "highlight": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "books-vs-money",
+      "type": "split-compare",
+      "narration": "Money today sits where books sat in 1440. Every digital dollar moves through layers of banks and payment processors that can block, reverse, or dilute it.",
+      "durationSec": 9.0,
+      "accent": "gold",
+      "visual": {
+        "heading": "Two Monopolies, One Pattern",
+        "left": {
+          "label": "Pre-1450 Books",
+          "badge": "GATEKEPT",
+          "points": [
+            "Copied only by scribes",
+            "Censored by monarchs",
+            "Trust the institution"
+          ],
+          "tone": "muted"
+        },
+        "right": {
+          "label": "Modern Banking",
+          "badge": "GATEKEPT",
+          "points": [
+            "Issued by central banks",
+            "Frozen by intermediaries",
+            "Trust the ledger"
+          ],
+          "tone": "crimson"
+        }
+      }
+    },
+    {
+      "id": "satoshi-quote",
+      "type": "quote-moment",
+      "narration": "In 2009, Satoshi Nakamoto put it plainly: the root problem with conventional currency is all the trust required to make it work.",
+      "durationSec": 8.0,
+      "accent": "gold",
+      "visual": {
+        "quote": "The root problem with conventional currency is all the trust that's required to make it work.",
+        "author": "Satoshi Nakamoto",
+        "year": "2009",
+        "context": "P2P Foundation Announcement"
+      }
+    },
+    {
+      "id": "open-verification",
+      "type": "diagram-flow",
+      "narration": "Bitcoin replaced trusted gatekeepers with an open peer-to-peer ledger. Anyone with an ordinary computer can verify the 21 million supply cap in minutes.",
+      "durationSec": 9.0,
+      "accent": "emerald",
+      "visual": {
+        "heading": "Permissionless Verification",
+        "mode": "centralized-vs-p2p",
+        "caption": "Open code replaces closed ledgers.",
+        "nodes": ["Monetary Monopoly", "Open Verification"]
+      }
+    },
+    {
+      "id": "cta",
+      "type": "call-to-action",
+      "narration": "The printing press freed knowledge. Bitcoin frees the measuring stick of human labor. Subscribe for calm, jargon-free monetary history.",
+      "durationSec": 7.0,
+      "accent": "gold",
+      "visual": {
+        "headline": "Architecture Changes History",
+        "subline": "Explore the full essay in the description",
+        "thesisTag": "SEPARATION OF STATE & MONEY"
+      }
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "id": "04-rome-to-1971",
+  "episode": "01-separation-of-state-and-money",
+  "locale": "en",
+  "series": "MONETARY HISTORY",
+  "title": "Every Empire Debases Its Money",
+  "hook": "From the Roman Empire to August 15, 1971, governments have repeated the exact same monetary shortcut for two thousand years.",
+  "bridge": "history-philosophy",
+  "cta": {
+    "headline": "Incentives Drive History",
+    "subline": "Read the full essay — link in description"
+  },
+  "social": {
+    "youtubeTitle": "From the Roman Denarius to 1971: Why Empires Debase Money",
+    "description": "Rome shaved the silver denarius from 95% purity down below 5%. In 1971, the entire world severed money from gold. Here is why rules without rulers matter. Full essay: [LINK_TO_ESSAY]",
+    "hashtags": ["#History", "#RomanEmpire", "#Economics", "#Bitcoin", "#1971"]
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "title-card",
+      "narration": "Raising taxes starts riots. Diluting the currency is quiet. That single temptation has shaped two thousand years of monetary history.",
+      "durationSec": 7.5,
+      "accent": "gold",
+      "visual": {
+        "kicker": "2,000 YEARS OF HISTORY",
+        "headline": "From Rome to 1971",
+        "subtitle": "Why empires always dilute their money."
+      }
+    },
+    {
+      "id": "roman-denarius",
+      "type": "stat-reveal",
+      "narration": "Under Emperor Augustus, the Roman silver denarius was ninety-five percent pure silver. To pay for wars and subsidies, later emperors shaved it down below five percent.",
+      "durationSec": 9.0,
+      "accent": "crimson",
+      "visual": {
+        "kicker": "ROMAN SILVER DENARIUS",
+        "value": "95% → <5%",
+        "unit": "SILVER PURITY",
+        "label": "Debased over three centuries",
+        "sublabel": "Replaced by copper with a thin silver wash",
+        "comparison": {
+          "fromLabel": "Augustus (27 BCE)",
+          "fromValue": 95,
+          "toLabel": "Late 3rd Century",
+          "toValue": 4,
+          "unit": "%"
+        }
+      }
+    },
+    {
+      "id": "historical-pattern",
+      "type": "timeline",
+      "narration": "The same script played out from Song Dynasty paper bills to 1920s Germany. Then on August 15, 1971, President Nixon severed the US dollar from gold.",
+      "durationSec": 9.5,
+      "accent": "ivory",
+      "visual": {
+        "heading": "History's Repeating Script",
+        "items": [
+          {
+            "year": "27 BCE",
+            "title": "Roman Denarius",
+            "detail": "95% pure silver standard"
+          },
+          {
+            "year": "270 CE",
+            "title": "Imperial Collapse",
+            "detail": "Under 5% silver; trade fractures"
+          },
+          {
+            "year": "1944",
+            "title": "Bretton Woods",
+            "detail": "Dollar pegged to gold at $35/oz"
+          },
+          {
+            "year": "1971",
+            "title": "Gold Window Closed",
+            "detail": "Entire world shifts to unbacked fiat",
+            "highlight": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "anchored-vs-unanchored",
+      "type": "split-compare",
+      "narration": "For the first time in history, every major currency on Earth lost its physical anchor simultaneously—leaving supply up to committees.",
+      "durationSec": 8.5,
+      "accent": "gold",
+      "visual": {
+        "heading": "The 1971 Turning Point",
+        "left": {
+          "label": "Before 1971",
+          "badge": "ANCHORED",
+          "points": [
+            "Gold constrained deficits",
+            "Physical scarcity brake",
+            "Slower supply growth"
+          ],
+          "tone": "gold"
+        },
+        "right": {
+          "label": "After 1971",
+          "badge": "UNANCHORED",
+          "points": [
+            "Zero physical ceiling",
+            "Debt & money expand freely",
+            "Purchasing power erodes"
+          ],
+          "tone": "crimson"
+        }
+      }
+    },
+    {
+      "id": "genesis-block",
+      "type": "quote-moment",
+      "narration": "In 2009, Bitcoin's very first block embedded a newspaper headline about bank bailouts—signaling an opt-in currency whose supply no empire can shave.",
+      "durationSec": 8.5,
+      "accent": "emerald",
+      "visual": {
+        "quote": "The Times 03/Jan/2009 Chancellor on brink of second bailout for banks",
+        "author": "Satoshi Nakamoto",
+        "year": "2009",
+        "context": "Embedded inside Bitcoin Block #0"
+      }
+    },
+    {
+      "id": "cta",
+      "type": "call-to-action",
+      "narration": "History doesn't repeat by accident—it repeats by incentive. Follow for Episode Two on the modern debt snowball.",
+      "durationSec": 7.0,
+      "accent": "gold",
+      "visual": {
+        "headline": "Incentives Drive History",
+        "subline": "Read the full essay — link in description",
+        "thesisTag": "SEPARATION OF STATE & MONEY"
+      }
+    }
+  ]
+}
