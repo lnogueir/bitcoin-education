@@ -2,145 +2,239 @@
   "id": "02-seven-properties",
   "episode": "02-the-debt-snowball-and-bitcoin",
   "locale": "en",
-  "series": "THE INVESTOR THESIS",
-  "title": "7 Properties That Make Bitcoin Different",
-  "hook": "Beachfront property can be hit by a hurricane. A tech stock can crash overnight over a CEO scandal. Every scarce asset has tradeoffs.",
+  "series": "PLAIN MONEY",
+  "title": "Beach House vs. Tech Stock vs. Bitcoin",
+  "hook": "A beach house is scarce until a hurricane hits. Here are the 7 simple traits that make Bitcoin different.",
   "bridge": "investor-thesis",
   "cta": {
-    "headline": "Now Weigh the Risks",
-    "subline": "Part 3: Bitcoin's 4 honest cons — link in description"
+    "headline": "Now Hear the 4 Risks",
+    "subline": "Follow Plain Money — Part 3 is completely honest"
   },
   "social": {
-    "youtubeTitle": "Beachfront Property vs Tech Stocks vs Bitcoin (7 Properties)",
-    "description": "Every scarce asset has tradeoffs—from illiquid real estate and hurricane risk to tech-stock CEO scandals. Here are the 7 unique properties that make Bitcoin a distinct asset class. Full essay: [LINK_TO_ESSAY]",
-    "hashtags": ["#Investing", "#Bitcoin", "#RealEstate", "#Stocks", "#Economics"]
+    "youtubeTitle": "Beach House vs. Tech Stock vs. Bitcoin (7 Simple Traits)",
+    "description": "You can't sell 1% of a beach house on Sunday night, and tech stocks face rivals or CEO scandals. Plain Money walks through the 7 simple traits that set Bitcoin apart—with zero hype.",
+    "hashtags": ["#PlainMoney", "#Investing", "#RealEstate", "#Stocks", "#Bitcoin"]
   },
   "scenes": [
     {
       "id": "hook",
-      "type": "title-card",
-      "narration": "To protect against currency dilution, people buy scarce assets. But every single asset carries its own hidden tradeoffs.",
-      "durationSec": 6.5,
-      "accent": "gold",
+      "type": "punch-beat",
+      "narration": "A beach house is scarce until a hurricane hits.",
+      "durationSec": 3.0,
+      "canvas": "alert",
+      "accent": "ivory",
+      "sfx": "pop",
       "visual": {
-        "kicker": "COMPARING SCARCE ASSETS",
-        "headline": "Why Bitcoin Is Different",
-        "subtitle": "7 unique properties — with zero hype."
+        "icon": "flame",
+        "kicker": "SCARCE ASSET #1",
+        "headline": "Hurricanes Hit Beach Houses",
+        "highlightWord": "Hurricanes",
+        "subtext": "Plus yearly property taxes"
+      }
+    },
+    {
+      "id": "house-catch",
+      "type": "punch-beat",
+      "narration": "You also can't sell one percent on Sunday night.",
+      "durationSec": 3.1,
+      "canvas": "light",
+      "accent": "crimson",
+      "sfx": "tick",
+      "visual": {
+        "icon": "clock",
+        "kicker": "HARD TO SELL FAST",
+        "headline": "Can't Sell 1% Sunday",
+        "highlightWord": "1%",
+        "subtext": "Real estate takes months to sell"
       }
     },
     {
       "id": "property-vs-stocks",
       "type": "split-compare",
-      "narration": "Beachfront property is scarce, but you can't sell a hallway on Sunday night, and hurricanes hit. Tech stocks grow, but competitors—or a CEO scandal—can wreck them.",
-      "durationSec": 9.0,
-      "accent": "ivory",
+      "narration": "Tech stocks grow fast, until rivals or CEO scandals hit.",
+      "durationSec": 3.5,
+      "canvas": "deep",
+      "accent": "gold",
+      "sfx": "whoosh",
       "visual": {
-        "heading": "Traditional Asset Tradeoffs",
+        "heading": "Every Asset Has a Catch",
         "left": {
-          "label": "Beachfront Property",
-          "badge": "ILLIQUID",
+          "label": "Beach House",
+          "badge": "STUCK IN PLACE",
           "points": [
-            "Scarce & desirable",
-            "Can't sell 5% on Sunday",
-            "Property taxes & hurricanes"
+            "Hurricanes & repairs",
+            "Yearly property taxes",
+            "Months to sell"
           ],
           "tone": "gold"
         },
         "right": {
-          "label": "Tech Stocks",
-          "badge": "ISSUER RISK",
+          "label": "Tech Stock",
+          "badge": "COMPANY RISK",
           "points": [
-            "Cash flow & growth",
-            "Competitor disruption",
-            "CEO scandal risk"
+            "New rivals appear",
+            "CEO scandals hit hard",
+            "Markets close weekends"
           ],
-          "tone": "muted"
+          "tone": "crimson"
         }
       }
     },
     {
       "id": "asset-matrix",
       "type": "diagram-flow",
-      "narration": "Bitcoin is simply another asset to consider—distinct because of seven rare properties combined in one open network.",
-      "durationSec": 8.0,
+      "narration": "Bitcoin stands out by mixing seven rare traits together.",
+      "durationSec": 3.1,
+      "canvas": "light",
       "accent": "emerald",
+      "sfx": "whoosh",
       "visual": {
-        "heading": "The Scarce Asset Matrix",
+        "heading": "How Bitcoin Compares",
         "mode": "asset-matrix",
-        "caption": "Comparing portability, divisibility, scarcity, and issuer risk.",
-        "nodes": ["24/7", "Divisible", "21M Cap", "Bearer"]
+        "caption": "Seven rare traits combined in one open network",
+        "nodes": ["24/7", "Split It", "Fixed Cap", "No Bank"]
       }
     },
     {
-      "id": "liquidity-scarcity",
-      "type": "split-compare",
-      "narration": "First, it's a permissionless bearer asset. Second, it trades twenty-four seven globally—even at three a.m. Saturday. Third, it's divisible into tiny chunks. Fourth, strictly capped at twenty-one million.",
-      "durationSec": 11.0,
+      "id": "trait-1",
+      "type": "punch-beat",
+      "narration": "One: you hold it yourself, no bank needed.",
+      "durationSec": 2.8,
+      "canvas": "pop",
+      "accent": "ivory",
+      "sfx": "pop",
+      "visual": {
+        "icon": "lock",
+        "kicker": "TRAIT #1",
+        "headline": "Own It Yourself",
+        "highlightWord": "Yourself",
+        "subtext": "No bank permission needed"
+      }
+    },
+    {
+      "id": "trait-2",
+      "type": "punch-beat",
+      "narration": "Two: it trades worldwide, even at 3 AM Saturday.",
+      "durationSec": 3.1,
+      "canvas": "deep",
       "accent": "emerald",
+      "sfx": "tick",
       "visual": {
-        "heading": "Properties 1 to 4",
-        "left": {
-          "label": "Access & Flow",
-          "badge": "BORDERLESS",
-          "points": [
-            "1. Permissionless bearer asset",
-            "2. 24/7 global liquidity (3am Sat)",
-            "3. Fungible & finely divisible"
-          ],
-          "tone": "emerald"
-        },
-        "right": {
-          "label": "Hard Math",
-          "badge": "FIXED SUPPLY",
-          "points": [
-            "4. Absolute 21M hard cap",
-            "Auditable by anyone",
-            "Zero dilution by decree"
-          ],
-          "tone": "gold"
-        }
+        "icon": "globe",
+        "kicker": "TRAIT #2",
+        "headline": "Open 3 AM Saturday",
+        "highlightWord": "3 AM",
+        "subtext": "Global market that never closes"
       }
     },
     {
-      "id": "sovereign-properties",
-      "type": "split-compare",
-      "narration": "Fifth, asymmetric upside while few truly understand it. Sixth, a leaderless commodity with no CEO to commit fraud. Seventh, nearly impossible to confiscate—you can store it in your head.",
-      "durationSec": 11.0,
-      "accent": "gold",
+      "id": "trait-3",
+      "type": "punch-beat",
+      "narration": "Three: buy or sell just one tiny slice.",
+      "durationSec": 2.8,
+      "canvas": "light",
+      "accent": "cobalt",
+      "sfx": "pop",
       "visual": {
-        "heading": "Properties 5 to 7",
-        "left": {
-          "label": "Neutral Commodity",
-          "badge": "NO CEO",
-          "points": [
-            "5. Asymmetric early adoption",
-            "6. Commodity, not a security",
-            "No issuer to defraud or censor"
-          ],
-          "tone": "gold"
-        },
-        "right": {
-          "label": "Self-Sovereignty",
-          "badge": "PORTABLE",
-          "points": [
-            "7. Hardest asset to confiscate",
-            "Secured by a 12-word phrase",
-            "Portable in your own memory"
-          ],
-          "tone": "emerald"
-        }
+        "icon": "bolt",
+        "kicker": "TRAIT #3",
+        "headline": "Sell Any Tiny Piece",
+        "highlightWord": "Tiny",
+        "subtext": "Five dollars or five million"
+      }
+    },
+    {
+      "id": "trait-4",
+      "type": "stat-reveal",
+      "narration": "Four: only 21 million coins will ever be made.",
+      "durationSec": 3.1,
+      "canvas": "pop",
+      "accent": "ivory",
+      "sfx": "pop",
+      "visual": {
+        "kicker": "TRAIT #4",
+        "value": "21M",
+        "unit": "EVER MADE",
+        "label": "Strict supply limit built in math",
+        "sublabel": "Can never be watered down"
+      }
+    },
+    {
+      "id": "trait-5",
+      "type": "punch-beat",
+      "narration": "Five: it's still early. Most people barely understand it.",
+      "durationSec": 3.1,
+      "canvas": "deep",
+      "accent": "gold",
+      "sfx": "tick",
+      "visual": {
+        "icon": "clock",
+        "kicker": "TRAIT #5",
+        "headline": "Still Very Early",
+        "highlightWord": "Early",
+        "subtext": "Tiny next to gold and homes"
+      }
+    },
+    {
+      "id": "trait-6",
+      "type": "punch-beat",
+      "narration": "Six: there is no CEO or company to cheat you.",
+      "durationSec": 3.5,
+      "canvas": "light",
+      "accent": "emerald",
+      "sfx": "pop",
+      "visual": {
+        "icon": "scale",
+        "kicker": "TRAIT #6",
+        "headline": "No CEO. No Scandal.",
+        "highlightWord": "No CEO.",
+        "subtext": "Open rules instead of corporate bosses"
+      }
+    },
+    {
+      "id": "trait-7",
+      "type": "punch-beat",
+      "narration": "Seven: you can store twelve backup words inside your head.",
+      "durationSec": 3.5,
+      "canvas": "deep",
+      "accent": "orange",
+      "sfx": "tick",
+      "visual": {
+        "icon": "shield",
+        "kicker": "TRAIT #7",
+        "headline": "12 Words in Your Head",
+        "highlightWord": "12 Words",
+        "subtext": "Hardest savings on Earth to seize"
+      }
+    },
+    {
+      "id": "whats-catch",
+      "type": "punch-beat",
+      "narration": "Sounds too good? Every trait brings risk.",
+      "durationSec": 2.5,
+      "canvas": "alert",
+      "accent": "ivory",
+      "sfx": "pop",
+      "visual": {
+        "icon": "scale",
+        "kicker": "WAIT A SECOND",
+        "headline": "So What's the Catch?",
+        "highlightWord": "Catch?",
+        "subtext": "Don't skip the real downsides"
       }
     },
     {
       "id": "cta",
       "type": "call-to-action",
-      "narration": "Sounds great—so what's the catch? Follow for Part Three, where we lay out Bitcoin's four real risks honestly.",
-      "durationSec": 6.5,
-      "accent": "crimson",
+      "narration": "Part 3 next: four real risks before you buy.",
+      "durationSec": 3.2,
+      "canvas": "deep",
+      "accent": "gold",
+      "sfx": "chime",
       "visual": {
-        "headline": "Now Weigh the Risks",
-        "subline": "Part 3: Bitcoin's 4 honest cons — link in description",
-        "thesisTag": "DEBT SNOWBALL SERIES"
+        "headline": "Now Hear the 4 Risks",
+        "subline": "Follow Plain Money — Part 3 is completely honest",
+        "thesisTag": "PLAIN MONEY · DEBT PART 2"
       }
     }
   ]

@@ -1,34 +1,39 @@
-# Bitcoin Education — *The Second Enlightenment*
+# PLAIN MONEY — *Bitcoin & Money Explained in Plain English*
 
-A faceless, code-driven educational publishing studio and short-form video engine exploring Bitcoin through a calm, historically grounded Enlightenment thesis: **the separation of state and money**.
+A faceless, code-driven educational publishing studio and short-form video engine built for the **`PLAIN MONEY`** channel (**Modern Press Pop** aesthetic)—exploring money, history, national debt, and Bitcoin through a calm, historically grounded thesis: **open rules, not political rulers**.
 
-Zero crypto-bro hype. Zero price targets. Zero tribalism. Every essay and 9:16 vertical Short is written to meet curious newcomers where they already live—history, everyday economics, global human rights, and honest investor tradeoffs.
+Zero crypto-bro hype. Zero price targets. Zero finance jargon. Every 9:16 vertical Short is crafted at a **6th-to-8th grade everyday English** reading level (think **Vox × Johnny Harris × Morning Brew**) to meet curious everyday people where they already live—groceries, paychecks, history, human rights, and honest tradeoffs.
+
+> **Creative Bible:** See [`docs/CHANNEL_STYLE_GUIDE.md`](docs/CHANNEL_STYLE_GUIDE.md) for the complete `PLAIN MONEY` brand spec, Modern Press Pop color/canvas cadence, 1.5-second hook formula, plain-English jargon swap table, visual beat choreography, and sound design guidelines.
 
 ---
 
 ## Architecture & Content Library
 
-Everything lives as clean, version-controlled Markdown and JSON—turning written ideas directly into broadcast-grade vertical videos (1080×1920, Remotion + TTS voiceover + synchronized visual scenes).
+Everything lives as clean, version-controlled Markdown and JSON—turning structured scripts directly into broadcast-grade vertical videos (1080×1920, Remotion + neural TTS voiceover + tactile SFX + synchronized visual beats).
 
 ```text
+docs/
+└── CHANNEL_STYLE_GUIDE.md                     # PLAIN MONEY creative bible & plain-English rules
+
 content/
 └── episodes/
     ├── 01-separation-of-state-and-money/
     │   ├── pillar.md                          # Flagship essay (~1,400 words)
     │   ├── distribution.md                    # X/Twitter thread + calm comment bridges
     │   └── shorts/
-    │       ├── 01-second-enlightenment.json   # 1689 church & state -> 2009 state & money
-    │       ├── 02-printing-press-of-money.json# Gutenberg vs. open monetary ledgers
-    │       ├── 03-silent-tax.json             # Purchasing power & Cantillon effect
-    │       ├── 04-rome-to-1971.json           # Roman denarius to August 15, 1971
-    │       └── 05-peaceful-exit.json          # Freedom technology & human rights
+    │       ├── 01-second-enlightenment.json   # Church, books & money — history's last monopoly
+    │       ├── 02-printing-press-of-money.json# How Bitcoin mirrors the 1450 printing press
+    │       ├── 03-silent-tax.json             # Why working harder still feels like falling behind
+    │       ├── 04-rome-to-1971.json           # From shaved Roman silver coins to 1971
+    │       └── 05-peaceful-exit.json          # Why 4B+ people need a peaceful exit
     └── 02-the-debt-snowball-and-bitcoin/
         ├── pillar.md                          # Plain-English investor thesis + pros & cons
         ├── distribution.md                    # X/Twitter thread + investing forum bridges
         └── shorts/
-            ├── 01-debt-snowball.json          # Interest > education & 100 vs 100B water bottles
-            ├── 02-seven-properties.json       # Beachfront/tech tradeoffs & 7 Bitcoin properties
-            └── 03-honest-cons.json            # 4 real risks (volatility, Lindy, policy, zero yield)
+            ├── 01-debt-snowball.json          # Interest > schools & 100 vs 100B water bottles
+            ├── 02-seven-properties.json       # Beach house vs tech stock vs Bitcoin (7 traits)
+            └── 03-honest-cons.json            # 4 real risks (swings, 18-yr age, laws, zero payout)
 ```
 
 ---
@@ -40,15 +45,21 @@ content/
 npm install
 ```
 
-### 2. Validate, typecheck, and test
-Verifies JSON structure, scene types, visual props, narration pacing, and YouTube title limits:
+### 2. Generate tactile transition SFX (once per machine)
+Synthesizes the subtle `PLAIN MONEY` editorial sound-design pack (`pop`, `whoosh`, `tick`, `chime`) into `public/sfx/`:
+```bash
+npm run generate-sfx
+```
+
+### 3. Validate, typecheck, and test
+`npm run validate` enforces schema integrity **plus** automated `PLAIN MONEY` retention and readability checks—zero banned jargon across narration and visuals, 10–14 rapid visual scenes, 2.2–4.5s scene pacing, `<= 14` words per spoken sentence, total 35–46s runtime, dynamic canvas alternation, and clean social metadata:
 ```bash
 npm run validate
 npm run typecheck
 npm test
 ```
 
-### 3. Generate voiceover audio for a Short (or all Shorts)
+### 4. Generate voiceover audio for a Short (or all Shorts)
 ```bash
 # Single Short (uses auto provider priority)
 npm run voice -- --short 01-second-enlightenment
@@ -57,10 +68,10 @@ npm run voice -- --short 01-second-enlightenment
 npm run voice -- --all
 npm run voice -- --short 01-second-enlightenment --provider edge-tts --voice en-US-AndrewNeural
 npm run voice -- --short 01-second-enlightenment --provider openai --voice onyx
-npm run voice -- --short 01-second-enlightenment --provider macos-say --voice Daniel --rate 175
+npm run voice -- --short 01-second-enlightenment --provider macos-say --voice Daniel --rate 178
 ```
 
-### 4. Render the final MP4 (9:16 vertical or 16:9 widescreen)
+### 5. Render the final MP4 (9:16 vertical or 16:9 widescreen)
 ```bash
 # Default 9:16 vertical Short
 npm run render -- --short 01-second-enlightenment
@@ -73,15 +84,15 @@ npm run render -- --short 01-second-enlightenment --format 16:9
 npm run render -- --all --with-voice
 ```
 
-### 5. Sync registry & preview live in Remotion Studio
+### 6. Sync registry & preview live in Remotion Studio
 ```bash
 npm run sync
 npm run studio
 ```
 
-### 6. Scaffold a new Short script
+### 7. Scaffold a new Short script
 ```bash
-npm run new-short -- --episode 02-the-debt-snowball-and-bitcoin --id 04-self-custody-basics --title "Self-Custody Basics" --bridge investor-thesis
+npm run new-short -- --episode 02-the-debt-snowball-and-bitcoin --id 04-self-custody-basics --title "How 12 Backup Words Work" --bridge investor-thesis
 
 # Or seed directly from a Reddit/YouTube comment text file
 npm run new-short -- --episode 02-the-debt-snowball-and-bitcoin --id 04-reader-question --title "Why Not Just Buy Gold?" --from-text comment.txt
@@ -120,20 +131,20 @@ OPENAI_API_KEY=sk-... npm run voice -- --short 01-second-enlightenment --provide
 ELEVENLABS_API_KEY=... npm run voice -- --short 01-second-enlightenment --provider elevenlabs
 
 # macOS say (offline) with custom voice & speaking rate
-npm run voice -- --short 01-second-enlightenment --provider macos-say --voice Samantha --rate 170
+npm run voice -- --short 01-second-enlightenment --provider macos-say --voice Samantha --rate 178
 ```
 
-> **Tip:** Commit your `.json` scripts and essays to Git, while keeping `.env`, generated renders (`out/`), synthesized audio (`public/audio/`), and `*.timing.json` files (regenerated alongside audio by `npm run voice`) gitignored.
+> **Tip:** Commit your `.json` scripts, style guide, and essays to Git, while keeping `.env`, generated renders (`out/`), synthesized audio (`public/audio/`), generated SFX (`public/sfx/`), and `*.timing.json` files gitignored.
 
 ---
 
 ## Cloud Rendering for $0 via GitHub Actions
 
-Don't want to burn laptop CPU—or want to render on the go from your phone? The included **`.github/workflows/render.yml`** workflow synthesizes neural voiceovers (via free `edge-tts` by default) and renders full MP4 Shorts + PNG cover thumbnails right in GitHub's cloud:
+Don't want to burn laptop CPU—or want to render on the go from your phone? The included **`.github/workflows/render.yml`** workflow builds SFX, synthesizes neural voiceovers (via free `edge-tts` by default), and renders full MP4 Shorts + PNG cover thumbnails right in GitHub's cloud:
 
 1. **Initialize Git & push to GitHub**
    ```bash
-   git init && git add . && git commit -m "Initial bitcoin-education studio"
+   git init && git add . && git commit -m "Initial Plain Money studio"
    git remote add origin https://github.com/<your-username>/bitcoin-education.git
    git push -u origin main
    ```
@@ -152,7 +163,7 @@ Don't want to burn laptop CPU—or want to render on the go from your phone? The
 
 **Optional paid TTS in GitHub Actions:** If you prefer OpenAI or ElevenLabs in the cloud, add `OPENAI_API_KEY` or `ELEVENLABS_API_KEY` under **Settings → Secrets and variables → Actions → New repository secret**.
 
-**Continuous Integration (`.github/workflows/ci.yml`):** Every push and pull request automatically runs script validation (`npm run validate`), TypeScript typechecking (`npm run typecheck`), and the test suite (`npm test`) so broken JSON or pacing regressions never slip into `main`.
+**Continuous Integration (`.github/workflows/ci.yml`):** Every push and pull request automatically runs script validation & jargon/retention linting (`npm run validate`), TypeScript typechecking (`npm run typecheck`), and the test suite (`npm test`) so broken JSON or pacing regressions never slip into `main`.
 
 ---
 
@@ -161,17 +172,17 @@ Don't want to burn laptop CPU—or want to render on the go from your phone? The
 Great educational channels rarely invent topics in a vacuum—they listen to the real questions, objections, and analogies that spark thoughtful conversations online.
 
 1. **Publish 1 Pillar Essay (Monthly or Bi-Weekly)**
-   Write a calm, linkable deep-dive (`pillar.md`) anchored in history, economics, or honest investor tradeoffs.
+   Write a calm, linkable deep-dive (`pillar.md`) anchored in history, everyday economics, or honest investor tradeoffs.
 2. **Distribute via Bridges (`distribution.md`)**
-   Share the core thread on X/Twitter and use the non-preachy comment templates when relevant discussions arise on Reddit, YouTube, or Hacker News—linking back to the essay rather than arguing in comment trenches.
+   Share the core thread on X/Twitter and use the non-preachy comment templates when relevant discussions arise on Reddit, YouTube, or Hacker News.
 3. **Harvest Top Questions & Pushback (Weekly)**
-   Every thoughtful objection ("What about volatility?", "Why doesn't it generate cash flow?", "Isn't gold already scarce?") becomes the seed for next week's Short.
+   Every thoughtful objection ("What about wild price swings?", "Why doesn't it pay rent or dividends?", "Isn't gold already scarce?") becomes the seed for next week's Short.
 4. **Script -> Validate -> Voice -> Render (30 Minutes per Short)**
    - Run `npm run new-short -- --episode <slug> --id <short-id> --title "Your Title" [--bridge investor-thesis] [--from-text comment.txt]` to scaffold the JSON.
-   - Keep total narration between **115 and 145 words** across **6–8 scenes** (**45–60 seconds**).
-   - Run `npm run validate`, `npm run sync`, and `npm run render -- --short <id> --with-voice --thumb` (or push and trigger **Render Shorts** in GitHub Actions).
+   - Follow [`docs/CHANNEL_STYLE_GUIDE.md`](docs/CHANNEL_STYLE_GUIDE.md): keep total narration between **95 and 125 words** across **10–14 fast visual beats** (**35–46 seconds**), **2.2–4.5s per scene**, **`<= 14` words per sentence**, alternating `canvas` moods, and **zero banned jargon**.
+   - Run `npm run validate`, `npm run sync`, `npm run generate-sfx`, and `npm run render -- --short <id> --with-voice --thumb` (or push and trigger **Render Shorts** in GitHub Actions).
 5. **Cross-Post & Close the Loop**
-   Upload the vertical MP4 to YouTube Shorts, Instagram Reels, TikTok, and X Video using the pre-written `social` metadata in each JSON—and pin a link back to the pillar essay.
+   Upload the vertical MP4 to YouTube Shorts, Instagram Reels, TikTok, and X Video using the clean, publish-ready `social` metadata in each JSON.
 
 ---
 
@@ -187,7 +198,7 @@ Because every Short is pure structured JSON with separated narration and concise
 2. **Translate the generated JSON**:
    When `OPENAI_API_KEY` is set, `npm run localize` automatically translates narration, on-screen visual text, and social metadata while preserving the scene structure; without an API key, it scaffolds a clean template JSON ready for manual translation (keeping the schema and lowercase `"locale"` code intact).
 3. **Keep mobile typography tight**:
-   Languages like Portuguese and Spanish run ~10–15% longer than English. Keep headlines, badges, and bullet points crisp so every frame remains effortless to read on a phone screen, and keep total spoken narration around **115–145 words** (45–60 seconds).
+   Languages like Portuguese and Spanish run ~10–15% longer than English. Keep headlines, badges, and bullet points crisp so every frame remains effortless to read on a phone screen, and keep total spoken narration around **95–125 words** (**35–46 seconds**) across **10–14 scenes**.
 4. **Validate, sync, voice, and render**:
    - Run `npm run validate` and `npm run sync` to confirm schema integrity and register the localized composition.
    - Generate localized narration and render (`edge-tts` offers free neural voices such as `es-MX-JorgeNeural` and `pt-BR-AntonioNeural`; OpenAI and ElevenLabs handle Spanish and Portuguese natively; on macOS `say`, pass `--provider macos-say --voice Luciana` or `--voice Monica`):
@@ -199,7 +210,7 @@ Because every Short is pure structured JSON with separated narration and concise
 
 ## Editorial Principles
 
-1. **History over hype:** Frame Bitcoin alongside the printing press, the Enlightenment, and 2,000 years of monetary debasement.
-2. **Clarity over jargon:** Avoid cryptographic buzzwords when plain English analogies (like 100 vs. 100 billion bottles of water) explain the concept better.
-3. **Honesty over tribalism:** Always acknowledge real tradeoffs—volatility, self-custody responsibility, regulatory risk, Lindy youth, and zero cash flow.
-4. **Humane lens:** Remember that for billions of people outside stable Western banking systems, neutral money is a civil liberty, not a speculative trade.
+1. **History over hype:** Frame Bitcoin alongside the printing press, church-and-state limits, and 2,000 years of empires watering down money.
+2. **Plain English over jargon:** Replace textbook finance buzzwords with vivid everyday analogies (like 100 vs. 100 billion bottles of water, beach houses, and shrinking rulers).
+3. **Honesty over tribalism:** Always acknowledge real tradeoffs—wild price swings, a short 18-year track record, changing government rules, and zero rent or dividends.
+4. **Humane lens:** Remember that for billions of people outside stable banking systems, open money is a peaceful exit—not a speculative trade.

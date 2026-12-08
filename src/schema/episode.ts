@@ -13,7 +13,31 @@ export const BridgeSchema = z.enum([
   "investor-thesis",
 ]);
 
-export const AccentSchema = z.enum(["gold", "crimson", "emerald", "ivory"]);
+export const AccentSchema = z.enum([
+  "gold",
+  "crimson",
+  "emerald",
+  "ivory",
+  "orange",
+  "cobalt",
+]);
+
+export const CanvasMoodSchema = z.enum([
+  "auto",
+  "light",
+  "deep",
+  "alert",
+  "pop",
+]);
+
+export const SfxCueSchema = z.enum([
+  "auto",
+  "pop",
+  "whoosh",
+  "tick",
+  "chime",
+  "none",
+]);
 
 export const ToneSchema = z.enum(["muted", "crimson", "gold", "emerald"]);
 
@@ -33,6 +57,8 @@ const BaseSceneFields = {
   narration: z.string().min(1, "Scene narration cannot be empty"),
   durationSec: z.number().positive("durationSec must be positive"),
   accent: AccentSchema.default("gold"),
+  canvas: CanvasMoodSchema.optional(),
+  sfx: SfxCueSchema.optional(),
 };
 
 export const TitleCardVisualSchema = z.object({
@@ -110,6 +136,27 @@ export const CallToActionVisualSchema = z.object({
   thesisTag: z.string().min(1).optional(),
 });
 
+export const PunchBeatIconSchema = z.enum([
+  "flame",
+  "money",
+  "snowball",
+  "lock",
+  "bottle",
+  "scale",
+  "bolt",
+  "shield",
+  "clock",
+  "globe",
+]);
+
+export const PunchBeatVisualSchema = z.object({
+  icon: PunchBeatIconSchema.optional(),
+  kicker: z.string().trim().min(1).max(60).optional(),
+  headline: z.string().trim().min(1).max(110),
+  highlightWord: z.string().trim().min(1).max(50).optional(),
+  subtext: z.string().trim().min(1).max(160).optional(),
+});
+
 export const TitleCardSceneSchema = z.object({
   ...BaseSceneFields,
   type: z.literal("title-card"),
@@ -152,6 +199,12 @@ export const CallToActionSceneSchema = z.object({
   visual: CallToActionVisualSchema,
 });
 
+export const PunchBeatSceneSchema = z.object({
+  ...BaseSceneFields,
+  type: z.literal("punch-beat"),
+  visual: PunchBeatVisualSchema,
+});
+
 export const SceneSchema = z.discriminatedUnion("type", [
   TitleCardSceneSchema,
   QuoteMomentSceneSchema,
@@ -160,6 +213,7 @@ export const SceneSchema = z.discriminatedUnion("type", [
   TimelineSceneSchema,
   DiagramFlowSceneSchema,
   CallToActionSceneSchema,
+  PunchBeatSceneSchema,
 ]);
 
 export const ShortScriptSchema = z
@@ -173,7 +227,7 @@ export const ShortScriptSchema = z
     bridge: BridgeSchema,
     cta: CtaSchema,
     social: SocialSchema,
-    scenes: z.array(SceneSchema).min(3).max(12),
+    scenes: z.array(SceneSchema).min(3).max(18),
   })
   .superRefine((data, ctx) => {
     const seen = new Set<string>();
@@ -231,8 +285,11 @@ export const TimingManifestSchema = z.object({
 
 export type Bridge = z.infer<typeof BridgeSchema>;
 export type Accent = z.infer<typeof AccentSchema>;
+export type CanvasMood = z.infer<typeof CanvasMoodSchema>;
+export type SfxCue = z.infer<typeof SfxCueSchema>;
 export type Tone = z.infer<typeof ToneSchema>;
 export type DiagramMode = z.infer<typeof DiagramModeSchema>;
+export type PunchBeatIcon = z.infer<typeof PunchBeatIconSchema>;
 export type TitleCardScene = z.infer<typeof TitleCardSceneSchema>;
 export type QuoteMomentScene = z.infer<typeof QuoteMomentSceneSchema>;
 export type SplitCompareScene = z.infer<typeof SplitCompareSceneSchema>;
@@ -240,6 +297,7 @@ export type StatRevealScene = z.infer<typeof StatRevealSceneSchema>;
 export type TimelineScene = z.infer<typeof TimelineSceneSchema>;
 export type DiagramFlowScene = z.infer<typeof DiagramFlowSceneSchema>;
 export type CallToActionScene = z.infer<typeof CallToActionSceneSchema>;
+export type PunchBeatScene = z.infer<typeof PunchBeatSceneSchema>;
 export type Scene = z.infer<typeof SceneSchema>;
 export type ShortScript = z.infer<typeof ShortScriptSchema>;
 export type TimingProvider = z.infer<typeof TimingProviderSchema>;

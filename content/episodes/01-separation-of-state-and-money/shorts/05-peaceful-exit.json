@@ -2,84 +2,157 @@
   "id": "05-peaceful-exit",
   "episode": "01-separation-of-state-and-money",
   "locale": "en",
-  "series": "FREEDOM TECHNOLOGY",
-  "title": "Money as a Human Right",
-  "hook": "In stable democracies, banking feels boring. For four billion people living under authoritarianism, neutral money is a lifeline.",
+  "series": "PLAIN MONEY",
+  "title": "A Peaceful Exit for Half the World",
+  "hook": "You tap a card and don't think twice. For half the world, money isn't that safe.",
   "bridge": "human-rights",
   "cta": {
-    "headline": "Freedom Technology",
-    "subline": "Read The Second Enlightenment — link in description"
+    "headline": "Money Is a Human Right",
+    "subline": "Follow Plain Money — The Debt Snowball is next"
   },
   "social": {
-    "youtubeTitle": "A Peaceful Exit: Why Neutral Money Is a Human Right",
-    "description": "Over 4 billion people live under authoritarian governments where bank accounts can be frozen overnight. Here is why permissionless money matters far beyond Western investing. Full essay: [LINK_TO_ESSAY]",
-    "hashtags": ["#HumanRights", "#FreedomTech", "#Bitcoin", "#Economics", "#Liberty"]
+    "youtubeTitle": "4 Billion People Can't Trust Their Banks. Here's Their Exit.",
+    "description": "More than four billion people live under unchecked governments where bank accounts freeze overnight and local cash collapses. Plain Money explores why open money matters far beyond investing.",
+    "hashtags": ["#PlainMoney", "#HumanRights", "#Money", "#Bitcoin", "#Freedom"]
   },
   "scenes": [
     {
       "id": "hook",
-      "type": "title-card",
-      "narration": "If you live in a stable democracy, money feels invisible. Tap a card, move on. For most of humanity, it isn't that simple.",
-      "durationSec": 7.5,
-      "accent": "ivory",
+      "type": "punch-beat",
+      "narration": "You tap a card and don't think twice.",
+      "durationSec": 2.8,
+      "canvas": "light",
+      "accent": "cobalt",
+      "sfx": "pop",
       "visual": {
-        "kicker": "FREEDOM TECHNOLOGY",
-        "headline": "A Peaceful Exit",
-        "subtitle": "Why neutral money is a global human rights issue."
+        "icon": "money",
+        "kicker": "IN STABLE COUNTRIES",
+        "headline": "Tap. Pay. Forget.",
+        "highlightWord": "Forget.",
+        "subtext": "Banking feels totally invisible"
+      }
+    },
+    {
+      "id": "other-half",
+      "type": "punch-beat",
+      "narration": "For half the world, money isn't that safe.",
+      "durationSec": 2.8,
+      "canvas": "alert",
+      "accent": "ivory",
+      "sfx": "tick",
+      "visual": {
+        "icon": "globe",
+        "kicker": "EVERYWHERE ELSE",
+        "headline": "Half the World Isn't Safe",
+        "highlightWord": "Half",
+        "subtext": "Savings can disappear fast"
       }
     },
     {
       "id": "global-reality",
       "type": "stat-reveal",
-      "narration": "Over four billion people live under authoritarian regimes, and hundreds of millions face double- or triple-digit inflation that wipes out life savings in years.",
-      "durationSec": 9.0,
+      "narration": "Over four billion people live under strict, unchecked local governments.",
+      "durationSec": 3.5,
+      "canvas": "deep",
       "accent": "crimson",
+      "sfx": "pop",
       "visual": {
-        "kicker": "THE GLOBAL REALITY",
+        "kicker": "GLOBAL REALITY",
         "value": "4B+",
         "unit": "PEOPLE",
-        "label": "Live under authoritarian governments",
-        "sublabel": "Where accounts can be frozen and currencies collapse"
+        "label": "Live under unchecked governments",
+        "sublabel": "Where bank accounts freeze overnight"
       }
     },
     {
-      "id": "udhr-quote",
-      "type": "quote-moment",
-      "narration": "Article 17 of the Universal Declaration of Human Rights is simple: no one shall be arbitrarily deprived of their property.",
-      "durationSec": 7.5,
+      "id": "wiped-savings",
+      "type": "punch-beat",
+      "narration": "In dozens of nations, runaway prices wipe out life savings.",
+      "durationSec": 3.5,
+      "canvas": "alert",
       "accent": "gold",
+      "sfx": "tick",
       "visual": {
-        "quote": "No one shall be arbitrarily deprived of his property.",
-        "author": "United Nations",
-        "year": "1948",
-        "context": "Universal Declaration of Human Rights, Article 17"
+        "icon": "flame",
+        "kicker": "BROKEN CASH",
+        "headline": "Life Savings Wiped Out",
+        "highlightWord": "Wiped",
+        "subtext": "Years of work gone in months"
+      }
+    },
+    {
+      "id": "frozen-accounts",
+      "type": "punch-beat",
+      "narration": "Speak up, and a bank can freeze your account overnight.",
+      "durationSec": 3.5,
+      "canvas": "light",
+      "accent": "crimson",
+      "sfx": "pop",
+      "visual": {
+        "icon": "lock",
+        "kicker": "INSTANT SHUTOFF",
+        "headline": "Accounts Frozen Overnight",
+        "highlightWord": "Frozen",
+        "subtext": "Reporters and families locked out"
+      }
+    },
+    {
+      "id": "border-trap",
+      "type": "title-card",
+      "narration": "Try leaving a crisis, and borders block your cash.",
+      "durationSec": 3.1,
+      "canvas": "deep",
+      "accent": "gold",
+      "sfx": "whoosh",
+      "visual": {
+        "kicker": "TRAPPED AT HOME",
+        "headline": "Borders Block Your Cash",
+        "subtitle": "When rulers own the banks, you can't leave"
+      }
+    },
+    {
+      "id": "human-right",
+      "type": "punch-beat",
+      "narration": "The UN calls owning your own property a basic human right.",
+      "durationSec": 3.8,
+      "canvas": "pop",
+      "accent": "ivory",
+      "sfx": "chime",
+      "visual": {
+        "icon": "shield",
+        "kicker": "UN ARTICLE 17 · 1948",
+        "headline": "Your Property Is a Right",
+        "highlightWord": "Right",
+        "subtext": "No ruler should take it unfairly"
       }
     },
     {
       "id": "control-vs-freedom",
       "type": "split-compare",
-      "narration": "When state and money are fused, journalists get debanked overnight and fleeing families face capital controls. A neutral network changes that balance of power.",
-      "durationSec": 9.0,
+      "narration": "When money isn't tied to politics, that power shifts back.",
+      "durationSec": 3.5,
+      "canvas": "light",
       "accent": "emerald",
+      "sfx": "whoosh",
       "visual": {
-        "heading": "When Money Is Political",
+        "heading": "Controlled vs. Open Money",
         "left": {
-          "label": "Controlled Rails",
-          "badge": "VULNERABLE",
+          "label": "Political Banks",
+          "badge": "EASY TO BLOCK",
           "points": [
-            "Frozen bank accounts",
-            "Strict border controls",
-            "Runaway local inflation"
+            "Accounts frozen fast",
+            "Cash stopped at borders",
+            "Local money collapses"
           ],
           "tone": "crimson"
         },
         "right": {
-          "label": "Open Monetary Network",
-          "badge": "NEUTRAL",
+          "label": "Open Network",
+          "badge": "SAME RULES",
           "points": [
-            "Same rules for everyone",
-            "Portable across borders",
-            "No central kill switch"
+            "No one can freeze it",
+            "Crosses any border",
+            "No central off switch"
           ],
           "tone": "emerald"
         }
@@ -88,26 +161,62 @@
     {
       "id": "neutral-network",
       "type": "diagram-flow",
-      "narration": "Bitcoin is not a violent revolution. It is a peaceful exit—giving a nurse in Lagos and a saver in Zurich the exact same rules.",
-      "durationSec": 8.5,
+      "narration": "A nurse in Lagos gets the same rules as Swiss bankers.",
+      "durationSec": 3.8,
+      "canvas": "deep",
       "accent": "emerald",
+      "sfx": "whoosh",
       "visual": {
         "heading": "Equal Rules Everywhere",
         "mode": "centralized-vs-p2p",
-        "caption": "No ID gatekeeper. No border checkpoint.",
-        "nodes": ["Frozen & Censored", "Open & Permissionless"]
+        "caption": "No bank ID gatekeeper. No border checkpoint.",
+        "nodes": ["Frozen & Blocked", "Open to Everyone"]
+      }
+    },
+    {
+      "id": "peaceful-exit",
+      "type": "punch-beat",
+      "narration": "Bitcoin isn't a violent fight. It's a peaceful exit.",
+      "durationSec": 3.1,
+      "canvas": "pop",
+      "accent": "ivory",
+      "sfx": "pop",
+      "visual": {
+        "icon": "globe",
+        "kicker": "QUIET PROTECTION",
+        "headline": "A Peaceful Exit",
+        "highlightWord": "Peaceful",
+        "subtext": "Freedom technology for everyday people"
+      }
+    },
+    {
+      "id": "human-lens",
+      "type": "punch-beat",
+      "narration": "You don't need crypto hype to care about human freedom.",
+      "durationSec": 3.5,
+      "canvas": "light",
+      "accent": "cobalt",
+      "sfx": "tick",
+      "visual": {
+        "icon": "scale",
+        "kicker": "BEYOND INVESTING",
+        "headline": "Freedom, Not Hype",
+        "highlightWord": "Freedom,",
+        "subtext": "A lifeline outside stable banks"
       }
     },
     {
       "id": "cta",
       "type": "call-to-action",
-      "narration": "You don't need to love crypto culture to care about human freedom. Read the full essay in the description.",
-      "durationSec": 7.0,
+      "narration": "Next series: America's debt snowball, explained with 100 water bottles.",
+      "durationSec": 3.5,
+      "canvas": "deep",
       "accent": "gold",
+      "sfx": "chime",
       "visual": {
-        "headline": "Freedom Technology",
-        "subline": "Read The Second Enlightenment — link in description",
-        "thesisTag": "SEPARATION OF STATE & MONEY"
+        "headline": "Money Is a Human Right",
+        "subline": "Follow Plain Money — The Debt Snowball is next",
+        "thesisTag": "PLAIN MONEY · PART 5"
       }
     }
   ]

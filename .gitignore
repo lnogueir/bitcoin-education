@@ -5,8 +5,9 @@ package-lock.json
 # Rendered videos & stills
 out/
 
-# Generated TTS audio assets & local timing manifests (regenerated via `npm run voice`)
+# Generated TTS audio assets, programmatic SFX, & local timing manifests
 public/audio/
+public/audio-fx/
 *.timing.json
 
 # Environment variables

@@ -14,7 +14,15 @@ export const CONTENT_DIR = path.join(PROJECT_ROOT, "content");
 export const EPISODES_DIR = path.join(CONTENT_DIR, "episodes");
 export const PUBLIC_DIR = path.join(PROJECT_ROOT, "public");
 
-const BOOLEAN_FLAGS = new Set(["all", "thumb", "with-voice", "force"]);
+const BOOLEAN_FLAGS = new Set([
+  "all",
+  "thumb",
+  "with-voice",
+  "force",
+  "strict",
+  "no-music",
+  "no-sfx",
+]);
 
 export interface DiscoveredShort {
   /** Absolute path to the short JSON file */

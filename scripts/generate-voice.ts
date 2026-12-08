@@ -3,13 +3,16 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import {
   TimingManifestSchema,
+  type Scene,
   type SceneTiming,
   type TimingManifest,
   type TimingProvider,
+  type WordTiming,
 } from "../src/schema/episode";
 import {
   BREATH_PAD_SEC,
   DEFAULT_FPS,
+  countWords,
   estimateSpeakingDurationSec,
   estimateWordTimings,
 } from "../src/lib/timing";
@@ -27,12 +30,16 @@ import { loadDotEnv } from "./lib/env";
 import {
   assertValidVoiceName,
   isEdgeTtsAvailable,
+  masterVocalAudioWithFfmpeg,
   measureAudioDurationSec,
   resolveMacOsVoice,
+  shiftWordTimings,
   synthesizeEdgeTts,
   synthesizeMacOsWav,
 } from "./lib/audio-utils";
 import { syncShortsRegistry } from "./sync-registry";
+
+export const DEFAULT_SPEECH_RATE_WPM = 182;
 
 export type RequestedProvider =
   | "auto"
@@ -78,21 +85,83 @@ export interface GenerateVoiceOptions {
 }
 
 const DEFAULT_OPENAI_VOICES: Record<string, string> = {
-  en: "onyx",
-  es: "nova",
-  pt: "nova",
-  fr: "alloy",
-  de: "onyx",
+  en: "ash",
+  es: "coral",
+  pt: "coral",
+  fr: "coral",
+  de: "ash",
 };
 
 const DEFAULT_EDGE_TTS_VOICES: Record<string, string> = {
-  en: "en-US-AndrewNeural",
-  es: "es-MX-JorgeNeural",
-  pt: "pt-BR-AntonioNeural",
-  "pt-br": "pt-BR-AntonioNeural",
-  fr: "fr-FR-HenriNeural",
-  de: "de-DE-ConradNeural",
+  en: "en-US-BrianMultilingualNeural",
+  es: "es-ES-XimenaMultilingualNeural",
+  pt: "pt-BR-ThalitaMultilingualNeural",
+  "pt-br": "pt-BR-ThalitaMultilingualNeural",
+  fr: "fr-FR-VivienneMultilingualNeural",
+  de: "de-DE-FlorianMultilingualNeural",
 };
+
+interface SceneProsodyProfile {
+  edgeExtraRatePct: number;
+  edgePitchHz: number;
+  openAiDirection: string;
+  elevenStability: number;
+  elevenStyle: number;
+}
+
+const BASE_OPENAI_INSTRUCTIONS =
+  "Speak like a sharp, warm, energetic YouTube explainer host talking to a curious friend. Crisp articulation, lively natural emphasis on key words, brisk conversational pacing, never monotone or robotic.";
+
+function getSceneProsody(sceneType: Scene["type"]): SceneProsodyProfile {
+  switch (sceneType) {
+    case "punch-beat":
+    case "title-card":
+      return {
+        edgeExtraRatePct: 2,
+        edgePitchHz: 1,
+        openAiDirection:
+          "Deliver this line with bright curiosity, clean punch, and immediate forward pull.",
+        elevenStability: 0.42,
+        elevenStyle: 0.42,
+      };
+    case "quote-moment":
+      return {
+        edgeExtraRatePct: -4,
+        edgePitchHz: 0,
+        openAiDirection:
+          "Ease the tempo slightly with thoughtful warmth and quiet emphasis on the key idea.",
+        elevenStability: 0.62,
+        elevenStyle: 0.25,
+      };
+    case "stat-reveal":
+      return {
+        edgeExtraRatePct: 1,
+        edgePitchHz: 1,
+        openAiDirection:
+          "Land the numbers cleanly with crisp clarity and subtle amazement.",
+        elevenStability: 0.48,
+        elevenStyle: 0.38,
+      };
+    case "call-to-action":
+      return {
+        edgeExtraRatePct: 0,
+        edgePitchHz: 0,
+        openAiDirection:
+          "Close with warm conversational energy and an intriguing hook into the next episode.",
+        elevenStability: 0.48,
+        elevenStyle: 0.36,
+      };
+    default:
+      return {
+        edgeExtraRatePct: 0,
+        edgePitchHz: 0,
+        openAiDirection:
+          "Keep the explanation crisp, conversational, and visually engaging.",
+        elevenStability: 0.5,
+        elevenStyle: 0.32,
+      };
+  }
+}
 
 export function resolveEdgeTtsVoice(
   locale: string,
@@ -113,7 +182,7 @@ export function resolveEdgeTtsVoice(
   return (
     DEFAULT_EDGE_TTS_VOICES[normalized] ??
     DEFAULT_EDGE_TTS_VOICES[baseLang] ??
-    "en-US-AndrewNeural"
+    "en-US-BrianMultilingualNeural"
   );
 }
 
@@ -130,7 +199,7 @@ function resolveProvider(requested: RequestedProvider): TimingProvider {
 
   if (requested === "edge-tts" && !isEdgeTtsAvailable()) {
     throw new Error(
-      'Provider "edge-tts" requested, but `edge-tts` CLI was not found on PATH. Install it with: pip install edge-tts'
+      'Provider "edge-tts" requested, but `edge-tts` was not found on PATH. Install it with: pip install edge-tts'
     );
   }
 
@@ -143,9 +212,77 @@ function resolveProvider(requested: RequestedProvider): TimingProvider {
   return requested;
 }
 
+export interface CharacterAlignment {
+  characters: string[];
+  character_start_times_seconds: number[];
+  character_end_times_seconds: number[];
+}
+
+/**
+ * Converts ElevenLabs character-level timestamps into word-level `WordTiming[]`.
+ */
+export function alignmentToWordTimings(
+  alignment?: CharacterAlignment | null
+): WordTiming[] {
+  if (!alignment) return [];
+  const {
+    characters,
+    character_start_times_seconds: starts,
+    character_end_times_seconds: ends,
+  } = alignment;
+  if (
+    !Array.isArray(characters) ||
+    !Array.isArray(starts) ||
+    !Array.isArray(ends)
+  ) {
+    return [];
+  }
+
+  const len = Math.min(characters.length, starts.length, ends.length);
+  const words: WordTiming[] = [];
+  let buf = "";
+  let wordStart: number | null = null;
+  let wordEnd = 0;
+
+  const flush = () => {
+    const trimmed = buf.trim();
+    if (trimmed && wordStart !== null) {
+      const startSec = Number(Math.max(0, wordStart).toFixed(3));
+      const endSec = Number(Math.max(startSec + 0.015, wordEnd).toFixed(3));
+      words.push({ word: trimmed, startSec, endSec });
+    }
+    buf = "";
+    wordStart = null;
+    wordEnd = 0;
+  };
+
+  for (let i = 0; i < len; i++) {
+    const ch = characters[i] ?? "";
+    const s = starts[i];
+    const e = ends[i];
+    if (/\s/.test(ch)) {
+      flush();
+      continue;
+    }
+    if (wordStart === null && typeof s === "number" && Number.isFinite(s)) {
+      wordStart = s;
+    }
+    if (typeof e === "number" && Number.isFinite(e)) {
+      wordEnd = e;
+    } else if (typeof s === "number" && Number.isFinite(s)) {
+      wordEnd = s + 0.04;
+    }
+    buf += ch;
+  }
+  flush();
+
+  return words;
+}
+
 async function synthesizeOpenAiMp3(params: {
   text: string;
   voice: string;
+  sceneType: Scene["type"];
   outputMp3Path: string;
 }): Promise<void> {
   const apiKey = process.env.OPENAI_API_KEY;
@@ -153,6 +290,18 @@ async function synthesizeOpenAiMp3(params: {
     throw new Error("OPENAI_API_KEY is required for provider=openai");
   }
   const model = process.env.OPENAI_TTS_MODEL ?? "gpt-4o-mini-tts";
+  const prosody = getSceneProsody(params.sceneType);
+  const instructions = `${BASE_OPENAI_INSTRUCTIONS} ${prosody.openAiDirection}`;
+
+  const payload: Record<string, unknown> = {
+    model,
+    voice: params.voice,
+    input: params.text,
+    response_format: "mp3",
+  };
+  if (!model.startsWith("tts-1")) {
+    payload.instructions = instructions;
+  }
 
   const response = await fetch("https://api.openai.com/v1/audio/speech", {
     method: "POST",
@@ -161,12 +310,7 @@ async function synthesizeOpenAiMp3(params: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({
-      model,
-      voice: params.voice,
-      input: params.text,
-      response_format: "mp3",
-    }),
+    body: JSON.stringify(payload),
   });
 
   if (!response.ok) {
@@ -184,14 +328,16 @@ async function synthesizeOpenAiMp3(params: {
 async function synthesizeElevenLabsMp3(params: {
   text: string;
   voiceId: string;
+  sceneType: Scene["type"];
   outputMp3Path: string;
-}): Promise<void> {
+}): Promise<{ wordTimings?: WordTiming[] }> {
   const apiKey = process.env.ELEVENLABS_API_KEY;
   if (!apiKey) {
     throw new Error("ELEVENLABS_API_KEY is required for provider=elevenlabs");
   }
   const modelId = process.env.ELEVENLABS_MODEL_ID ?? "eleven_multilingual_v2";
-  const url = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(params.voiceId)}`;
+  const prosody = getSceneProsody(params.sceneType);
+  const url = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(params.voiceId)}/with-timestamps`;
 
   const response = await fetch(url, {
     method: "POST",
@@ -199,15 +345,16 @@ async function synthesizeElevenLabsMp3(params: {
     headers: {
       "xi-api-key": apiKey,
       "Content-Type": "application/json",
-      Accept: "audio/mpeg",
+      Accept: "application/json",
     },
     body: JSON.stringify({
       text: params.text,
       model_id: modelId,
       voice_settings: {
-        stability: 0.55,
-        similarity_boost: 0.78,
-        style: 0.25,
+        stability: prosody.elevenStability,
+        similarity_boost: 0.8,
+        style: prosody.elevenStyle,
+        use_speaker_boost: true,
       },
     }),
   });
@@ -219,9 +366,36 @@ async function synthesizeElevenLabsMp3(params: {
     );
   }
 
-  const buffer = Buffer.from(await response.arrayBuffer());
+  const data = (await response.json()) as {
+    audio_base64?: string;
+    alignment?: CharacterAlignment | null;
+    normalized_alignment?: CharacterAlignment | null;
+  };
+  if (!data.audio_base64) {
+    throw new Error("ElevenLabs /with-timestamps returned empty audio_base64");
+  }
+
+  const buffer = Buffer.from(data.audio_base64, "base64");
   fs.mkdirSync(path.dirname(params.outputMp3Path), { recursive: true });
   fs.writeFileSync(params.outputMp3Path, buffer);
+
+  const wordTimings = alignmentToWordTimings(
+    data.alignment ?? data.normalized_alignment
+  );
+  return wordTimings.length > 0 ? { wordTimings } : {};
+}
+
+export function normalizeNarrationKey(text: string): string {
+  return text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+}
+
+export function hasSufficientWordTimings(
+  narration: string,
+  wordTimings?: WordTiming[]
+): boolean {
+  if (!wordTimings || wordTimings.length === 0) return false;
+  const minExpected = Math.max(1, Math.floor(countWords(narration) * 0.6));
+  return wordTimings.length >= minExpected;
 }
 
 export async function generateVoiceForShort(
@@ -236,10 +410,18 @@ export async function generateVoiceForShort(
   const provider = resolveProvider(requestedProvider);
   const locale = options.locale ?? target.short.locale ?? "en";
   const lang = locale.toLowerCase().split(/[-_]/)[0] ?? "en";
+
+  const envRateRaw =
+    process.env.DEFAULT_SPEECH_RATE?.trim() || process.env.MACOS_RATE?.trim();
+  const envRateLabel = process.env.DEFAULT_SPEECH_RATE?.trim()
+    ? "DEFAULT_SPEECH_RATE"
+    : "MACOS_RATE";
   const rate =
     options.rate !== undefined
       ? parseRateWpm(options.rate, "--rate")
-      : parseRateWpm(process.env.MACOS_RATE ?? "165", "MACOS_RATE");
+      : envRateRaw
+        ? parseRateWpm(envRateRaw, envRateLabel)
+        : DEFAULT_SPEECH_RATE_WPM;
 
   let voice: string;
   if (provider === "edge-tts") {
@@ -251,7 +433,7 @@ export async function generateVoiceForShort(
       options.voice?.trim() ||
       process.env.OPENAI_TTS_VOICE?.trim() ||
       DEFAULT_OPENAI_VOICES[lang] ||
-      "onyx";
+      "ash";
   } else if (provider === "elevenlabs") {
     voice =
       options.voice?.trim() ||
@@ -264,22 +446,38 @@ export async function generateVoiceForShort(
   const safeEpisode = assertSafeSlug(target.short.episode, "episode");
   const safeShortDir = assertSafeSlug(target.fileStem, "shortId");
 
-  // Reuse existing manifest + audio when `--force` is not set, provider & voice match,
-  // and every scene has its referenced audio file present on disk.
-  if (!options.force && target.timing && target.timing.provider === provider) {
+  // Reuse existing manifest + audio when `--force` and `--rate` are not set,
+  // provider & voice match, scene counts & narrations match, and every audio file exists on disk.
+  if (
+    !options.force &&
+    options.rate === undefined &&
+    target.timing &&
+    target.timing.provider === provider
+  ) {
     const voiceMatches = !options.voice || target.timing.voice === voice;
-    const allScenesPresent = target.short.scenes.every((scene) => {
-      const existingScene = target.timing?.scenes[scene.id];
-      if (!existingScene || existingScene.durationSec <= 0) return false;
-      if (!existingScene.audioFile) return false;
-      const absAudio = assertPathInside(
-        PUBLIC_DIR,
-        path.join(PUBLIC_DIR, existingScene.audioFile)
-      );
-      return fs.existsSync(absAudio);
-    });
+    const sceneCountMatches =
+      Object.keys(target.timing.scenes).length === target.short.scenes.length;
+    const allScenesFresh =
+      sceneCountMatches &&
+      target.short.scenes.every((scene) => {
+        const existingScene = target.timing?.scenes[scene.id];
+        if (!existingScene || existingScene.durationSec <= 0) return false;
+        if (!existingScene.audioFile) return false;
+        const absAudio = assertPathInside(
+          PUBLIC_DIR,
+          path.join(PUBLIC_DIR, existingScene.audioFile)
+        );
+        if (!fs.existsSync(absAudio)) return false;
 
-    if (voiceMatches && allScenesPresent) {
+        // Verify cached narration matches current script text so edits invalidate stale audio
+        const cachedText = existingScene.wordTimings.map((w) => w.word).join(" ");
+        return (
+          normalizeNarrationKey(cachedText) ===
+          normalizeNarrationKey(scene.narration)
+        );
+      });
+
+    if (voiceMatches && allScenesFresh) {
       console.log(
         `\nSkipping "${target.short.id}" — existing ${provider} audio & timing manifest up to date (pass --force to regenerate).`
       );
@@ -288,7 +486,7 @@ export async function generateVoiceForShort(
   }
 
   console.log(
-    `\nGenerating voiceover for "${target.short.id}" [locale=${locale}, provider=${provider}, voice=${voice}]`
+    `\nGenerating voiceover for "${target.short.id}" [locale=${locale}, provider=${provider}, voice=${voice}, rate=${rate}wpm]`
   );
 
   const scenesRecord: Record<string, SceneTiming> = {};
@@ -315,13 +513,23 @@ export async function generateVoiceForShort(
 
     let measuredSec = estimatedFallback;
     let audioFile: string | undefined = relativeAudioPath;
+    let capturedWordTimings: WordTiming[] | undefined;
+    let mastered = false;
+
+    const prosody = getSceneProsody(scene.type);
 
     if (provider === "edge-tts") {
-      synthesizeEdgeTts(scene.narration, absoluteAudioPath, voice, rate);
-      measuredSec = measureAudioDurationSec(
+      const synthResult = synthesizeEdgeTts(
+        scene.narration,
         absoluteAudioPath,
-        estimatedFallback
+        voice,
+        rate,
+        {
+          extraRatePct: prosody.edgeExtraRatePct,
+          pitchHz: prosody.edgePitchHz,
+        }
       );
+      capturedWordTimings = synthResult.wordTimings;
     } else if (provider === "macos-say") {
       synthesizeMacOsWav({
         text: scene.narration,
@@ -329,43 +537,51 @@ export async function generateVoiceForShort(
         rate,
         outputWavPath: absoluteAudioPath,
       });
-      measuredSec = measureAudioDurationSec(
-        absoluteAudioPath,
-        estimatedFallback
-      );
     } else if (provider === "openai") {
       await synthesizeOpenAiMp3({
         text: scene.narration,
         voice,
+        sceneType: scene.type,
         outputMp3Path: absoluteAudioPath,
       });
-      measuredSec = measureAudioDurationSec(
-        absoluteAudioPath,
-        estimatedFallback
-      );
     } else if (provider === "elevenlabs") {
-      await synthesizeElevenLabsMp3({
+      const elResult = await synthesizeElevenLabsMp3({
         text: scene.narration,
         voiceId: voice,
+        sceneType: scene.type,
         outputMp3Path: absoluteAudioPath,
       });
-      measuredSec = measureAudioDurationSec(
-        absoluteAudioPath,
-        estimatedFallback
-      );
+      capturedWordTimings = elResult.wordTimings;
     } else {
       audioFile = undefined;
       measuredSec = estimatedFallback;
     }
 
+    if (audioFile) {
+      const masterResult = masterVocalAudioWithFfmpeg(
+        absoluteAudioPath,
+        absoluteAudioPath,
+        capturedWordTimings
+      );
+      mastered = masterResult.mastered;
+      capturedWordTimings = masterResult.wordTimings;
+      measuredSec = measureAudioDurationSec(
+        absoluteAudioPath,
+        masterResult.durationSec ?? estimatedFallback
+      );
+    }
+
     const paddedDurationSec = Number(
       (measuredSec + BREATH_PAD_SEC).toFixed(3)
     );
-    const wordTimings = estimateWordTimings(
+
+    const hasRealTimings = hasSufficientWordTimings(
       scene.narration,
-      paddedDurationSec,
-      BREATH_PAD_SEC
+      capturedWordTimings
     );
+    const wordTimings = hasRealTimings
+      ? shiftWordTimings(capturedWordTimings!, 0, paddedDurationSec)
+      : estimateWordTimings(scene.narration, paddedDurationSec, BREATH_PAD_SEC);
 
     scenesRecord[scene.id] = {
       ...(audioFile ? { audioFile } : {}),
@@ -373,8 +589,10 @@ export async function generateVoiceForShort(
       wordTimings,
     };
 
+    const timingMode = hasRealTimings ? "real-sync" : "est-sync";
+    const masterTag = mastered ? ", mastered" : "";
     console.log(
-      `  ✓ ${scene.id.padEnd(20)} ${paddedDurationSec.toFixed(2)}s (${wordTimings.length} words)`
+      `  ✓ ${scene.id.padEnd(20)} ${paddedDurationSec.toFixed(2)}s (${wordTimings.length} words, ${timingMode}${masterTag})`
     );
   }
 

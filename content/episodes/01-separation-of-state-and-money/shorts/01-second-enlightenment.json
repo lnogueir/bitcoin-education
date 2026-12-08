@@ -2,106 +2,191 @@
   "id": "01-second-enlightenment",
   "episode": "01-separation-of-state-and-money",
   "locale": "en",
-  "series": "THE SECOND ENLIGHTENMENT",
-  "title": "The Separation of State and Money",
-  "hook": "In 1689, the Enlightenment began separating church and state. Four centuries later, one monopoly was still untouched: money.",
+  "series": "PLAIN MONEY",
+  "title": "Church, Books, and Money: The Last Monopoly",
+  "hook": "Kings once owned your church, your books, and your money. We freed two and forgot the third.",
   "bridge": "history-philosophy",
   "cta": {
     "headline": "Rules Without Rulers",
-    "subline": "Read the full Second Enlightenment essay — link in description"
+    "subline": "Follow Plain Money — Part 2 is next"
   },
   "social": {
-    "youtubeTitle": "1689 Separated Church & State. 2009 Separated State & Money.",
-    "description": "The Enlightenment broke monopolies over faith and information, but left the state's monopoly on money untouched. Explore the calm historical thesis behind Bitcoin—zero hype, zero jargon. Full essay: [LINK_TO_ESSAY]",
-    "hashtags": ["#Bitcoin", "#History", "#Economics", "#Philosophy", "#Enlightenment"]
+    "youtubeTitle": "Kings Once Owned Church, Books, and Money. One Never Changed.",
+    "description": "History freed books with the printing press and separated church from state. Yet one monopoly stayed in political hands: money. Plain Money explains how Bitcoin fits into that 400-year story in plain English, with zero hype.",
+    "hashtags": ["#PlainMoney", "#History", "#Economics", "#Bitcoin", "#MoneyExplained"]
   },
   "scenes": [
     {
       "id": "hook",
-      "type": "title-card",
-      "narration": "For most of history, one throne controlled three things: your faith, your books, and your money. Questioning any of them meant treason.",
-      "durationSec": 7.5,
-      "accent": "gold",
+      "type": "punch-beat",
+      "narration": "Kings once owned your church, books, and money.",
+      "durationSec": 2.8,
+      "canvas": "alert",
+      "accent": "ivory",
+      "sfx": "pop",
       "visual": {
-        "kicker": "THE UNFINISHED ENLIGHTENMENT",
-        "headline": "Church. Press. Money.",
-        "subtitle": "One monopoly survived the Enlightenment intact."
+        "icon": "scale",
+        "kicker": "HISTORY'S LAST MONOPOLY",
+        "headline": "Church. Books. Money.",
+        "highlightWord": "Money.",
+        "subtext": "One throne controlled all three"
+      }
+    },
+    {
+      "id": "two-freed",
+      "type": "punch-beat",
+      "narration": "We freed two. We forgot the third.",
+      "durationSec": 2.5,
+      "canvas": "light",
+      "accent": "crimson",
+      "sfx": "tick",
+      "visual": {
+        "icon": "lock",
+        "kicker": "400 YEARS LATER",
+        "headline": "Two Freed. One Left.",
+        "highlightWord": "One",
+        "subtext": "Guess which one stayed locked"
+      }
+    },
+    {
+      "id": "old-world",
+      "type": "title-card",
+      "narration": "For centuries, questioning any of the three meant jail.",
+      "durationSec": 3.1,
+      "canvas": "deep",
+      "accent": "gold",
+      "sfx": "whoosh",
+      "visual": {
+        "kicker": "BEFORE THE 1400S",
+        "headline": "Total Royal Control",
+        "subtitle": "Faith, speech, and cash under one roof"
+      }
+    },
+    {
+      "id": "books-freed",
+      "type": "punch-beat",
+      "narration": "In 1450, the printing press took books away from kings.",
+      "durationSec": 3.5,
+      "canvas": "pop",
+      "accent": "ivory",
+      "sfx": "pop",
+      "visual": {
+        "icon": "bolt",
+        "kicker": "1450",
+        "headline": "Books Broke Free",
+        "highlightWord": "Free",
+        "subtext": "The printing press changed everything"
       }
     },
     {
       "id": "enlightenment-arc",
       "type": "timeline",
-      "narration": "Slowly, humanity learned to limit unchecked power. In 1450, the printing press freed information. In 1689, John Locke argued to separate church and state. Yet money stayed fused to government.",
-      "durationSec": 11.5,
-      "accent": "ivory",
+      "narration": "By 1689, thinkers separated church and state. Power finally had limits.",
+      "durationSec": 3.8,
+      "canvas": "light",
+      "accent": "cobalt",
+      "sfx": "tick",
       "visual": {
         "heading": "Breaking Three Monopolies",
         "items": [
           {
             "year": "1450",
             "title": "Printing Press",
-            "detail": "Information freed from gatekeepers"
+            "detail": "Books freed from kings"
           },
           {
             "year": "1689",
-            "title": "Enlightenment",
-            "detail": "Church separated from state"
-          },
-          {
-            "year": "1971",
-            "title": "Pure Fiat Era",
-            "detail": "Money unanchored from gold"
+            "title": "Church & State",
+            "detail": "Belief freed from rulers"
           },
           {
             "year": "2009",
             "title": "Bitcoin",
-            "detail": "State separated from money",
+            "detail": "Money freed from politics",
             "highlight": true
           }
         ]
       }
     },
     {
+      "id": "one-left",
+      "type": "punch-beat",
+      "narration": "Yet one huge power stayed tied to politicians: money.",
+      "durationSec": 3.1,
+      "canvas": "alert",
+      "accent": "gold",
+      "sfx": "pop",
+      "visual": {
+        "icon": "money",
+        "kicker": "THE MISSING PIECE",
+        "headline": "Politics Kept Money",
+        "highlightWord": "Money",
+        "subtext": "The last royal monopoly"
+      }
+    },
+    {
       "id": "hayek-quote",
       "type": "quote-moment",
-      "narration": "Economist Friedrich Hayek warned in 1984 that we would never have sound money again until we took it out of political hands.",
-      "durationSec": 7.5,
+      "narration": "Nobel winner Friedrich Hayek gave a stark warning in 1984 about governments.",
+      "durationSec": 4.1,
+      "canvas": "deep",
       "accent": "gold",
+      "sfx": "chime",
       "visual": {
-        "quote": "We shall never have a good money again before we take the thing out of the hands of government.",
+        "quote": "We shall never have good money again until we take it out of the hands of government.",
         "author": "Friedrich Hayek",
         "year": "1984",
-        "context": "Nobel Laureate in Economics"
+        "context": "Nobel Prize Economist"
+      }
+    },
+    {
+      "id": "bitcoin-limit",
+      "type": "stat-reveal",
+      "narration": "Then in 2009, Bitcoin launched with one clear math limit.",
+      "durationSec": 3.5,
+      "canvas": "pop",
+      "accent": "ivory",
+      "sfx": "pop",
+      "visual": {
+        "kicker": "LAUNCHED IN 2009",
+        "value": "21M",
+        "unit": "MAX COINS",
+        "label": "Hard math limit built into code",
+        "sublabel": "No leader can ever print extra"
       }
     },
     {
       "id": "architecture-shift",
       "type": "diagram-flow",
-      "narration": "In 2009, Bitcoin introduced a neutral network run by open math instead of central committees. No single ruler can print more or freeze your savings.",
-      "durationSec": 8.5,
+      "narration": "Instead of trusting politicians, anyone can check the open network themselves.",
+      "durationSec": 3.8,
+      "canvas": "light",
       "accent": "emerald",
+      "sfx": "whoosh",
       "visual": {
-        "heading": "From Rulers to Open Rules",
+        "heading": "Rulers vs. Open Rules",
         "mode": "centralized-vs-p2p",
-        "caption": "No central gatekeeper. Anyone can verify.",
-        "nodes": ["Central Gatekeepers", "Peer-to-Peer Bitcoin"]
+        "caption": "No gatekeeper in the middle",
+        "nodes": ["Closed Control", "Open Network"]
       }
     },
     {
       "id": "two-eras",
       "type": "split-compare",
-      "narration": "The Enlightenment didn't abolish government. It drew healthy boundaries around power. First belief. Then speech. Now money.",
-      "durationSec": 8.0,
-      "accent": "gold",
+      "narration": "Good rules don't erase government. They simply draw fair, healthy boundaries.",
+      "durationSec": 3.8,
+      "canvas": "deep",
+      "accent": "emerald",
+      "sfx": "pop",
       "visual": {
-        "heading": "Healthy Boundaries",
+        "heading": "Two Ways to Run Money",
         "left": {
-          "label": "State Money",
-          "badge": "DISCRETION",
+          "label": "Government Money",
+          "badge": "TRUST RULERS",
           "points": [
-            "Supply expands by decree",
-            "Accounts can be frozen",
-            "Trust the committee"
+            "Politicians can print more",
+            "Banks can freeze accounts",
+            "Rules shift every election"
           ],
           "tone": "crimson"
         },
@@ -109,24 +194,42 @@
           "label": "Bitcoin",
           "badge": "OPEN RULES",
           "points": [
-            "Fixed 21M hard cap",
-            "Permissionless access",
-            "Verify the math"
+            "Fixed 21 million limit",
+            "No permission needed",
+            "Same rules for everyone"
           ],
           "tone": "emerald"
         }
       }
     },
     {
+      "id": "three-freedoms",
+      "type": "punch-beat",
+      "narration": "First came free belief. Next came free speech. Now money.",
+      "durationSec": 3.5,
+      "canvas": "light",
+      "accent": "orange",
+      "sfx": "tick",
+      "visual": {
+        "icon": "globe",
+        "kicker": "THE BIG PATTERN",
+        "headline": "Rules, Not Rulers",
+        "highlightWord": "Rules,",
+        "subtext": "Belief, speech, and now savings"
+      }
+    },
+    {
       "id": "cta",
       "type": "call-to-action",
-      "narration": "Forget the crypto hype. Ask the deeper question: what happens when money follows rules, not rulers? Follow for the full series.",
-      "durationSec": 7.0,
+      "narration": "Next up: how Bitcoin mirrors the 1450 printing press.",
+      "durationSec": 3.2,
+      "canvas": "deep",
       "accent": "gold",
+      "sfx": "chime",
       "visual": {
         "headline": "Rules Without Rulers",
-        "subline": "Read the full Second Enlightenment essay — link in description",
-        "thesisTag": "SEPARATION OF STATE & MONEY"
+        "subline": "Follow Plain Money — Part 2 is next",
+        "thesisTag": "PLAIN MONEY · PART 1"
       }
     }
   ]

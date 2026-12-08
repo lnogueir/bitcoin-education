@@ -20,6 +20,7 @@ import {
   type DiscoveredShort,
 } from "./lib/content-loader";
 import { loadDotEnv } from "./lib/env";
+import { ensureSfxAssets } from "./generate-sfx";
 import { generateVoiceForShort } from "./generate-voice";
 import { syncShortsRegistry } from "./sync-registry";
 
@@ -173,6 +174,8 @@ async function main(): Promise<void> {
 
   const withVoice = Boolean(flags["with-voice"]);
   const withThumb = Boolean(flags.thumb);
+  const noMusic = Boolean(flags["no-music"]);
+  const noSfx = Boolean(flags["no-sfx"]);
   const outDirArg = typeof flags["out-dir"] === "string" ? flags["out-dir"] : "out";
   const outRoot = assertPathInside(
     PROJECT_ROOT,
@@ -190,7 +193,7 @@ async function main(): Promise<void> {
     targets = [resolveShortTarget(flags.short)];
   } else {
     console.error(
-      "Usage: npm run render -- --short <id-or-path> | --all [--format 9:16|16:9] [--thumb] [--with-voice] [--out-dir out] [--browser-executable <path>]"
+      "Usage: npm run render -- --short <id-or-path> | --all [--format 9:16|16:9] [--thumb] [--with-voice] [--no-music] [--no-sfx] [--out-dir out] [--browser-executable <path>]"
     );
     process.exit(1);
   }
@@ -213,8 +216,36 @@ async function main(): Promise<void> {
   // Keep studio registry synced
   syncShortsRegistry();
 
-  // Ensure public dir exists for Remotion staticFile()
+  // Ensure public dir and programmatic SFX/ambient bed assets exist before bundling
   fs.mkdirSync(PUBLIC_DIR, { recursive: true });
+  const sfxResult = ensureSfxAssets(PUBLIC_DIR);
+  if (sfxResult.created.length > 0) {
+    console.log(
+      `Generated ${sfxResult.created.length} SFX asset(s) in public/audio-fx/`
+    );
+  }
+
+  const customMusicPath = assertPathInside(
+    PUBLIC_DIR,
+    path.join(PUBLIC_DIR, "music", "bed.mp3")
+  );
+  const resolvedBedFile = fs.existsSync(customMusicPath)
+    ? "music/bed.mp3"
+    : "audio-fx/bed.wav";
+
+  const audioFx: {
+    sfxEnabled: boolean;
+    musicEnabled: boolean;
+    musicBedFile?: string;
+  } = {
+    sfxEnabled: !noSfx,
+    musicEnabled: !noMusic,
+    musicBedFile: noMusic ? undefined : resolvedBedFile,
+  };
+
+  console.log(
+    `Audio FX: sfx=${audioFx.sfxEnabled ? "on" : "off"}, music=${audioFx.musicEnabled ? resolvedBedFile : "off"}`
+  );
 
   console.log(`\nBundling Remotion project...`);
   const entryPoint = path.join(PROJECT_ROOT, "src", "index.ts");
@@ -241,6 +272,7 @@ async function main(): Promise<void> {
     const inputProps = {
       short: target.short,
       timing: safeTiming,
+      audioFx,
     };
 
     const composition = await selectComposition({

@@ -2,126 +2,234 @@
   "id": "02-printing-press-of-money",
   "episode": "01-separation-of-state-and-money",
   "locale": "en",
-  "series": "THE SECOND ENLIGHTENMENT",
-  "title": "The Printing Press of Money",
-  "hook": "In 1440, copying a book required a royal gatekeeper. Gutenberg didn't argue with gatekeepers—he changed the architecture.",
+  "series": "PLAIN MONEY",
+  "title": "Why Bitcoin Works Like the Printing Press",
+  "hook": "In 1440, copying one book took months by hand. Whoever controlled the scribes controlled what everyone read.",
   "bridge": "history-philosophy",
   "cta": {
-    "headline": "Architecture Changes History",
-    "subline": "Explore the full essay in the description"
+    "headline": "New Tools Change History",
+    "subline": "Follow Plain Money — The Silent Tax is next"
   },
   "social": {
-    "youtubeTitle": "Why Bitcoin Is the Printing Press of Money",
-    "description": "Gutenberg didn't persuade monarchs to allow free speech—movable type made censorship impractical. Here is why Bitcoin applies the exact same architectural shift to money. Full essay: [LINK_TO_ESSAY]",
-    "hashtags": ["#Bitcoin", "#History", "#PrintingPress", "#Economics", "#Technology"]
+    "youtubeTitle": "Why Bitcoin Works Like the 1450 Printing Press",
+    "description": "Gutenberg didn't ask kings for permission to print books—he built a machine that made blocking them impossible. Plain Money breaks down why Bitcoin applies that exact same shift to money.",
+    "hashtags": ["#PlainMoney", "#History", "#PrintingPress", "#Bitcoin", "#MoneyExplained"]
   },
   "scenes": [
     {
       "id": "hook",
-      "type": "title-card",
-      "narration": "Before 1450, copying a single book took months by hand. Whoever controlled the scribes controlled what entire nations were allowed to think.",
-      "durationSec": 7.5,
+      "type": "punch-beat",
+      "narration": "In 1440, copying one book took months.",
+      "durationSec": 2.6,
+      "canvas": "deep",
       "accent": "gold",
+      "sfx": "pop",
       "visual": {
-        "kicker": "ARCHITECTURE OVER PERMISSION",
-        "headline": "The Printing Press of Money",
-        "subtitle": "How technology breaks monopolies without violence."
+        "icon": "clock",
+        "kicker": "BEFORE 1450",
+        "headline": "One Book Took Months",
+        "highlightWord": "Months",
+        "subtext": "Copied slowly by royal scribes"
+      }
+    },
+    {
+      "id": "royal-filter",
+      "type": "punch-beat",
+      "narration": "Whoever controlled the scribes controlled what everyone read.",
+      "durationSec": 2.8,
+      "canvas": "alert",
+      "accent": "ivory",
+      "sfx": "tick",
+      "visual": {
+        "icon": "lock",
+        "kicker": "TOTAL FILTER",
+        "headline": "Gatekeepers Owned Truth",
+        "highlightWord": "Gatekeepers",
+        "subtext": "One stamp could erase ideas"
+      }
+    },
+    {
+      "id": "gutenberg",
+      "type": "title-card",
+      "narration": "Gutenberg didn't beg kings for permission to print books.",
+      "durationSec": 3.1,
+      "canvas": "light",
+      "accent": "cobalt",
+      "sfx": "whoosh",
+      "visual": {
+        "kicker": "1450 BREAKTHROUGH",
+        "headline": "The Printing Press",
+        "subtitle": "New tools beat old gatekeepers"
+      }
+    },
+    {
+      "id": "new-tool",
+      "type": "punch-beat",
+      "narration": "He built a machine that made blocking books impossible.",
+      "durationSec": 3.1,
+      "canvas": "pop",
+      "accent": "ivory",
+      "sfx": "pop",
+      "visual": {
+        "icon": "bolt",
+        "kicker": "DESIGN OVER POLITICS",
+        "headline": "Too Fast to Block",
+        "highlightWord": "Block",
+        "subtext": "Books spread faster than bans"
       }
     },
     {
       "id": "gutenberg-to-bitcoin",
       "type": "timeline",
-      "narration": "Johannes Gutenberg didn't beg kings to allow free speech. His movable-type press made censorship impractical, unlocking modern science, literacy, and democracy.",
-      "durationSec": 9.0,
-      "accent": "ivory",
+      "narration": "First the press freed books. Later the internet freed global speech.",
+      "durationSec": 3.8,
+      "canvas": "deep",
+      "accent": "gold",
+      "sfx": "tick",
       "visual": {
-        "heading": "When Gatekeepers Disappear",
+        "heading": "When Gatekeepers Fade",
         "items": [
           {
             "year": "1450",
-            "title": "Movable Type",
-            "detail": "Permissionless books & science"
+            "title": "Printing Press",
+            "detail": "Open books for everyone"
           },
           {
             "year": "1990s",
             "title": "Open Internet",
-            "detail": "Permissionless global publishing"
+            "detail": "Anyone can publish worldwide"
           },
           {
             "year": "2009",
-            "title": "Bitcoin Protocol",
-            "detail": "Permissionless digital scarcity",
+            "title": "Bitcoin",
+            "detail": "Open money without banks",
             "highlight": true
           }
         ]
       }
     },
     {
+      "id": "money-stuck",
+      "type": "punch-beat",
+      "narration": "Yet money stayed stuck back in the 1440s.",
+      "durationSec": 2.8,
+      "canvas": "alert",
+      "accent": "gold",
+      "sfx": "pop",
+      "visual": {
+        "icon": "money",
+        "kicker": "STILL GATEKEPT",
+        "headline": "Money Never Upgraded",
+        "highlightWord": "Never",
+        "subtext": "Still controlled from the top"
+      }
+    },
+    {
       "id": "books-vs-money",
       "type": "split-compare",
-      "narration": "Money today sits where books sat in 1440. Every digital dollar moves through layers of banks and payment processors that can block, reverse, or dilute it.",
-      "durationSec": 9.0,
-      "accent": "gold",
+      "narration": "Every digital payment passes through banks that can block or reverse it.",
+      "durationSec": 4.1,
+      "canvas": "light",
+      "accent": "crimson",
+      "sfx": "whoosh",
       "visual": {
-        "heading": "Two Monopolies, One Pattern",
+        "heading": "Same Old Bottleneck",
         "left": {
-          "label": "Pre-1450 Books",
-          "badge": "GATEKEPT",
+          "label": "1440 Books",
+          "badge": "CLOSED",
           "points": [
             "Copied only by scribes",
-            "Censored by monarchs",
-            "Trust the institution"
+            "Blocked by kings",
+            "Trust the crown"
           ],
           "tone": "muted"
         },
         "right": {
-          "label": "Modern Banking",
-          "badge": "GATEKEPT",
+          "label": "Today's Banking",
+          "badge": "CLOSED",
           "points": [
-            "Issued by central banks",
-            "Frozen by intermediaries",
-            "Trust the ledger"
+            "Printed by central banks",
+            "Frozen by middlemen",
+            "Trust the bank"
           ],
           "tone": "crimson"
         }
       }
     },
     {
-      "id": "satoshi-quote",
+      "id": "trust-quote",
       "type": "quote-moment",
-      "narration": "In 2009, Satoshi Nakamoto put it plainly: the root problem with conventional currency is all the trust required to make it work.",
-      "durationSec": 8.0,
+      "narration": "Bitcoin's creator nailed the problem: old money needs too much trust.",
+      "durationSec": 3.8,
+      "canvas": "deep",
       "accent": "gold",
+      "sfx": "chime",
       "visual": {
-        "quote": "The root problem with conventional currency is all the trust that's required to make it work.",
-        "author": "Satoshi Nakamoto",
+        "quote": "The root problem with old money is all the trust required to make it work.",
+        "author": "Bitcoin's Creator",
         "year": "2009",
-        "context": "P2P Foundation Announcement"
+        "context": "Launch Announcement"
       }
     },
     {
       "id": "open-verification",
       "type": "diagram-flow",
-      "narration": "Bitcoin replaced trusted gatekeepers with an open peer-to-peer ledger. Anyone with an ordinary computer can verify the 21 million supply cap in minutes.",
-      "durationSec": 9.0,
+      "narration": "Bitcoin swapped private bank ledgers for one public list anyone checks.",
+      "durationSec": 3.8,
+      "canvas": "light",
       "accent": "emerald",
+      "sfx": "whoosh",
       "visual": {
-        "heading": "Permissionless Verification",
+        "heading": "No Middleman Required",
         "mode": "centralized-vs-p2p",
-        "caption": "Open code replaces closed ledgers.",
-        "nodes": ["Monetary Monopoly", "Open Verification"]
+        "caption": "Anyone with a laptop can verify every coin",
+        "nodes": ["Private Banks", "Open Public List"]
+      }
+    },
+    {
+      "id": "cap-check",
+      "type": "stat-reveal",
+      "narration": "In minutes, any laptop can verify the 21 million limit.",
+      "durationSec": 3.5,
+      "canvas": "pop",
+      "accent": "ivory",
+      "sfx": "pop",
+      "visual": {
+        "kicker": "CHECK IT YOURSELF",
+        "value": "21M",
+        "unit": "HARD LIMIT",
+        "label": "Verified by everyday people worldwide",
+        "sublabel": "Zero secret printing allowed"
+      }
+    },
+    {
+      "id": "mirror",
+      "type": "punch-beat",
+      "narration": "The press freed knowledge. Bitcoin frees your hard work.",
+      "durationSec": 3.1,
+      "canvas": "deep",
+      "accent": "emerald",
+      "sfx": "tick",
+      "visual": {
+        "icon": "scale",
+        "kicker": "THE BIG SHIFT",
+        "headline": "Press Freed Ideas. Code Freed Cash.",
+        "highlightWord": "Code",
+        "subtext": "No permission needed to save"
       }
     },
     {
       "id": "cta",
       "type": "call-to-action",
-      "narration": "The printing press freed knowledge. Bitcoin frees the measuring stick of human labor. Subscribe for calm, jargon-free monetary history.",
-      "durationSec": 7.0,
-      "accent": "gold",
+      "narration": "Next: why working harder still feels like falling behind.",
+      "durationSec": 3.2,
+      "canvas": "light",
+      "accent": "cobalt",
+      "sfx": "chime",
       "visual": {
-        "headline": "Architecture Changes History",
-        "subline": "Explore the full essay in the description",
-        "thesisTag": "SEPARATION OF STATE & MONEY"
+        "headline": "New Tools Change History",
+        "subline": "Follow Plain Money — The Silent Tax is next",
+        "thesisTag": "PLAIN MONEY · PART 2"
       }
     }
   ]

@@ -1,34 +1,43 @@
 import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { TimelineScene as TimelineSceneType } from "../../schema/episode";
-import {
-  COLORS,
-  FONTS,
-  getAccentPalette,
-  getLayoutMetrics,
-} from "../../lib/theme";
+import { FONTS, getLayoutMetrics, type CanvasTheme } from "../../lib/theme";
 
 interface Props {
   scene: TimelineSceneType;
+  durationFrames: number;
+  canvasTheme: CanvasTheme;
+  sceneIndex: number;
 }
 
-export const TimelineScene: React.FC<Props> = ({ scene }) => {
+export const TimelineScene: React.FC<Props> = ({
+  scene,
+  durationFrames,
+  canvasTheme,
+}) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const layout = getLayoutMetrics(width, height);
-  const palette = getAccentPalette(scene.accent);
   const { heading, items } = scene.visual;
 
+  // Speech-paced spine & items spanning 8% -> 72% of durationFrames
+  const headingStart = Math.round(durationFrames * 0.04);
+  const spineStart = Math.round(durationFrames * 0.08);
+  const spineEnd = Math.round(durationFrames * 0.72);
+  const itemStep = Math.max(
+    4,
+    Math.round((spineEnd - spineStart) / Math.max(1, items.length))
+  );
+
   const headingSpring = spring({
-    frame,
+    frame: Math.max(0, frame - headingStart),
     fps,
-    config: { damping: 18, stiffness: 150 },
+    config: { damping: 16, stiffness: 170 },
   });
 
-  const spineSpring = spring({
-    frame: Math.max(0, frame - 4),
-    fps,
-    config: { damping: 24, stiffness: 80 },
+  const spineProgress = interpolate(frame, [spineStart, spineEnd], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
   });
 
   const isHorizontal = !layout.isPortrait && items.length <= 4;
@@ -46,7 +55,7 @@ export const TimelineScene: React.FC<Props> = ({ scene }) => {
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
-        gap: isDenseLandscape ? 18 : isDense ? 24 : layout.isPortrait ? 34 : 36,
+        gap: isDenseLandscape ? 16 : isDense ? 22 : layout.isPortrait ? 30 : 32,
       }}
     >
       {heading && (
@@ -57,8 +66,8 @@ export const TimelineScene: React.FC<Props> = ({ scene }) => {
             fontFamily: FONTS.mono,
             fontSize: layout.isPortrait ? 24 : 22,
             fontWeight: 700,
-            letterSpacing: "0.2em",
-            color: palette.bright,
+            letterSpacing: "0.18em",
+            color: canvasTheme.inkPrimary,
             textTransform: "uppercase",
           }}
         >
@@ -67,25 +76,24 @@ export const TimelineScene: React.FC<Props> = ({ scene }) => {
       )}
 
       {isHorizontal ? (
-        /* Horizontal timeline rail for landscape 16:9 */
         <div style={{ position: "relative", paddingTop: 28 }}>
-          {/* Horizontal animated spine */}
           <div
             style={{
               position: "absolute",
               top: 40,
               left: 24,
               right: 24,
-              height: 3,
-              backgroundColor: "rgba(245, 242, 234, 0.14)",
+              height: 5,
+              borderRadius: 99,
+              backgroundColor: canvasTheme.progressTrack,
               overflow: "hidden",
             }}
           >
             <div
               style={{
-                width: `${spineSpring * 100}%`,
+                width: `${spineProgress * 100}%`,
                 height: "100%",
-                background: `linear-gradient(90deg, ${palette.main}, ${palette.bright})`,
+                backgroundColor: canvasTheme.accent,
               }}
             />
           </div>
@@ -94,14 +102,14 @@ export const TimelineScene: React.FC<Props> = ({ scene }) => {
             style={{
               display: "grid",
               gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))`,
-              gap: 24,
+              gap: 22,
             }}
           >
             {items.map((item, idx) => {
               const itemSpring = spring({
-                frame: Math.max(0, frame - 8 - idx * 8),
+                frame: Math.max(0, frame - (spineStart + idx * itemStep)),
                 fps,
-                config: { damping: 16, stiffness: 140 },
+                config: { damping: 14, stiffness: 170 },
               });
               const highlight = Boolean(item.highlight);
 
@@ -116,19 +124,15 @@ export const TimelineScene: React.FC<Props> = ({ scene }) => {
                     gap: 18,
                   }}
                 >
-                  {/* Node dot */}
                   <div
                     style={{
-                      width: 24,
-                      height: 24,
+                      width: 26,
+                      height: 26,
                       borderRadius: 999,
                       backgroundColor: highlight
-                        ? palette.bright
-                        : COLORS.obsidianMid,
-                      border: `3px solid ${highlight ? palette.bright : palette.main}`,
-                      boxShadow: highlight
-                        ? `0 0 24px ${palette.main}`
-                        : `0 0 10px ${palette.glow}`,
+                        ? canvasTheme.accent
+                        : canvasTheme.cardBg,
+                      border: `4px solid ${highlight ? canvasTheme.inkPrimary : canvasTheme.accent}`,
                       marginLeft: 12,
                     }}
                   />
@@ -136,34 +140,38 @@ export const TimelineScene: React.FC<Props> = ({ scene }) => {
                   <div
                     style={{
                       backgroundColor: highlight
-                        ? palette.soft
-                        : COLORS.surface,
-                      border: `1px solid ${highlight ? palette.border : COLORS.surfaceBorder}`,
+                        ? canvasTheme.captionPillBg
+                        : canvasTheme.cardBg,
+                      border: `2.5px solid ${canvasTheme.cardBorder}`,
                       borderRadius: 20,
-                      padding: "22px 24px",
+                      padding: "20px 22px",
                       display: "flex",
                       flexDirection: "column",
                       gap: 10,
+                      boxShadow: canvasTheme.cardShadow,
                     }}
                   >
                     <span
                       style={{
                         fontFamily: FONTS.mono,
-                        fontSize: 24,
-                        fontWeight: 800,
-                        color: highlight ? palette.bright : COLORS.goldLight,
-                        letterSpacing: "0.06em",
+                        fontSize: 23,
+                        fontWeight: 700,
+                        color: highlight
+                          ? canvasTheme.captionPillText
+                          : canvasTheme.accent,
                       }}
                     >
                       {item.year}
                     </span>
                     <span
                       style={{
-                        fontFamily: FONTS.serif,
+                        fontFamily: FONTS.display,
                         fontSize: 27,
-                        fontWeight: 700,
-                        color: COLORS.ivory,
-                        lineHeight: 1.2,
+                        fontWeight: 800,
+                        color: highlight
+                          ? canvasTheme.captionPillText
+                          : canvasTheme.inkPrimary,
+                        lineHeight: 1.18,
                       }}
                     >
                       {item.title}
@@ -171,10 +179,13 @@ export const TimelineScene: React.FC<Props> = ({ scene }) => {
                     {item.detail && (
                       <span
                         style={{
-                          fontFamily: FONTS.sans,
-                          fontSize: 20,
-                          lineHeight: 1.38,
-                          color: COLORS.ivoryMuted,
+                          fontFamily: FONTS.body,
+                          fontSize: 19,
+                          fontWeight: 500,
+                          lineHeight: 1.35,
+                          color: highlight
+                            ? canvasTheme.captionPillText
+                            : canvasTheme.inkSecondary,
                         }}
                       >
                         {item.detail}
@@ -187,42 +198,41 @@ export const TimelineScene: React.FC<Props> = ({ scene }) => {
           </div>
         </div>
       ) : (
-        /* Vertical editorial timeline spine for 9:16 (and 5+ item timelines) */
         <div
           style={{
             position: "relative",
             display: "flex",
             flexDirection: "column",
-            gap: isDenseLandscape ? 11 : isDense ? 16 : 26,
-            paddingLeft: isDenseLandscape ? 38 : 44,
+            gap: isDenseLandscape ? 11 : isDense ? 15 : 22,
+            paddingLeft: isDenseLandscape ? 40 : 46,
           }}
         >
-          {/* Vertical spine */}
           <div
             style={{
               position: "absolute",
               left: 14,
               top: 14,
               bottom: 14,
-              width: 3,
-              backgroundColor: "rgba(245, 242, 234, 0.14)",
+              width: 5,
+              borderRadius: 99,
+              backgroundColor: canvasTheme.progressTrack,
               overflow: "hidden",
             }}
           >
             <div
               style={{
                 width: "100%",
-                height: `${spineSpring * 100}%`,
-                background: `linear-gradient(180deg, ${palette.main}, ${palette.bright})`,
+                height: `${spineProgress * 100}%`,
+                backgroundColor: canvasTheme.accent,
               }}
             />
           </div>
 
           {items.map((item, idx) => {
             const itemSpring = spring({
-              frame: Math.max(0, frame - 8 - idx * 8),
+              frame: Math.max(0, frame - (spineStart + idx * itemStep)),
               fps,
-              config: { damping: 16, stiffness: 145 },
+              config: { damping: 14, stiffness: 170 },
             });
             const highlight = Boolean(item.highlight);
 
@@ -235,38 +245,37 @@ export const TimelineScene: React.FC<Props> = ({ scene }) => {
                   transform: `translateX(${interpolate(itemSpring, [0, 1], [28, 0])}px)`,
                 }}
               >
-                {/* Timeline node */}
                 <div
                   style={{
                     position: "absolute",
-                    left: isDenseLandscape ? -33 : -40,
-                    top: isDenseLandscape ? 16 : isDense ? 19 : 24,
-                    width: highlight ? 20 : 16,
-                    height: highlight ? 20 : 16,
+                    left: isDenseLandscape ? -35 : -41,
+                    top: isDenseLandscape ? 15 : isDense ? 19 : 24,
+                    width: highlight ? 22 : 18,
+                    height: highlight ? 22 : 18,
                     borderRadius: 999,
                     backgroundColor: highlight
-                      ? palette.bright
-                      : COLORS.obsidianMid,
-                    border: `3px solid ${highlight ? palette.bright : palette.main}`,
-                    boxShadow: highlight
-                      ? `0 0 24px ${palette.main}`
-                      : `0 0 10px ${palette.glow}`,
+                      ? canvasTheme.accent
+                      : canvasTheme.cardBg,
+                    border: `4px solid ${highlight ? canvasTheme.inkPrimary : canvasTheme.accent}`,
                   }}
                 />
 
                 <div
                   style={{
-                    backgroundColor: highlight ? palette.soft : COLORS.surface,
-                    border: `1px solid ${highlight ? palette.border : COLORS.surfaceBorder}`,
+                    backgroundColor: highlight
+                      ? canvasTheme.captionPillBg
+                      : canvasTheme.cardBg,
+                    border: `2.5px solid ${canvasTheme.cardBorder}`,
                     borderRadius: isDenseLandscape ? 14 : 20,
                     padding: isDenseLandscape
                       ? "11px 20px"
                       : isDense
                         ? "15px 24px"
-                        : "24px 30px",
+                        : "22px 28px",
                     display: "flex",
                     flexDirection: "column",
                     gap: isDenseLandscape ? 4 : isDense ? 6 : 8,
+                    boxShadow: canvasTheme.cardShadow,
                   }}
                 >
                   <div
@@ -287,16 +296,17 @@ export const TimelineScene: React.FC<Props> = ({ scene }) => {
                             : layout.isPortrait
                               ? 25
                               : 22,
-                        fontWeight: 800,
-                        color: highlight ? palette.bright : COLORS.goldLight,
-                        letterSpacing: "0.06em",
+                        fontWeight: 700,
+                        color: highlight
+                          ? canvasTheme.captionPillText
+                          : canvasTheme.accent,
                       }}
                     >
                       {item.year}
                     </span>
                     <span
                       style={{
-                        fontFamily: FONTS.serif,
+                        fontFamily: FONTS.display,
                         fontSize: isDenseLandscape
                           ? 22
                           : isDense
@@ -304,9 +314,11 @@ export const TimelineScene: React.FC<Props> = ({ scene }) => {
                             : layout.isPortrait
                               ? 33
                               : 28,
-                        fontWeight: 700,
-                        color: COLORS.ivory,
-                        lineHeight: 1.18,
+                        fontWeight: 800,
+                        color: highlight
+                          ? canvasTheme.captionPillText
+                          : canvasTheme.inkPrimary,
+                        lineHeight: 1.16,
                       }}
                     >
                       {item.title}
@@ -315,7 +327,7 @@ export const TimelineScene: React.FC<Props> = ({ scene }) => {
                   {item.detail && (
                     <span
                       style={{
-                        fontFamily: FONTS.sans,
+                        fontFamily: FONTS.body,
                         fontSize: isDenseLandscape
                           ? 17
                           : isDense
@@ -323,8 +335,11 @@ export const TimelineScene: React.FC<Props> = ({ scene }) => {
                             : layout.isPortrait
                               ? 24
                               : 21,
+                        fontWeight: 500,
                         lineHeight: 1.32,
-                        color: COLORS.ivorySoft,
+                        color: highlight
+                          ? canvasTheme.captionPillText
+                          : canvasTheme.inkSecondary,
                       }}
                     >
                       {item.detail}

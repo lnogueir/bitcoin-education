@@ -1,78 +1,106 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import {
+  AbsoluteFill,
+  interpolate,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 import type { Accent } from "../schema/episode";
-import { COLORS, getAccentPalette } from "../lib/theme";
+import { resolveCanvasTheme, type CanvasTheme } from "../lib/theme";
 
 interface EditorialBackdropProps {
+  canvasTheme?: CanvasTheme;
   accent?: Accent;
+  sceneIndex?: number;
 }
 
 export const EditorialBackdrop: React.FC<EditorialBackdropProps> = ({
-  accent = "gold",
+  canvasTheme,
+  accent = "orange",
+  sceneIndex = 0,
 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
-  const palette = getAccentPalette(accent);
+  const theme = canvasTheme ?? resolveCanvasTheme("auto", accent, sceneIndex);
+  const isPortrait = height > width;
 
-  const gridDriftX = (frame * 0.22) % 80;
-  const gridDriftY = (frame * 0.14) % 80;
-  const glowPulse = interpolate(
-    Math.sin(frame * 0.03),
+  // Gentle living parallax drift for editorial dot-matrix grid
+  const dotDriftX = (frame * 0.45) % 44;
+  const dotDriftY = (frame * 0.28) % 44;
+
+  // Sweeping diagonal press-pop color ribbon with subtle drift
+  const ribbonShift = interpolate(
+    Math.sin(frame * 0.025 + sceneIndex * 1.1),
     [-1, 1],
-    [0.72, 1.0]
+    [-28, 28]
+  );
+  const spotlightPulse = interpolate(
+    Math.sin(frame * 0.04 + sceneIndex),
+    [-1, 1],
+    [0.82, 1.0]
   );
 
-  const isPortrait = height > width;
-  const glowCenterY = isPortrait ? "38%" : "44%";
-  const glowRadius = isPortrait ? "68%" : "58%";
+  const ribbonTop = isPortrait ? "64%" : "58%";
+  const ribbonAngle = sceneIndex % 2 === 0 ? -9 : 8;
 
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: COLORS.obsidian,
+        background: `linear-gradient(155deg, ${theme.bgFrom} 0%, ${theme.bgTo} 100%)`,
         overflow: "hidden",
       }}
     >
-      {/* Base obsidian depth gradient */}
+      {/* Ambient radial editorial spotlight */}
       <AbsoluteFill
         style={{
-          background: `radial-gradient(circle at 50% ${glowCenterY}, ${COLORS.obsidianMid} 0%, ${COLORS.obsidian} 74%)`,
+          opacity: spotlightPulse,
+          background: `radial-gradient(ellipse ${isPortrait ? "78%" : "62%"} 50% at 50% ${isPortrait ? "36%" : "44%"}, ${theme.spotlightColor} 0%, transparent 72%)`,
         }}
       />
 
-      {/* Ambient accent radial spotlight */}
+      {/* Crisp editorial dot-matrix / halftone pattern */}
       <AbsoluteFill
         style={{
-          opacity: glowPulse,
-          background: `radial-gradient(ellipse ${glowRadius} 46% at 50% ${glowCenterY}, ${palette.glow} 0%, transparent 70%)`,
-        }}
-      />
-
-      {/* Secondary faint counter-glow near bottom */}
-      <AbsoluteFill
-        style={{
-          background: `radial-gradient(ellipse 65% 32% at 50% 96%, rgba(247, 147, 26, 0.07) 0%, transparent 70%)`,
-        }}
-      />
-
-      {/* Subtle architectural editorial grid */}
-      <AbsoluteFill
-        style={{
-          opacity: 0.42,
-          backgroundImage: `
-            linear-gradient(to right, ${COLORS.hairline} 1px, transparent 1px),
-            linear-gradient(to bottom, ${COLORS.hairline} 1px, transparent 1px)
-          `,
-          backgroundSize: "80px 80px",
-          backgroundPosition: `${gridDriftX}px ${gridDriftY}px`,
+          backgroundImage: `radial-gradient(circle, ${theme.gridDotColor} 1.8px, transparent 1.8px)`,
+          backgroundSize: "44px 44px",
+          backgroundPosition: `${dotDriftX}px ${dotDriftY}px`,
           maskImage:
-            "radial-gradient(ellipse 86% 78% at 50% 48%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.18) 72%, transparent 100%)",
+            "radial-gradient(ellipse 92% 84% at 50% 48%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.28) 74%, transparent 100%)",
           WebkitMaskImage:
-            "radial-gradient(ellipse 86% 78% at 50% 48%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.18) 72%, transparent 100%)",
+            "radial-gradient(ellipse 92% 84% at 50% 48%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.28) 74%, transparent 100%)",
         }}
       />
 
-      {/* Subtle architectural corner registration marks */}
+      {/* Bold sweeping diagonal Modern Press Pop color ribbon */}
+      <div
+        style={{
+          position: "absolute",
+          left: "-18%",
+          right: "-18%",
+          top: ribbonTop,
+          height: isPortrait ? 190 : 140,
+          transform: `translateY(${ribbonShift}px) rotate(${ribbonAngle}deg)`,
+          backgroundColor: theme.ribbonAltColor,
+          borderTop: `4px solid ${theme.ribbonColor}`,
+          opacity: theme.mood === "pop" ? 0.55 : 0.72,
+          pointerEvents: "none",
+        }}
+      />
+
+      {/* Secondary thin top editorial accent stripe */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 8,
+          backgroundColor: theme.ribbonColor,
+          pointerEvents: "none",
+        }}
+      />
+
+      {/* Crisp print-style corner registration marks */}
       <svg
         width={width}
         height={height}
@@ -80,57 +108,21 @@ export const EditorialBackdrop: React.FC<EditorialBackdropProps> = ({
         style={{
           position: "absolute",
           inset: 0,
-          opacity: 0.22,
+          opacity: theme.isDark ? 0.24 : 0.18,
           pointerEvents: "none",
         }}
       >
-        <g stroke={COLORS.ivory} strokeWidth={1.2} fill="none">
-          {/* Top-left tick */}
-          <path d={`M 34 62 L 34 34 L 62 34`} />
-          {/* Top-right tick */}
-          <path d={`M ${width - 62} 34 L ${width - 34} 34 L ${width - 34} 62`} />
-          {/* Bottom-left tick */}
-          <path d={`M 34 ${height - 62} L 34 ${height - 34} L 62 ${height - 34}`} />
-          {/* Bottom-right tick */}
+        <g stroke={theme.inkPrimary} strokeWidth={2} fill="none">
+          <path d="M 28 56 L 28 28 L 56 28" />
+          <path d={`M ${width - 56} 28 L ${width - 28} 28 L ${width - 28} 56`} />
           <path
-            d={`M ${width - 62} ${height - 34} L ${width - 34} ${height - 34} L ${width - 34} ${height - 62}`}
+            d={`M 28 ${height - 56} L 28 ${height - 28} L 56 ${height - 28}`}
+          />
+          <path
+            d={`M ${width - 56} ${height - 28} L ${width - 28} ${height - 28} L ${width - 28} ${height - 56}`}
           />
         </g>
       </svg>
-
-      {/* Deterministic subtle film-grain SVG overlay */}
-      <svg
-        width="100%"
-        height="100%"
-        style={{
-          position: "absolute",
-          inset: 0,
-          opacity: 0.045,
-          mixBlendMode: "overlay",
-          pointerEvents: "none",
-        }}
-      >
-        <filter id="editorial-grain">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.82"
-            numOctaves={2}
-            seed={7}
-            stitchTiles="stitch"
-          />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#editorial-grain)" />
-      </svg>
-
-      {/* Soft cinematic edge vignette */}
-      <AbsoluteFill
-        style={{
-          background:
-            "radial-gradient(ellipse 92% 88% at 50% 50%, transparent 56%, rgba(4, 5, 8, 0.72) 100%)",
-          pointerEvents: "none",
-        }}
-      />
     </AbsoluteFill>
   );
 };

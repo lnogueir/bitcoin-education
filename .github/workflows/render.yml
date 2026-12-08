@@ -79,6 +79,7 @@ jobs:
           "$RUNNER_TEMP/venv-tts/bin/pip" install --no-cache-dir --upgrade pip
           "$RUNNER_TEMP/venv-tts/bin/pip" install --no-cache-dir "edge-tts>=7.0,<8"
           echo "$RUNNER_TEMP/venv-tts/bin" >> "$GITHUB_PATH"
+          echo "EDGE_TTS_PYTHON=$RUNNER_TEMP/venv-tts/bin/python" >> "$GITHUB_ENV"
           "$RUNNER_TEMP/venv-tts/bin/edge-tts" --version
           ffprobe -version | head -n 1
 
@@ -88,6 +89,9 @@ jobs:
           npm run validate
           npm run typecheck
           npm test
+
+      - name: Generate programmatic SFX and ambient music bed
+        run: npm run generate-sfx
 
       - name: Normalize target input and artifact suffix
         id: meta

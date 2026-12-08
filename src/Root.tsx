@@ -1,3 +1,4 @@
+import "./lib/fonts";
 import React from "react";
 import {
   Composition,
@@ -37,7 +38,11 @@ const calculateShortMetadata: CalculateMetadataFunction<
 };
 
 const ShortVideoEntry: React.FC<ShortCompositionProps> = (props) => (
-  <ShortVideo short={props.short} timing={props.timing} />
+  <ShortVideo
+    short={props.short}
+    timing={props.timing}
+    audioFx={props.audioFx}
+  />
 );
 
 const ThumbnailEntry: React.FC<ThumbCompositionProps> = (props) => (

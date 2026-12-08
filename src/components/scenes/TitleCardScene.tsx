@@ -1,50 +1,58 @@
 import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { TitleCardScene as TitleCardSceneType } from "../../schema/episode";
-import {
-  COLORS,
-  FONTS,
-  getAccentPalette,
-  getLayoutMetrics,
-} from "../../lib/theme";
+import { FONTS, getLayoutMetrics, type CanvasTheme } from "../../lib/theme";
 
 interface Props {
   scene: TitleCardSceneType;
+  durationFrames: number;
+  canvasTheme: CanvasTheme;
+  sceneIndex: number;
 }
 
-export const TitleCardScene: React.FC<Props> = ({ scene }) => {
+export const TitleCardScene: React.FC<Props> = ({
+  scene,
+  durationFrames,
+  canvasTheme,
+}) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const layout = getLayoutMetrics(width, height);
-  const palette = getAccentPalette(scene.accent);
   const { kicker, headline, subtitle } = scene.visual;
 
+  const kickerStart = Math.round(durationFrames * 0.05);
+  const ruleStart = Math.round(durationFrames * 0.08);
+  const wordsStart = Math.round(durationFrames * 0.12);
+  const wordsEnd = Math.round(durationFrames * 0.52);
+  const subtitleStart = Math.round(durationFrames * 0.48);
+
   const kickerSpring = spring({
-    frame,
+    frame: Math.max(0, frame - kickerStart),
     fps,
-    config: { damping: 16, stiffness: 160 },
+    config: { damping: 14, stiffness: 200 },
   });
 
   const ruleProgress = spring({
-    frame: Math.max(0, frame - 4),
-    fps,
-    config: { damping: 20, stiffness: 120 },
-  });
-
-  const words = headline.split(/\s+/).filter(Boolean);
-
-  const subtitleSpring = spring({
-    frame: Math.max(0, frame - 14 - Math.min(words.length, 6) * 2),
+    frame: Math.max(0, frame - ruleStart),
     fps,
     config: { damping: 18, stiffness: 140 },
   });
 
+  const words = headline.split(/\s+/).filter(Boolean);
+  const wordSpan = Math.max(2, (wordsEnd - wordsStart) / Math.max(1, words.length));
+
+  const subtitleSpring = spring({
+    frame: Math.max(0, frame - subtitleStart),
+    fps,
+    config: { damping: 16, stiffness: 150 },
+  });
+
   const headlineFontSize =
-    headline.length > 42
-      ? layout.headlineSize * 0.82
+    headline.length > 44
+      ? layout.headlineSize * 0.84
       : headline.length > 28
-        ? layout.headlineSize * 0.92
-        : layout.headlineSize * 1.06;
+        ? layout.headlineSize * 0.96
+        : layout.headlineSize * 1.1;
 
   return (
     <div
@@ -58,10 +66,10 @@ export const TitleCardScene: React.FC<Props> = ({ scene }) => {
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "flex-start",
-        gap: layout.isPortrait ? 34 : 26,
+        gap: layout.isPortrait ? 32 : 24,
       }}
     >
-      {/* Editorial Kicker Pill */}
+      {/* Editorial Kicker Stamp */}
       {kicker && (
         <div
           style={{
@@ -71,18 +79,22 @@ export const TitleCardScene: React.FC<Props> = ({ scene }) => {
             alignItems: "center",
             gap: 12,
             padding: layout.isPortrait ? "10px 22px" : "8px 18px",
-            borderRadius: 999,
-            backgroundColor: palette.soft,
-            border: `1px solid ${palette.border}`,
+            borderRadius: 12,
+            backgroundColor: canvasTheme.badgeBg,
+            color: canvasTheme.badgeText,
+            border: `2px solid ${canvasTheme.badgeBorder}`,
+            boxShadow: canvasTheme.isDark
+              ? "0 8px 20px rgba(0,0,0,0.28)"
+              : "0 5px 0 rgba(17,19,24,0.16)",
           }}
         >
           <span
             style={{
-              width: 8,
-              height: 8,
+              width: 10,
+              height: 10,
               borderRadius: 999,
-              backgroundColor: palette.bright,
-              boxShadow: `0 0 12px ${palette.main}`,
+              backgroundColor:
+                canvasTheme.mood === "pop" ? "#FF6B00" : canvasTheme.accent,
             }}
           />
           <span
@@ -90,8 +102,7 @@ export const TitleCardScene: React.FC<Props> = ({ scene }) => {
               fontFamily: FONTS.mono,
               fontSize: layout.kickerSize,
               fontWeight: 700,
-              letterSpacing: "0.2em",
-              color: palette.bright,
+              letterSpacing: "0.16em",
               textTransform: "uppercase",
             }}
           >
@@ -100,42 +111,42 @@ export const TitleCardScene: React.FC<Props> = ({ scene }) => {
         </div>
       )}
 
-      {/* Animated Gold Editorial Rule */}
+      {/* Bold Press-Pop Accent Bar */}
       <div
         style={{
-          width: `${interpolate(ruleProgress, [0, 1], [0, layout.isPortrait ? 200 : 180])}px`,
-          height: 4,
+          width: `${interpolate(ruleProgress, [0, 1], [0, layout.isPortrait ? 240 : 210])}px`,
+          height: 8,
           borderRadius: 99,
-          background: `linear-gradient(90deg, ${palette.main} 0%, ${palette.bright} 70%, transparent 100%)`,
-          boxShadow: `0 0 18px ${palette.glow}`,
+          backgroundColor: canvasTheme.accent,
         }}
       />
 
-      {/* Staggered Word-by-Word Editorial Serif Headline */}
+      {/* Staggered Word-by-Word Bricolage Grotesque Display Headline */}
       <h1
         style={{
           margin: 0,
-          fontFamily: FONTS.serif,
+          fontFamily: FONTS.display,
           fontSize: headlineFontSize,
-          fontWeight: 700,
-          lineHeight: 1.08,
-          letterSpacing: "-0.025em",
-          color: COLORS.ivory,
+          fontWeight: 800,
+          lineHeight: 1.04,
+          letterSpacing: "-0.03em",
+          color: canvasTheme.inkPrimary,
           maxWidth: layout.isPortrait ? "100%" : "86%",
           display: "flex",
           flexWrap: "wrap",
-          columnGap: headlineFontSize * 0.28,
+          columnGap: headlineFontSize * 0.25,
           rowGap: headlineFontSize * 0.08,
         }}
       >
         {words.map((word, idx) => {
+          const delay = Math.round(wordsStart + idx * Math.min(wordSpan, 5));
           const wordSpring = spring({
-            frame: Math.max(0, frame - 6 - idx * 3),
+            frame: Math.max(0, frame - delay),
             fps,
-            config: { damping: 16, stiffness: 170, mass: 0.75 },
+            config: { damping: 14, stiffness: 200, mass: 0.7 },
           });
-          const y = interpolate(wordSpring, [0, 1], [34, 0]);
-          const isLastWord = idx === words.length - 1 && words.length > 2;
+          const y = interpolate(wordSpring, [0, 1], [36, 0]);
+          const isAccentWord = idx === words.length - 1 && words.length > 2;
 
           return (
             <span
@@ -144,7 +155,14 @@ export const TitleCardScene: React.FC<Props> = ({ scene }) => {
                 display: "inline-block",
                 opacity: wordSpring,
                 transform: `translateY(${y}px)`,
-                color: isLastWord ? palette.bright : COLORS.ivory,
+                ...(isAccentWord
+                  ? {
+                      backgroundColor: canvasTheme.captionPillBg,
+                      color: canvasTheme.captionPillText,
+                      padding: "2px 16px 6px",
+                      borderRadius: 14,
+                    }
+                  : {}),
               }}
             >
               {word}
@@ -153,25 +171,28 @@ export const TitleCardScene: React.FC<Props> = ({ scene }) => {
         })}
       </h1>
 
-      {/* Crisp Subtitle */}
+      {/* Crisp Editorial Subtitle Card */}
       {subtitle && (
-        <p
+        <div
           style={{
-            margin: 0,
             opacity: subtitleSpring,
             transform: `translateY(${interpolate(subtitleSpring, [0, 1], [20, 0])}px)`,
-            fontFamily: FONTS.sans,
+            fontFamily: FONTS.body,
             fontSize: layout.subheadSize,
-            fontWeight: 400,
-            lineHeight: 1.42,
-            color: COLORS.ivorySoft,
-            maxWidth: layout.isPortrait ? "94%" : "72%",
-            borderLeft: `2px solid ${COLORS.surfaceBorder}`,
-            paddingLeft: 24,
+            fontWeight: 600,
+            lineHeight: 1.38,
+            color: canvasTheme.inkPrimary,
+            maxWidth: layout.isPortrait ? "95%" : "72%",
+            backgroundColor: canvasTheme.cardBg,
+            border: `2px solid ${canvasTheme.cardBorder}`,
+            borderLeft: `8px solid ${canvasTheme.accent}`,
+            borderRadius: 18,
+            padding: layout.isPortrait ? "20px 26px" : "16px 24px",
+            boxShadow: canvasTheme.cardShadow,
           }}
         >
           {subtitle}
-        </p>
+        </div>
       )}
     </div>
   );

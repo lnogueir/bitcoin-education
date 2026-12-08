@@ -1,34 +1,31 @@
 import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { StatRevealScene as StatRevealSceneType } from "../../schema/episode";
-import {
-  COLORS,
-  FONTS,
-  getAccentPalette,
-  getLayoutMetrics,
-} from "../../lib/theme";
+import { FONTS, getLayoutMetrics, type CanvasTheme } from "../../lib/theme";
 
 interface Props {
   scene: StatRevealSceneType;
+  durationFrames: number;
+  canvasTheme: CanvasTheme;
+  sceneIndex: number;
 }
 
 /**
  * Formats an animated count-up string only when the stat value represents a
  * single numeric figure (e.g. "21,000,000", "$36T", "96%", "10.4x").
- * Multi-number ranges or comparisons like "95% → <5%" or "Interest > Education"
- * are returned intact so they are never mangled.
  */
 function formatAnimatedValue(rawValue: string, progress: number): string {
-  if (/[→←↔<>]/.test(rawValue)) return rawValue;
+  if (/[→←↔<>=]/.test(rawValue)) return rawValue;
 
-  const match = rawValue.match(/^([^0-9-]*)(-?[0-9][0-9,]*(?:\.[0-9]+)?)([^0-9]*)$/);
+  const match = rawValue.match(
+    /^([^0-9-]*)(-?[0-9][0-9,]*(?:\.[0-9]+)?)([^0-9]*)$/
+  );
   if (!match) return rawValue;
 
   const prefix = match[1] ?? "";
   const numStr = match[2] ?? "";
   const suffix = match[3] ?? "";
 
-  // Only animate compact numeric tokens (skip prose phrases with embedded numbers)
   if (prefix.trim().length > 4 || suffix.trim().length > 6) {
     return rawValue;
   }
@@ -51,58 +48,76 @@ function formatAnimatedValue(rawValue: string, progress: number): string {
   return `${prefix}${formatted}${suffix}`;
 }
 
-export const StatRevealScene: React.FC<Props> = ({ scene }) => {
+export const StatRevealScene: React.FC<Props> = ({
+  scene,
+  durationFrames,
+  canvasTheme,
+}) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const layout = getLayoutMetrics(width, height);
-  const palette = getAccentPalette(scene.accent);
   const { kicker, value, unit, label, sublabel, comparison } = scene.visual;
 
+  // Pace across 8% -> 72% of durationFrames
+  const kickerStart = Math.round(durationFrames * 0.06);
+  const valueStart = Math.round(durationFrames * 0.12);
+  const underlineStart = Math.round(durationFrames * 0.28);
+  const labelStart = Math.round(durationFrames * 0.34);
+  const barStart = Math.round(durationFrames * 0.5);
+
   const kickerSpring = spring({
-    frame,
+    frame: Math.max(0, frame - kickerStart),
     fps,
-    config: { damping: 18, stiffness: 160 },
+    config: { damping: 16, stiffness: 180 },
   });
 
   const numberSpring = spring({
-    frame: Math.max(0, frame - 4),
+    frame: Math.max(0, frame - valueStart),
     fps,
-    config: { damping: 20, stiffness: 90, mass: 1.0 },
+    config: { damping: 14, stiffness: 130, mass: 0.9 },
+  });
+
+  const underlineSpring = spring({
+    frame: Math.max(0, frame - underlineStart),
+    fps,
+    config: { damping: 18, stiffness: 130 },
   });
 
   const labelSpring = spring({
-    frame: Math.max(0, frame - 14),
+    frame: Math.max(0, frame - labelStart),
     fps,
-    config: { damping: 18, stiffness: 140 },
+    config: { damping: 16, stiffness: 150 },
   });
 
   const barSpring = spring({
-    frame: Math.max(0, frame - 24),
+    frame: Math.max(0, frame - barStart),
     fps,
-    config: { damping: 18, stiffness: 100 },
+    config: { damping: 16, stiffness: 110 },
   });
 
+  const operatorMatch = value.match(/^(.+?)\s*([><→=])\s*(.+)$/);
   const displayValue = formatAnimatedValue(value, numberSpring);
+
   const valueFontSize =
     value.length > 18
       ? layout.isPortrait
-        ? 56
-        : 64
+        ? 58
+        : 66
       : value.length > 14
         ? layout.isPortrait
-          ? 64
-          : 72
+          ? 68
+          : 76
         : value.length > 10
           ? layout.isPortrait
             ? 88
             : 96
           : value.length > 6
             ? layout.isPortrait
-              ? 118
-              : 122
+              ? 122
+              : 126
             : layout.isPortrait
-              ? 148
-              : 144;
+              ? 156
+              : 152;
 
   const maxComparisonVal = comparison
     ? Math.max(Math.abs(comparison.fromValue), Math.abs(comparison.toValue), 1)
@@ -120,7 +135,7 @@ export const StatRevealScene: React.FC<Props> = ({ scene }) => {
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
-        gap: layout.isPortrait ? 34 : 26,
+        gap: layout.isPortrait ? 30 : 22,
         textAlign: "center",
       }}
     >
@@ -132,52 +147,104 @@ export const StatRevealScene: React.FC<Props> = ({ scene }) => {
             fontFamily: FONTS.mono,
             fontSize: layout.kickerSize,
             fontWeight: 700,
-            letterSpacing: "0.22em",
-            color: palette.bright,
+            letterSpacing: "0.18em",
+            color: canvasTheme.badgeText,
             textTransform: "uppercase",
             padding: "8px 20px",
             borderRadius: 999,
-            backgroundColor: palette.soft,
-            border: `1px solid ${palette.border}`,
+            backgroundColor: canvasTheme.badgeBg,
+            border: `2px solid ${canvasTheme.badgeBorder}`,
           }}
         >
           {kicker}
         </div>
       )}
 
-      {/* Giant animated metric readout */}
+      {/* Giant animated metric or text comparison readout */}
       <div
         style={{
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: 10,
-          transform: `scale(${interpolate(numberSpring, [0, 1], [0.9, 1])})`,
+          gap: 14,
+          transform: `scale(${interpolate(numberSpring, [0, 1], [0.86, 1])})`,
           opacity: interpolate(numberSpring, [0, 0.25, 1], [0, 1, 1]),
+          maxWidth: "100%",
         }}
       >
+        {operatorMatch ? (
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: layout.isPortrait ? 18 : 22,
+              fontFamily: FONTS.display,
+              fontSize: valueFontSize,
+              fontWeight: 800,
+              lineHeight: 1.06,
+              letterSpacing: "-0.03em",
+              color: canvasTheme.inkPrimary,
+            }}
+          >
+            <span>{operatorMatch[1]}</span>
+            <span
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                padding: "4px 22px 8px",
+                borderRadius: 18,
+                backgroundColor: canvasTheme.captionPillBg,
+                color: canvasTheme.captionPillText,
+                transform: `scale(${interpolate(underlineSpring, [0, 1], [0.75, 1.08])})`,
+                boxShadow: "0 10px 26px rgba(0,0,0,0.22)",
+              }}
+            >
+              {operatorMatch[2]}
+            </span>
+            <span>{operatorMatch[3]}</span>
+          </div>
+        ) : (
+          <div
+            style={{
+              fontFamily: FONTS.display,
+              fontSize: valueFontSize,
+              fontWeight: 800,
+              lineHeight: 0.98,
+              letterSpacing: "-0.04em",
+              color:
+                canvasTheme.mood === "pop"
+                  ? canvasTheme.inkPrimary
+                  : canvasTheme.accent,
+              textShadow: canvasTheme.isDark
+                ? `0 10px 34px ${canvasTheme.accentGlow}`
+                : "0 6px 0 rgba(17,19,24,0.10)",
+            }}
+          >
+            {displayValue}
+          </div>
+        )}
+
+        {/* Bold animated accent underline wipe */}
         <div
           style={{
-            fontFamily: FONTS.mono,
-            fontSize: valueFontSize,
-            fontWeight: 800,
-            lineHeight: 1.0,
-            letterSpacing: "-0.04em",
-            color: palette.bright,
-            textShadow: `0 0 42px ${palette.glow}`,
+            width: `${interpolate(underlineSpring, [0, 1], [0, layout.isPortrait ? 340 : 380])}px`,
+            height: 8,
+            borderRadius: 99,
+            backgroundColor: canvasTheme.accent,
           }}
-        >
-          {displayValue}
-        </div>
+        />
 
         {unit && (
           <div
             style={{
               fontFamily: FONTS.mono,
-              fontSize: layout.isPortrait ? 26 : 22,
-              fontWeight: 600,
-              letterSpacing: "0.24em",
-              color: COLORS.ivoryMuted,
+              fontSize: layout.isPortrait ? 25 : 22,
+              fontWeight: 700,
+              letterSpacing: "0.2em",
+              color: canvasTheme.inkSecondary,
               textTransform: "uppercase",
             }}
           >
@@ -194,17 +261,17 @@ export const StatRevealScene: React.FC<Props> = ({ scene }) => {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: 12,
-          maxWidth: layout.isPortrait ? "92%" : "72%",
+          gap: 10,
+          maxWidth: layout.isPortrait ? "94%" : "74%",
         }}
       >
         <div
           style={{
-            fontFamily: FONTS.serif,
+            fontFamily: FONTS.display,
             fontSize: layout.isPortrait ? 44 : 40,
             fontWeight: 700,
-            lineHeight: 1.18,
-            color: COLORS.ivory,
+            lineHeight: 1.15,
+            color: canvasTheme.inkPrimary,
           }}
         >
           {label}
@@ -212,10 +279,11 @@ export const StatRevealScene: React.FC<Props> = ({ scene }) => {
         {sublabel && (
           <div
             style={{
-              fontFamily: FONTS.sans,
+              fontFamily: FONTS.body,
               fontSize: layout.isPortrait ? 27 : 23,
-              lineHeight: 1.4,
-              color: COLORS.ivoryMuted,
+              fontWeight: 500,
+              lineHeight: 1.38,
+              color: canvasTheme.inkSecondary,
             }}
           >
             {sublabel}
@@ -228,15 +296,16 @@ export const StatRevealScene: React.FC<Props> = ({ scene }) => {
         <div
           style={{
             width: layout.isPortrait ? "100%" : "74%",
-            marginTop: 8,
-            backgroundColor: COLORS.surface,
-            border: `1px solid ${COLORS.surfaceBorder}`,
+            marginTop: 4,
+            backgroundColor: canvasTheme.cardBg,
+            border: `2.5px solid ${canvasTheme.cardBorder}`,
             borderRadius: 22,
-            padding: layout.isPortrait ? "28px 32px" : "24px 36px",
+            padding: layout.isPortrait ? "24px 30px" : "20px 32px",
             display: "flex",
             flexDirection: "column",
-            gap: 20,
+            gap: 18,
             textAlign: "left",
+            boxShadow: canvasTheme.cardShadow,
             opacity: interpolate(barSpring, [0, 0.2, 1], [0, 1, 1]),
           }}
         >
@@ -244,18 +313,16 @@ export const StatRevealScene: React.FC<Props> = ({ scene }) => {
             {
               lbl: comparison.fromLabel,
               val: comparison.fromValue,
-              color: COLORS.muted,
-              glow: "none",
+              color: canvasTheme.neutralColor,
             },
             {
               lbl: comparison.toLabel,
               val: comparison.toValue,
-              color: palette.main,
-              glow: `0 0 16px ${palette.glow}`,
+              color: canvasTheme.accent,
             },
           ].map((row, idx) => {
             const pct = Math.max(
-              6,
+              8,
               (Math.abs(row.val) / maxComparisonVal) * 100
             );
             const animatedWidth = pct * barSpring;
@@ -276,10 +343,13 @@ export const StatRevealScene: React.FC<Props> = ({ scene }) => {
                 >
                   <span
                     style={{
-                      fontFamily: FONTS.sans,
+                      fontFamily: FONTS.body,
                       fontSize: layout.isPortrait ? 23 : 20,
-                      color: idx === 1 ? COLORS.ivory : COLORS.ivoryMuted,
-                      fontWeight: idx === 1 ? 600 : 400,
+                      color:
+                        idx === 1
+                          ? canvasTheme.inkPrimary
+                          : canvasTheme.inkSecondary,
+                      fontWeight: idx === 1 ? 700 : 500,
                     }}
                   >
                     {row.lbl}
@@ -287,9 +357,12 @@ export const StatRevealScene: React.FC<Props> = ({ scene }) => {
                   <span
                     style={{
                       fontFamily: FONTS.mono,
-                      fontSize: layout.isPortrait ? 24 : 21,
+                      fontSize: layout.isPortrait ? 25 : 22,
                       fontWeight: 700,
-                      color: idx === 1 ? palette.bright : COLORS.ivorySoft,
+                      color:
+                        idx === 1
+                          ? canvasTheme.accent
+                          : canvasTheme.inkPrimary,
                     }}
                   >
                     {row.val.toLocaleString("en-US")}
@@ -299,9 +372,9 @@ export const StatRevealScene: React.FC<Props> = ({ scene }) => {
                 <div
                   style={{
                     width: "100%",
-                    height: layout.isPortrait ? 14 : 12,
+                    height: layout.isPortrait ? 16 : 14,
                     borderRadius: 999,
-                    backgroundColor: "rgba(245, 242, 234, 0.08)",
+                    backgroundColor: canvasTheme.progressTrack,
                     overflow: "hidden",
                   }}
                 >
@@ -311,7 +384,6 @@ export const StatRevealScene: React.FC<Props> = ({ scene }) => {
                       height: "100%",
                       borderRadius: 999,
                       backgroundColor: row.color,
-                      boxShadow: row.glow,
                     }}
                   />
                 </div>

@@ -1,7 +1,13 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import type { Bridge } from "../schema/episode";
-import { BRIDGE_LABELS, COLORS, FONTS, getLayoutMetrics } from "../lib/theme";
+import {
+  BRIDGE_LABELS,
+  CHANNEL_BRAND,
+  FONTS,
+  getLayoutMetrics,
+  type CanvasTheme,
+} from "../lib/theme";
 
 interface SceneSpan {
   id: string;
@@ -13,22 +19,27 @@ interface TopChromeProps {
   series: string;
   bridge: Bridge;
   scenes: SceneSpan[];
+  canvasTheme: CanvasTheme;
 }
 
 export const TopChrome: React.FC<TopChromeProps> = ({
-  series,
   bridge,
   scenes,
+  canvasTheme,
 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const layout = getLayoutMetrics(width, height);
 
-  const rawIndex = scenes.findIndex(
-    (s) => frame >= s.startFrame && frame < s.startFrame + s.durationFrames
-  );
-  const currentSceneNumber =
-    rawIndex === -1 ? scenes.length : rawIndex + 1;
+  // Pick the latest scene that has started (handles transition overlap cleanly)
+  let rawIndex = -1;
+  for (let i = 0; i < scenes.length; i++) {
+    const s = scenes[i];
+    if (s && frame >= s.startFrame && frame < s.startFrame + s.durationFrames) {
+      rawIndex = i;
+    }
+  }
+  const currentSceneNumber = rawIndex === -1 ? scenes.length : rawIndex + 1;
 
   return (
     <div
@@ -39,31 +50,33 @@ export const TopChrome: React.FC<TopChromeProps> = ({
         right: layout.padX,
         display: "flex",
         flexDirection: "column",
-        gap: layout.isPortrait ? 18 : 14,
+        gap: layout.isPortrait ? 16 : 12,
         pointerEvents: "none",
-        zIndex: 30,
+        zIndex: 40,
       }}
     >
-      {/* Segmented progress bar across all scenes */}
+      {/* Instagram / Shorts segmented progress bar across all scenes */}
       <div
         style={{
           display: "flex",
-          gap: 8,
+          gap: scenes.length > 10 ? 5 : 7,
           width: "100%",
         }}
       >
-        {scenes.map((span) => {
-          const rawProgress =
-            (frame - span.startFrame) / Math.max(1, span.durationFrames);
+        {scenes.map((span, idx) => {
+          const isCompleted = idx < currentSceneNumber - 1;
+          const rawProgress = isCompleted
+            ? 1
+            : (frame - span.startFrame) / Math.max(1, span.durationFrames);
           const clamped = Math.max(0, Math.min(1, rawProgress));
           return (
             <div
               key={span.id}
               style={{
                 flex: span.durationFrames,
-                height: layout.isPortrait ? 5 : 4,
+                height: layout.isPortrait ? 6 : 5,
                 borderRadius: 99,
-                backgroundColor: "rgba(245, 242, 234, 0.16)",
+                backgroundColor: canvasTheme.progressTrack,
                 overflow: "hidden",
               }}
             >
@@ -72,11 +85,7 @@ export const TopChrome: React.FC<TopChromeProps> = ({
                   width: `${clamped * 100}%`,
                   height: "100%",
                   borderRadius: 99,
-                  background: `linear-gradient(90deg, ${COLORS.gold} 0%, ${COLORS.goldLight} 100%)`,
-                  boxShadow:
-                    clamped > 0 && clamped < 1
-                      ? `0 0 10px ${COLORS.gold}`
-                      : "none",
+                  backgroundColor: canvasTheme.progressFill,
                 }}
               />
             </div>
@@ -84,44 +93,55 @@ export const TopChrome: React.FC<TopChromeProps> = ({
         })}
       </div>
 
-      {/* Series title & metadata row */}
+      {/* PLAIN MONEY editorial badge + beat indicator */}
       <div
         style={{
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          gap: 16,
+          gap: 14,
         }}
       >
         <div
           style={{
-            display: "flex",
+            display: "inline-flex",
             alignItems: "center",
-            gap: 12,
+            gap: 10,
+            backgroundColor: canvasTheme.badgeBg,
+            color: canvasTheme.badgeText,
+            border: `2px solid ${canvasTheme.badgeBorder}`,
+            borderRadius: 999,
+            padding: layout.isPortrait ? "8px 18px" : "6px 16px",
+            boxShadow: canvasTheme.isDark
+              ? "0 6px 18px rgba(0,0,0,0.28)"
+              : "0 4px 0 rgba(17,19,24,0.16)",
           }}
         >
           <span
             style={{
-              width: 10,
-              height: 10,
-              transform: "rotate(45deg)",
-              backgroundColor: COLORS.gold,
-              boxShadow: `0 0 12px ${COLORS.gold}`,
+              width: 9,
+              height: 9,
+              borderRadius: 999,
+              backgroundColor:
+                canvasTheme.mood === "pop"
+                  ? "#FF6B00"
+                  : canvasTheme.mood === "alert"
+                    ? "#B81D38"
+                    : canvasTheme.accent,
               display: "inline-block",
               flexShrink: 0,
             }}
           />
           <span
             style={{
-              fontFamily: FONTS.mono,
+              fontFamily: FONTS.display,
               fontSize: layout.isPortrait ? 20 : 17,
-              fontWeight: 600,
-              letterSpacing: "0.18em",
-              color: COLORS.ivory,
+              fontWeight: 800,
+              letterSpacing: "0.08em",
               textTransform: "uppercase",
             }}
           >
-            {series}
+            {CHANNEL_BRAND.name}
           </span>
         </div>
 
@@ -129,7 +149,7 @@ export const TopChrome: React.FC<TopChromeProps> = ({
           style={{
             display: "flex",
             alignItems: "center",
-            gap: 14,
+            gap: 12,
           }}
         >
           {!layout.isPortrait && (
@@ -137,12 +157,13 @@ export const TopChrome: React.FC<TopChromeProps> = ({
               style={{
                 fontFamily: FONTS.mono,
                 fontSize: 14,
-                letterSpacing: "0.14em",
-                color: COLORS.ivoryMuted,
-                border: `1px solid ${COLORS.surfaceBorder}`,
+                fontWeight: 700,
+                letterSpacing: "0.12em",
+                color: canvasTheme.inkPrimary,
+                border: `2px solid ${canvasTheme.cardBorder}`,
                 borderRadius: 999,
                 padding: "5px 14px",
-                backgroundColor: "rgba(12, 16, 24, 0.65)",
+                backgroundColor: canvasTheme.cardBg,
               }}
             >
               {BRIDGE_LABELS[bridge]}
@@ -152,9 +173,13 @@ export const TopChrome: React.FC<TopChromeProps> = ({
             style={{
               fontFamily: FONTS.mono,
               fontSize: layout.isPortrait ? 19 : 16,
-              letterSpacing: "0.12em",
-              color: COLORS.goldLight,
-              fontWeight: 600,
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              color: canvasTheme.inkPrimary,
+              backgroundColor: canvasTheme.cardBg,
+              border: `2px solid ${canvasTheme.cardBorder}`,
+              borderRadius: 999,
+              padding: layout.isPortrait ? "6px 14px" : "5px 12px",
             }}
           >
             {String(currentSceneNumber).padStart(2, "0")} /{" "}

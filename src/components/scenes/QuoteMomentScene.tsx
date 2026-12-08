@@ -1,46 +1,45 @@
 import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { QuoteMomentScene as QuoteMomentSceneType } from "../../schema/episode";
-import {
-  COLORS,
-  FONTS,
-  getAccentPalette,
-  getLayoutMetrics,
-} from "../../lib/theme";
+import { FONTS, getLayoutMetrics, type CanvasTheme } from "../../lib/theme";
 
 interface Props {
   scene: QuoteMomentSceneType;
+  durationFrames: number;
+  canvasTheme: CanvasTheme;
+  sceneIndex: number;
 }
 
-export const QuoteMomentScene: React.FC<Props> = ({ scene }) => {
+export const QuoteMomentScene: React.FC<Props> = ({
+  scene,
+  durationFrames,
+  canvasTheme,
+}) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const layout = getLayoutMetrics(width, height);
-  const palette = getAccentPalette(scene.accent);
   const { quote, author, year, context } = scene.visual;
 
-  const barSpring = spring({
-    frame,
-    fps,
-    config: { damping: 18, stiffness: 110 },
-  });
+  const barStart = Math.round(durationFrames * 0.06);
+  const quoteStart = Math.round(durationFrames * 0.14);
+  const authorStart = Math.round(durationFrames * 0.52);
 
-  const markSpring = spring({
-    frame: Math.max(0, frame - 3),
+  const barSpring = spring({
+    frame: Math.max(0, frame - barStart),
     fps,
-    config: { damping: 16, stiffness: 130 },
+    config: { damping: 16, stiffness: 150 },
   });
 
   const quoteSpring = spring({
-    frame: Math.max(0, frame - 8),
+    frame: Math.max(0, frame - quoteStart),
     fps,
-    config: { damping: 18, stiffness: 120 },
+    config: { damping: 16, stiffness: 140 },
   });
 
   const authorSpring = spring({
-    frame: Math.max(0, frame - 22),
+    frame: Math.max(0, frame - authorStart),
     fps,
-    config: { damping: 16, stiffness: 140 },
+    config: { damping: 15, stiffness: 160 },
   });
 
   const quoteFontSize =
@@ -50,11 +49,11 @@ export const QuoteMomentScene: React.FC<Props> = ({ scene }) => {
         : 40
       : quote.length > 95
         ? layout.isPortrait
-          ? 50
+          ? 52
           : 46
         : layout.isPortrait
-          ? 58
-          : 52;
+          ? 60
+          : 54;
 
   return (
     <div
@@ -72,26 +71,28 @@ export const QuoteMomentScene: React.FC<Props> = ({ scene }) => {
       <div
         style={{
           position: "relative",
-          backgroundColor: COLORS.surface,
-          border: `1px solid ${COLORS.surfaceBorder}`,
+          backgroundColor: canvasTheme.cardBg,
+          border: `3px solid ${canvasTheme.cardBorder}`,
           borderRadius: 28,
-          padding: layout.isPortrait ? "56px 48px 52px 56px" : "48px 64px 44px 72px",
-          boxShadow: "0 24px 64px rgba(0, 0, 0, 0.48)",
+          padding: layout.isPortrait
+            ? "52px 46px 48px 56px"
+            : "44px 60px 40px 68px",
+          boxShadow: canvasTheme.cardShadow,
           overflow: "hidden",
         }}
       >
-        {/* Giant translucent quotation mark watermark */}
+        {/* Giant press-pop quotation watermark */}
         <div
           style={{
             position: "absolute",
-            top: layout.isPortrait ? -18 : -26,
-            right: 36,
-            fontFamily: FONTS.serif,
-            fontSize: layout.isPortrait ? 240 : 210,
+            top: layout.isPortrait ? -24 : -32,
+            right: 32,
+            fontFamily: FONTS.display,
+            fontSize: layout.isPortrait ? 240 : 200,
+            fontWeight: 800,
             lineHeight: 1,
-            color: palette.main,
-            opacity: interpolate(markSpring, [0, 1], [0, 0.14]),
-            transform: `scale(${interpolate(markSpring, [0, 1], [0.85, 1])})`,
+            color: canvasTheme.accent,
+            opacity: interpolate(barSpring, [0, 1], [0, 0.18]),
             userSelect: "none",
             pointerEvents: "none",
           }}
@@ -99,15 +100,15 @@ export const QuoteMomentScene: React.FC<Props> = ({ scene }) => {
           “
         </div>
 
-        {/* Left vertical editorial accent bar */}
+        {/* Animated left editorial bar */}
         <div
           style={{
             position: "absolute",
             left: 0,
             top: 0,
-            width: 7,
+            width: 12,
             height: `${interpolate(barSpring, [0, 1], [0, 100])}%`,
-            background: `linear-gradient(180deg, ${palette.bright} 0%, ${palette.main} 75%, transparent 100%)`,
+            backgroundColor: canvasTheme.accent,
           }}
         />
 
@@ -115,12 +116,12 @@ export const QuoteMomentScene: React.FC<Props> = ({ scene }) => {
         <blockquote
           style={{
             margin: 0,
-            fontFamily: FONTS.serif,
-            fontStyle: "italic",
+            fontFamily: FONTS.display,
             fontSize: quoteFontSize,
-            lineHeight: 1.32,
-            letterSpacing: "-0.01em",
-            color: COLORS.ivory,
+            fontWeight: 700,
+            lineHeight: 1.22,
+            letterSpacing: "-0.02em",
+            color: canvasTheme.inkPrimary,
             opacity: quoteSpring,
             transform: `translateY(${interpolate(quoteSpring, [0, 1], [24, 0])}px)`,
             position: "relative",
@@ -133,9 +134,9 @@ export const QuoteMomentScene: React.FC<Props> = ({ scene }) => {
         {/* Attribution footer */}
         <div
           style={{
-            marginTop: layout.isPortrait ? 40 : 32,
-            paddingTop: 24,
-            borderTop: `1px solid ${COLORS.surfaceBorder}`,
+            marginTop: layout.isPortrait ? 36 : 28,
+            paddingTop: 22,
+            borderTop: `2px solid ${canvasTheme.progressTrack}`,
             display: "flex",
             flexWrap: "wrap",
             alignItems: "center",
@@ -148,11 +149,11 @@ export const QuoteMomentScene: React.FC<Props> = ({ scene }) => {
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             <span
               style={{
-                fontFamily: FONTS.sans,
-                fontSize: layout.isPortrait ? 32 : 28,
-                fontWeight: 700,
-                color: palette.bright,
-                letterSpacing: "0.01em",
+                fontFamily: FONTS.display,
+                fontSize: layout.isPortrait ? 34 : 28,
+                fontWeight: 800,
+                color: canvasTheme.accent,
+                letterSpacing: "-0.01em",
               }}
             >
               — {author}
@@ -160,9 +161,10 @@ export const QuoteMomentScene: React.FC<Props> = ({ scene }) => {
             {context && (
               <span
                 style={{
-                  fontFamily: FONTS.sans,
+                  fontFamily: FONTS.body,
                   fontSize: layout.isPortrait ? 23 : 20,
-                  color: COLORS.ivoryMuted,
+                  fontWeight: 600,
+                  color: canvasTheme.inkSecondary,
                 }}
               >
                 {context}
@@ -176,12 +178,12 @@ export const QuoteMomentScene: React.FC<Props> = ({ scene }) => {
                 fontFamily: FONTS.mono,
                 fontSize: layout.isPortrait ? 24 : 21,
                 fontWeight: 700,
-                letterSpacing: "0.14em",
-                color: COLORS.ivory,
+                letterSpacing: "0.1em",
+                color: canvasTheme.badgeText,
                 padding: "8px 18px",
                 borderRadius: 12,
-                backgroundColor: palette.soft,
-                border: `1px solid ${palette.border}`,
+                backgroundColor: canvasTheme.badgeBg,
+                border: `2px solid ${canvasTheme.badgeBorder}`,
               }}
             >
               {year}

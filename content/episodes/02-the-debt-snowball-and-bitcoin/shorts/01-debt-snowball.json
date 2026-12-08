@@ -2,86 +2,162 @@
   "id": "01-debt-snowball",
   "episode": "02-the-debt-snowball-and-bitcoin",
   "locale": "en",
-  "series": "THE INVESTOR THESIS",
-  "title": "The Debt Snowball & The Water Bottle Rule",
-  "hook": "When a government's debt grows faster than its economy, math leaves only one political exit—and your savings pay the price.",
+  "series": "PLAIN MONEY",
+  "title": "The Debt Snowball & 100 Water Bottles",
+  "hook": "America pays more on debt interest than on schools. Here is why that waters down your savings.",
   "bridge": "investor-thesis",
   "cta": {
-    "headline": "Understand the Tradeoffs",
-    "subline": "Part 2: Comparing scarce assets — link in description"
+    "headline": "See the Tradeoffs Next",
+    "subline": "Follow Plain Money — Part 2 compares them all"
   },
   "social": {
-    "youtubeTitle": "The Debt Snowball & The 100 Water Bottles Rule",
-    "description": "US interest payments now exceed education spending—and cutting healthcare or Social Security is politically impossible. Here is how the debt snowball leads to dilution, explained with 100 bottles of water. Full essay: [LINK_TO_ESSAY]",
-    "hashtags": ["#Economics", "#NationalDebt", "#Inflation", "#Investing", "#Bitcoin"]
+    "youtubeTitle": "America's Debt Snowball Explained With 100 Water Bottles",
+    "description": "America now spends more paying debt interest than on schools—and cutting healthcare or Social Security loses votes. Plain Money explains how printing cash waters down savings using 100 bottles of water.",
+    "hashtags": ["#PlainMoney", "#NationalDebt", "#MoneyExplained", "#Investing", "#Bitcoin"]
   },
   "scenes": [
     {
       "id": "hook",
-      "type": "title-card",
-      "narration": "Government debt is now growing faster than GDP. Once it starts rolling downhill, it behaves like a snowball that won't stop.",
-      "durationSec": 7.0,
-      "accent": "crimson",
+      "type": "stat-reveal",
+      "narration": "America pays more on debt interest than on schools.",
+      "durationSec": 3.0,
+      "canvas": "alert",
+      "accent": "ivory",
+      "sfx": "pop",
       "visual": {
-        "kicker": "THE INVESTOR THESIS",
-        "headline": "The Debt Snowball",
-        "subtitle": "Why dilution becomes a mathematical inevitability."
+        "kicker": "US BUDGET REALITY",
+        "value": "Interest > Schools",
+        "label": "Debt payments now beat federal school spending",
+        "sublabel": "And the bill keeps growing"
       }
     },
     {
-      "id": "interest-vs-education",
-      "type": "stat-reveal",
-      "narration": "More debt means higher interest payments. Today, the United States spends more just paying interest on its debt than it spends on education.",
-      "durationSec": 8.5,
+      "id": "snowball-start",
+      "type": "punch-beat",
+      "narration": "Government debt is now growing faster than the economy.",
+      "durationSec": 3.1,
+      "canvas": "light",
       "accent": "crimson",
+      "sfx": "tick",
       "visual": {
-        "kicker": "US FEDERAL BUDGET REALITY",
-        "value": "Interest > Education",
-        "label": "Debt service now eclipses federal education spending",
-        "sublabel": "Squeezing tax revenue left for infrastructure and services"
+        "icon": "snowball",
+        "kicker": "ROLLING DOWNHILL",
+        "headline": "The Debt Snowball",
+        "highlightWord": "Snowball",
+        "subtext": "Faster than the economy grows"
       }
     },
     {
       "id": "snowball-loop",
       "type": "diagram-flow",
-      "narration": "Cutting healthcare or social security would be a political disaster. So when taxes run short, governments with their own currency issue more of it.",
-      "durationSec": 9.5,
+      "narration": "Bigger debt brings bigger interest, leaving less money for everything.",
+      "durationSec": 3.5,
+      "canvas": "deep",
       "accent": "crimson",
+      "sfx": "whoosh",
       "visual": {
-        "heading": "The Fiscal Trap",
+        "heading": "How the Snowball Grows",
         "mode": "debt-snowball",
-        "caption": "Rising interest crowds out taxes — pushing governments toward new money.",
-        "nodes": ["Debt", "Interest", "Deficits", "Print", "Dilution"]
+        "caption": "Rising interest crowds out everyday tax money",
+        "nodes": ["More Debt", "High Interest", "Bigger Bill", "Print Cash"]
+      }
+    },
+    {
+      "id": "cant-cut",
+      "type": "punch-beat",
+      "narration": "No politician survives cutting healthcare or Social Security for voters.",
+      "durationSec": 3.5,
+      "canvas": "alert",
+      "accent": "gold",
+      "sfx": "pop",
+      "visual": {
+        "icon": "lock",
+        "kicker": "THE POLITICAL TRAP",
+        "headline": "Cutting Benefits Loses Votes",
+        "highlightWord": "Loses",
+        "subtext": "Healthcare and pensions stay untouchable"
+      }
+    },
+    {
+      "id": "print-exit",
+      "type": "punch-beat",
+      "narration": "So when taxes fall short, governments print extra cash.",
+      "durationSec": 3.1,
+      "canvas": "pop",
+      "accent": "ivory",
+      "sfx": "pop",
+      "visual": {
+        "icon": "money",
+        "kicker": "THE EASY EXIT",
+        "headline": "Just Print More Cash",
+        "highlightWord": "Print",
+        "subtext": "No angry tax vote needed"
+      }
+    },
+    {
+      "id": "water-hundred",
+      "type": "punch-beat",
+      "narration": "Picture only 100 water bottles on Earth. Each is priceless.",
+      "durationSec": 3.5,
+      "canvas": "light",
+      "accent": "cobalt",
+      "sfx": "tick",
+      "visual": {
+        "icon": "bottle",
+        "kicker": "THE WATER BOTTLE RULE",
+        "headline": "100 Bottles = Priceless",
+        "highlightWord": "Priceless",
+        "subtext": "Rare things hold huge value"
       }
     },
     {
       "id": "water-bottles",
       "type": "diagram-flow",
-      "narration": "Think of it simply. If only one hundred bottles of water existed on Earth, each would be priceless. Create one hundred billion, and each bottle becomes cheap.",
-      "durationSec": 9.5,
+      "narration": "Now make 100 billion bottles. Every single bottle gets cheap.",
+      "durationSec": 3.5,
+      "canvas": "deep",
       "accent": "gold",
+      "sfx": "whoosh",
       "visual": {
-        "heading": "The Water Bottle Rule",
+        "heading": "100 vs. 100 Billion Bottles",
         "mode": "scarcity-bottles",
-        "caption": "100 bottles = priceless. 100 billion bottles = diluted.",
-        "nodes": ["100 Billion Bottles (Diluted)", "100 Bottles / 21M Cap"]
+        "caption": "Flooding the supply makes each one worth less",
+        "nodes": ["100 Billion Bottles", "100 Rare Bottles"]
+      }
+    },
+    {
+      "id": "watered-down",
+      "type": "punch-beat",
+      "narration": "Cash works the exact same way when printed.",
+      "durationSec": 2.8,
+      "canvas": "alert",
+      "accent": "ivory",
+      "sfx": "pop",
+      "visual": {
+        "icon": "flame",
+        "kicker": "WHY PRICES RISE",
+        "headline": "Your Cash Gets Watered Down",
+        "highlightWord": "Watered",
+        "subtext": "More bills chase the same goods"
       }
     },
     {
       "id": "cash-vs-scarce",
       "type": "split-compare",
-      "narration": "That is dilution. People who notice it stop hoarding melting cash and move into scarce assets—real estate, equities, gold, or Bitcoin.",
-      "durationSec": 8.5,
+      "narration": "Smart savers stop hoarding melting cash and own scarce things.",
+      "durationSec": 3.5,
+      "canvas": "light",
       "accent": "emerald",
+      "sfx": "whoosh",
       "visual": {
-        "heading": "How Savers Respond",
+        "heading": "Where Savers Move",
         "left": {
-          "label": "Holding Cash",
-          "badge": "EXPANDING",
+          "label": "Sitting in Cash",
+          "badge": "MELTING",
           "points": [
-            "Supply grows to fund deficits",
-            "Purchasing power slowly melts",
-            "Guaranteed long-term drag"
+            "Supply keeps growing",
+            "Buys less every year",
+            "Quiet loss over time"
           ],
           "tone": "crimson"
         },
@@ -89,24 +165,58 @@
           "label": "Scarce Assets",
           "badge": "LIMITED",
           "points": [
-            "Real estate & equities",
-            "Gold & hard commodities",
-            "Bitcoin (21M hard cap)"
+            "Homes and stocks",
+            "Gold bars",
+            "Bitcoin (21M limit)"
           ],
           "tone": "emerald"
         }
       }
     },
     {
+      "id": "four-options",
+      "type": "punch-beat",
+      "narration": "People pick homes, strong stocks, gold, or maybe Bitcoin.",
+      "durationSec": 3.1,
+      "canvas": "deep",
+      "accent": "emerald",
+      "sfx": "tick",
+      "visual": {
+        "icon": "shield",
+        "kicker": "FOUR CLASSIC CHOICES",
+        "headline": "Homes. Stocks. Gold. Bitcoin.",
+        "highlightWord": "Bitcoin.",
+        "subtext": "Things governments cannot easily print"
+      }
+    },
+    {
+      "id": "every-catch",
+      "type": "punch-beat",
+      "narration": "Every single one has pros and real downsides.",
+      "durationSec": 2.8,
+      "canvas": "pop",
+      "accent": "ivory",
+      "sfx": "tick",
+      "visual": {
+        "icon": "scale",
+        "kicker": "NO PERFECT ASSET",
+        "headline": "Every Choice Has Tradeoffs",
+        "highlightWord": "Tradeoffs",
+        "subtext": "Let's compare them honestly"
+      }
+    },
+    {
       "id": "cta",
       "type": "call-to-action",
-      "narration": "Every scarce asset has pros and cons. Follow for Part Two, where we compare beachfront property, tech stocks, and Bitcoin.",
-      "durationSec": 7.0,
+      "narration": "Part 2 next: beach houses vs tech stocks vs Bitcoin.",
+      "durationSec": 3.5,
+      "canvas": "deep",
       "accent": "gold",
+      "sfx": "chime",
       "visual": {
-        "headline": "Understand the Tradeoffs",
-        "subline": "Part 2: Comparing scarce assets — link in description",
-        "thesisTag": "DEBT SNOWBALL SERIES"
+        "headline": "See the Tradeoffs Next",
+        "subline": "Follow Plain Money — Part 2 compares them all",
+        "thesisTag": "PLAIN MONEY · DEBT PART 1"
       }
     }
   ]

@@ -1,13 +1,34 @@
-import type { Scene, ShortScript, TimingManifest, WordTiming } from "../schema/episode";
+import type {
+  Scene,
+  ShortScript,
+  TimingManifest,
+  WordTiming,
+} from "../schema/episode";
 
 export const DEFAULT_FPS = 30;
-export const BREATH_PAD_SEC = 0.35;
-export const SCENE_TRANSITION_FRAMES = 8;
+export const BREATH_PAD_SEC = 0.1;
+export const SCENE_TRANSITION_FRAMES = 7;
+export const DEFAULT_WPM = 178;
 
 export interface CaptionChunk {
   words: WordTiming[];
   startSec: number;
   endSec: number;
+}
+
+export interface SceneTimelineSpan {
+  scene: Scene;
+  id: string;
+  index: number;
+  startFrame: number;
+  /** Total `<TransitionSeries.Sequence>` duration (includes leading transition offset for index > 0) */
+  durationFrames: number;
+  /** Pure spoken scene duration in frames (voiceover + captions length) */
+  spokenFrames: number;
+  /** Local frame offset before voiceover + captions start (`SCENE_TRANSITION_FRAMES` for index > 0) */
+  audioOffsetFrames: number;
+  endFrame: number;
+  words: WordTiming[];
 }
 
 export function countWords(text: string): number {
@@ -18,7 +39,7 @@ export function countWords(text: string): number {
 
 export function estimateSpeakingDurationSec(
   narration: string,
-  wpm = 155,
+  wpm = DEFAULT_WPM,
   padSec = BREATH_PAD_SEC
 ): number {
   const words = countWords(narration);
@@ -32,9 +53,9 @@ function getWordWeight(word: string): number {
   let weight = Math.max(2, cleanLength) + 1.2;
 
   if (/[.!?]["'”’]?$/.test(word)) {
-    weight += 4.5;
+    weight += 3.8;
   } else if (/[,;:—–-]["'”’]?$/.test(word)) {
-    weight += 2.2;
+    weight += 1.9;
   }
 
   return weight;
@@ -42,7 +63,7 @@ function getWordWeight(word: string): number {
 
 /**
  * Estimates per-word start/end timestamps across a spoken duration using
- * character length + punctuation pause weights so captions track speech naturally.
+ * character length + punctuation pause weights so captions track speech tightly.
  */
 export function estimateWordTimings(
   narration: string,
@@ -58,7 +79,7 @@ export function estimateWordTimings(
     return [];
   }
 
-  const effectivePad = Math.min(padEndSec, durationSec * 0.2);
+  const effectivePad = Math.min(padEndSec, durationSec * 0.16);
   const speakDuration = Math.max(0.25, durationSec - effectivePad);
   const weights = words.map(getWordWeight);
   const totalWeight = weights.reduce((sum, w) => sum + w, 0);
@@ -68,22 +89,20 @@ export function estimateWordTimings(
     const share = (weights[idx] ?? 1) / totalWeight;
     const wordDur = share * speakDuration;
     const startSec = Number(cursor.toFixed(3));
-    const endSec = Number(
-      Math.min(durationSec, cursor + wordDur).toFixed(3)
-    );
+    const endSec = Number(Math.min(durationSec, cursor + wordDur).toFixed(3));
     cursor += wordDur;
     return { word, startSec, endSec };
   });
 }
 
 /**
- * Groups word timings into tidy 4-6 word caption chunks that fit cleanly inside
- * safe zones without crowding visual diagrams.
+ * Groups word timings into punchy 2-4 word viral pop caption chunks so large
+ * frameless subtitles stay crisp and centered without wrapping awkwardly.
  */
 export function chunkWordTimings(
   wordTimings: WordTiming[],
-  maxWordsPerChunk = 5,
-  maxCharsPerChunk = 34
+  maxWordsPerChunk = 3,
+  maxCharsPerChunk = 20
 ): CaptionChunk[] {
   if (wordTimings.length === 0) return [];
 
@@ -107,7 +126,8 @@ export function chunkWordTimings(
   };
 
   for (const wt of wordTimings) {
-    const nextChars = currentChars + (current.length > 0 ? 1 : 0) + wt.word.length;
+    const nextChars =
+      currentChars + (current.length > 0 ? 1 : 0) + wt.word.length;
     const exceedsLimits =
       current.length >= maxWordsPerChunk ||
       (current.length >= 2 && nextChars > maxCharsPerChunk);
@@ -120,7 +140,7 @@ export function chunkWordTimings(
     currentChars += (current.length > 1 ? 1 : 0) + wt.word.length;
 
     const endsSentence = /[.!?]["'”’]?$/.test(wt.word);
-    if (endsSentence && current.length >= 2) {
+    if (endsSentence && current.length >= 1) {
       flush();
     }
   }
@@ -140,23 +160,32 @@ export function getSceneDurationSec(
   return scene.durationSec;
 }
 
-export function getSceneDurationFrames(
+export function getSceneAudioOffsetFrames(sceneIndex: number): number {
+  return sceneIndex > 0 ? SCENE_TRANSITION_FRAMES : 0;
+}
+
+export function getSceneSpokenFrames(
   scene: Scene,
   timing?: TimingManifest | null,
   fps = DEFAULT_FPS
 ): number {
   const sec = getSceneDurationSec(scene, timing);
-  return Math.max(Math.round(fps * 1.0), Math.round(sec * fps));
+  const minFrames = Math.max(
+    Math.round(fps * 1.0),
+    SCENE_TRANSITION_FRAMES * 2 + 4
+  );
+  return Math.max(minFrames, Math.round(sec * fps));
 }
 
-export function getTotalDurationFrames(
-  short: ShortScript,
+export function getSceneDurationFrames(
+  scene: Scene,
   timing?: TimingManifest | null,
-  fps = DEFAULT_FPS
+  fps = DEFAULT_FPS,
+  sceneIndex = 0
 ): number {
-  return short.scenes.reduce(
-    (sum, scene) => sum + getSceneDurationFrames(scene, timing, fps),
-    0
+  return (
+    getSceneSpokenFrames(scene, timing, fps) +
+    getSceneAudioOffsetFrames(sceneIndex)
   );
 }
 
@@ -168,7 +197,64 @@ export function getSceneWordTimings(
   if (manifestScene && manifestScene.wordTimings.length > 0) {
     return manifestScene.wordTimings;
   }
-  return estimateWordTimings(scene.narration, getSceneDurationSec(scene, timing));
+  return estimateWordTimings(
+    scene.narration,
+    getSceneDurationSec(scene, timing)
+  );
+}
+
+/**
+ * Computes frame-accurate start/end spans for each scene accounting for
+ * `<TransitionSeries>` overlap (`SCENE_TRANSITION_FRAMES`). Non-first scenes
+ * reserve `SCENE_TRANSITION_FRAMES` at the start so incoming voiceover & captions
+ * begin on the exact frame the previous scene's voiceover finishes (zero overlap).
+ */
+export function getSceneTimelineSpans(
+  short: ShortScript,
+  timing?: TimingManifest | null,
+  fps = DEFAULT_FPS
+): SceneTimelineSpan[] {
+  let cursor = 0;
+  return short.scenes.map((scene, index) => {
+    const spokenFrames = getSceneSpokenFrames(scene, timing, fps);
+    const audioOffsetFrames = getSceneAudioOffsetFrames(index);
+    const durationFrames = spokenFrames + audioOffsetFrames;
+    const startFrame = cursor;
+    const endFrame = startFrame + durationFrames;
+    const words = getSceneWordTimings(scene, timing);
+
+    const isLast = index === short.scenes.length - 1;
+    cursor = isLast
+      ? endFrame
+      : Math.max(startFrame + 1, endFrame - SCENE_TRANSITION_FRAMES);
+
+    return {
+      scene,
+      id: scene.id,
+      index,
+      startFrame,
+      durationFrames,
+      spokenFrames,
+      audioOffsetFrames,
+      endFrame,
+      words,
+    };
+  });
+}
+
+export function getTotalDurationFrames(
+  short: ShortScript,
+  timing?: TimingManifest | null,
+  fps = DEFAULT_FPS
+): number {
+  const sumSequenceFrames = short.scenes.reduce(
+    (sum, scene, index) =>
+      sum + getSceneDurationFrames(scene, timing, fps, index),
+    0
+  );
+  const totalOverlap =
+    Math.max(0, short.scenes.length - 1) * SCENE_TRANSITION_FRAMES;
+  return Math.max(1, sumSequenceFrames - totalOverlap);
 }
 
 export function sanitizeCompositionId(raw: string): string {

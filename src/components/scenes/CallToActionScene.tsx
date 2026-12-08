@@ -2,42 +2,49 @@ import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { CallToActionScene as CallToActionSceneType } from "../../schema/episode";
 import {
-  COLORS,
+  CHANNEL_BRAND,
   FONTS,
-  getAccentPalette,
   getLayoutMetrics,
+  type CanvasTheme,
 } from "../../lib/theme";
 
 interface Props {
   scene: CallToActionSceneType;
+  durationFrames: number;
+  canvasTheme: CanvasTheme;
+  sceneIndex: number;
 }
 
-export const CallToActionScene: React.FC<Props> = ({ scene }) => {
+export const CallToActionScene: React.FC<Props> = ({
+  scene,
+  durationFrames,
+  canvasTheme,
+}) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const layout = getLayoutMetrics(width, height);
-  const palette = getAccentPalette(scene.accent);
   const { headline, subline, thesisTag } = scene.visual;
 
-  const ringSpring = spring({
-    frame,
+  const badgeSpring = spring({
+    frame: Math.max(0, frame - Math.round(durationFrames * 0.05)),
     fps,
-    config: { damping: 22, stiffness: 80 },
+    config: { damping: 14, stiffness: 200 },
   });
 
   const headlineSpring = spring({
-    frame: Math.max(0, frame - 6),
+    frame: Math.max(0, frame - Math.round(durationFrames * 0.16)),
     fps,
-    config: { damping: 16, stiffness: 145 },
+    config: { damping: 14, stiffness: 175 },
   });
 
   const sublineSpring = spring({
-    frame: Math.max(0, frame - 14),
+    frame: Math.max(0, frame - Math.round(durationFrames * 0.36)),
     fps,
-    config: { damping: 18, stiffness: 140 },
+    config: { damping: 16, stiffness: 160 },
   });
 
-  const pulse = interpolate(Math.sin(frame * 0.1), [-1, 1], [0.96, 1.04]);
+  const arrowNudge = interpolate(Math.sin(frame * 0.22), [-1, 1], [-4, 12]);
+  const emblemPulse = interpolate(Math.sin(frame * 0.14), [-1, 1], [0.97, 1.05]);
 
   return (
     <div
@@ -52,48 +59,43 @@ export const CallToActionScene: React.FC<Props> = ({ scene }) => {
         justifyContent: "center",
         alignItems: "center",
         textAlign: "center",
-        gap: layout.isPortrait ? 34 : 26,
+        gap: layout.isPortrait ? 30 : 22,
       }}
     >
-      {/* Concentric glowing editorial emblem */}
+      {/* PLAIN MONEY Bold Brand Emblem */}
       <div
         style={{
-          position: "relative",
-          width: layout.isPortrait ? 148 : 124,
-          height: layout.isPortrait ? 148 : 124,
-          display: "flex",
+          opacity: badgeSpring,
+          transform: `scale(${badgeSpring * emblemPulse})`,
+          display: "inline-flex",
           alignItems: "center",
-          justifyContent: "center",
-          transform: `scale(${ringSpring * pulse})`,
+          gap: 14,
+          padding: layout.isPortrait ? "14px 28px" : "12px 24px",
+          borderRadius: 22,
+          backgroundColor: canvasTheme.badgeBg,
+          color: canvasTheme.badgeText,
+          border: `3px solid ${canvasTheme.badgeBorder}`,
+          boxShadow: canvasTheme.cardShadow,
         }}
       >
-        <div
+        <span
           style={{
-            position: "absolute",
-            inset: 0,
+            width: 16,
+            height: 16,
             borderRadius: 999,
-            border: `1.5px solid ${palette.border}`,
-            backgroundColor: palette.soft,
-            boxShadow: `0 0 48px ${palette.glow}`,
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            inset: 18,
-            borderRadius: 999,
-            border: `2px solid ${palette.main}`,
+            backgroundColor:
+              canvasTheme.mood === "pop" ? "#FF6B00" : canvasTheme.accent,
           }}
         />
         <span
           style={{
-            fontFamily: FONTS.mono,
-            fontSize: layout.isPortrait ? 52 : 44,
+            fontFamily: FONTS.display,
+            fontSize: layout.isPortrait ? 32 : 28,
             fontWeight: 800,
-            color: palette.bright,
+            letterSpacing: "0.08em",
           }}
         >
-          ₿
+          {CHANNEL_BRAND.name}
         </span>
       </div>
 
@@ -104,13 +106,13 @@ export const CallToActionScene: React.FC<Props> = ({ scene }) => {
             fontFamily: FONTS.mono,
             fontSize: layout.kickerSize,
             fontWeight: 700,
-            letterSpacing: "0.22em",
-            color: palette.bright,
+            letterSpacing: "0.18em",
+            color: canvasTheme.inkPrimary,
             textTransform: "uppercase",
-            padding: "8px 22px",
+            padding: "8px 20px",
             borderRadius: 999,
-            backgroundColor: palette.soft,
-            border: `1px solid ${palette.border}`,
+            backgroundColor: canvasTheme.cardBg,
+            border: `2px solid ${canvasTheme.cardBorder}`,
           }}
         >
           {thesisTag}
@@ -122,13 +124,13 @@ export const CallToActionScene: React.FC<Props> = ({ scene }) => {
           margin: 0,
           opacity: headlineSpring,
           transform: `translateY(${interpolate(headlineSpring, [0, 1], [24, 0])}px)`,
-          fontFamily: FONTS.serif,
-          fontSize: layout.isPortrait ? 72 : 66,
-          fontWeight: 700,
-          lineHeight: 1.1,
-          letterSpacing: "-0.02em",
-          color: COLORS.ivory,
-          maxWidth: layout.isPortrait ? "96%" : "78%",
+          fontFamily: FONTS.display,
+          fontSize: layout.isPortrait ? 78 : 70,
+          fontWeight: 800,
+          lineHeight: 1.05,
+          letterSpacing: "-0.03em",
+          color: canvasTheme.inkPrimary,
+          maxWidth: layout.isPortrait ? "96%" : "80%",
         }}
       >
         {headline}
@@ -139,37 +141,47 @@ export const CallToActionScene: React.FC<Props> = ({ scene }) => {
           margin: 0,
           opacity: sublineSpring,
           transform: `translateY(${interpolate(sublineSpring, [0, 1], [18, 0])}px)`,
-          fontFamily: FONTS.sans,
-          fontSize: layout.isPortrait ? 32 : 28,
-          lineHeight: 1.4,
-          color: COLORS.ivorySoft,
-          maxWidth: layout.isPortrait ? "88%" : "64%",
+          fontFamily: FONTS.body,
+          fontSize: layout.isPortrait ? 33 : 28,
+          fontWeight: 600,
+          lineHeight: 1.38,
+          color: canvasTheme.inkSecondary,
+          maxWidth: layout.isPortrait ? "90%" : "66%",
         }}
       >
         {subline}
       </p>
 
-      {/* Subtle forward cue pill */}
+      {/* Animated Curiosity-Loop Next Part Pill */}
       <div
         style={{
-          marginTop: 10,
+          marginTop: 8,
           opacity: sublineSpring,
           display: "inline-flex",
           alignItems: "center",
-          gap: 14,
-          padding: "14px 30px",
+          gap: 16,
+          padding: layout.isPortrait ? "16px 34px" : "14px 30px",
           borderRadius: 999,
-          backgroundColor: COLORS.surface,
-          border: `1px solid ${palette.border}`,
-          fontFamily: FONTS.mono,
-          fontSize: layout.isPortrait ? 21 : 18,
-          fontWeight: 700,
-          letterSpacing: "0.16em",
-          color: palette.bright,
+          backgroundColor: canvasTheme.captionPillBg,
+          color: canvasTheme.captionPillText,
+          border: `3px solid ${canvasTheme.cardBorder}`,
+          boxShadow: canvasTheme.cardShadow,
+          fontFamily: FONTS.display,
+          fontSize: layout.isPortrait ? 26 : 22,
+          fontWeight: 800,
+          letterSpacing: "0.08em",
         }}
       >
-        <span>NEXT EPISODE</span>
-        <span>→</span>
+        <span>NEXT PART</span>
+        <span
+          style={{
+            display: "inline-block",
+            transform: `translateX(${arrowNudge}px)`,
+            fontSize: layout.isPortrait ? 30 : 26,
+          }}
+        >
+          →
+        </span>
       </div>
     </div>
   );

@@ -83,6 +83,8 @@ export function enforceLocalizationInvariants(
       id: srcScene.id,
       accent: srcScene.accent,
       durationSec: srcScene.durationSec,
+      ...(srcScene.canvas !== undefined ? { canvas: srcScene.canvas } : {}),
+      ...(srcScene.sfx !== undefined ? { sfx: srcScene.sfx } : {}),
       narration: trScene.narration,
     };
 
@@ -93,6 +95,19 @@ export function enforceLocalizationInvariants(
           type: "title-card",
           visual: (trScene as Extract<Scene, { type: "title-card" }>).visual,
         };
+      case "punch-beat": {
+        const trVis = (trScene as Extract<Scene, { type: "punch-beat" }>).visual;
+        return {
+          ...baseLocked,
+          type: "punch-beat",
+          visual: {
+            ...trVis,
+            ...(srcScene.visual.icon !== undefined
+              ? { icon: srcScene.visual.icon }
+              : {}),
+          },
+        };
+      }
       case "quote-moment":
         return {
           ...baseLocked,
@@ -194,7 +209,7 @@ async function translateShortWithOpenAi(
     `Translate the provided JSON short-video script into natural, idiomatic, concise ${languageName} (locale: "${normLocale}") suited for spoken narration and crisp kinetic typography.`,
     `STRICT RULES:`,
     `1. Return ONLY valid JSON matching the exact input schema.`,
-    `2. NEVER change: id, episode, locale, bridge, scenes[].id, scenes[].type, scenes[].accent, scenes[].durationSec, visual.mode, visual.left.tone, visual.right.tone, visual.comparison.fromValue, visual.comparison.toValue, visual.items[].highlight.`,
+    `2. NEVER change: id, episode, locale, bridge, scenes[].id, scenes[].type, scenes[].accent, scenes[].canvas, scenes[].sfx, scenes[].durationSec, visual.icon, visual.mode, visual.left.tone, visual.right.tone, visual.comparison.fromValue, visual.comparison.toValue, visual.items[].highlight.`,
     `3. Translate all human-readable copy: series, title, hook, cta, social (youtubeTitle, description, hashtags), scenes[].narration, and all human-readable visual strings.`,
     `4. Keep narration concise so spoken timing remains roughly equivalent to the original.`,
   ].join("\n");

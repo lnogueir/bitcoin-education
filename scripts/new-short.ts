@@ -33,15 +33,15 @@ function buildStarterShort(params: {
   const { episode, id, title, bridge, locale, sourceLines } = params;
   const hookLine =
     sourceLines[0] ??
-    "Most people never question the rules of the money they work for every day.";
+    "Ever wonder why your paycheck buys less every single year?";
   const bodyLine =
     sourceLines[1] ??
-    "When a currency can be expanded without limit, your savings silently carry the cost.";
+    "Prices are not rising by accident. The money itself is shrinking.";
   const insightLine =
     sourceLines[2] ??
-    "Bitcoin replaces trust in committees with open, auditable mathematical scarcity.";
+    "Thousands of computers check the math every ten minutes in plain sight.";
 
-  const rawYoutubeTitle = `${title} | The Second Enlightenment`;
+  const rawYoutubeTitle = `${title} | Plain Money`;
   const youtubeTitle =
     rawYoutubeTitle.length <= 100
       ? rawYoutubeTitle
@@ -51,85 +51,203 @@ function buildStarterShort(params: {
     id,
     episode,
     locale,
-    series: "THE SECOND ENLIGHTENMENT",
+    series: "PLAIN MONEY",
     title,
     hook: hookLine,
     bridge,
     cta: {
-      headline: "Question the Monetary Default",
-      subline: "Follow for first-principles Bitcoin education.",
+      headline: "Protect Your Time",
+      subline: "Follow for clear, simple money breakdowns.",
     },
     social: {
       youtubeTitle,
-      description: `${hookLine}\n\n${insightLine}\n\nPart of The Second Enlightenment educational series.`,
-      hashtags: ["#Bitcoin", "#Economics", "#MonetaryHistory", "#Education"],
+      description: `${hookLine}\n\n${insightLine}\n\nPart of the Plain Money educational series.`,
+      hashtags: ["#Bitcoin", "#Money", "#PersonalFinance", "#PlainMoney"],
     },
     scenes: [
       {
         id: "hook",
-        type: "title-card",
-        accent: "gold",
-        durationSec: 6.0,
+        type: "punch-beat",
+        accent: "orange",
+        canvas: "pop",
+        sfx: "pop",
+        durationSec: 3.5,
         narration: hookLine,
         visual: {
-          kicker: "FIRST PRINCIPLES",
-          headline: title,
-          subtitle: hookLine,
+          icon: "flame",
+          kicker: "PLAIN MONEY",
+          headline: title.slice(0, 105),
+          highlightWord: (title.split(/\s+/)[0] ?? "Money").slice(0, 50),
+          subtext: "The quiet rule nobody explains in school.",
         },
       },
       {
-        id: "core-contrast",
-        type: "split-compare",
-        accent: "crimson",
-        durationSec: 8.0,
+        id: "setup",
+        type: "punch-beat",
+        accent: "cobalt",
+        canvas: "light",
+        sfx: "whoosh",
+        durationSec: 3.8,
         narration: bodyLine,
         visual: {
-          heading: "TWO MONETARY MODELS",
+          icon: "money",
+          kicker: "THE HIDDEN SHIFT",
+          headline: "Money Is Shrinking",
+          highlightWord: "Shrinking",
+          subtext: "Your bills look the same, yet buy less.",
+        },
+      },
+      {
+        id: "stat-hit",
+        type: "stat-reveal",
+        accent: "gold",
+        canvas: "deep",
+        sfx: "pop",
+        durationSec: 4.2,
+        narration:
+          "Over the past few decades, trillions of brand-new dollars flooded the system.",
+        visual: {
+          kicker: "NEW SUPPLY",
+          value: "$21.2T",
+          unit: "TOTAL DOLLARS",
+          label: "Money Supply Growth",
+          comparison: {
+            fromLabel: "1971",
+            fromValue: 0.7,
+            toLabel: "Today",
+            toValue: 21.2,
+            unit: "T",
+          },
+        },
+      },
+      {
+        id: "everyday-cost",
+        type: "punch-beat",
+        accent: "crimson",
+        canvas: "alert",
+        sfx: "pop",
+        durationSec: 3.8,
+        narration:
+          "When extra money gets printed, your saved hours quietly lose value.",
+        visual: {
+          icon: "clock",
+          kicker: "THE REAL COST",
+          headline: "Your Saved Hours Leak Away",
+          highlightWord: "Hours",
+          subtext: "Hard work deserves a sturdy container.",
+        },
+      },
+      {
+        id: "two-rules",
+        type: "split-compare",
+        accent: "crimson",
+        canvas: "light",
+        sfx: "tick",
+        durationSec: 4.5,
+        narration:
+          "Paper bills have no limit. Bitcoin has one hard rule nobody can break.",
+        visual: {
+          heading: "TWO MONEY RULES",
           left: {
-            label: "Discretionary Fiat",
-            badge: "EXPANDABLE",
+            label: "Paper Money",
+            badge: "NO LIMIT",
             tone: "crimson",
             points: [
-              "Supply expands during crises",
-              "Purchasing power erodes quietly",
-              "Rules set behind closed doors",
+              "Supply grows every crisis",
+              "Rules change behind closed doors",
+              "Savings slowly shrink",
             ],
           },
           right: {
-            label: "Bitcoin Protocol",
+            label: "Bitcoin",
             badge: "21M CAP",
             tone: "gold",
             points: [
-              "Hard-capped 21 million supply",
-              "Auditable by anyone globally",
-              "Open, neutral settlement network",
+              "Hard limit of 21 million",
+              "Open rules anyone can check",
+              "No central print button",
             ],
           },
         },
       },
       {
-        id: "mechanism",
-        type: "diagram-flow",
+        id: "cap-proof",
+        type: "punch-beat",
         accent: "gold",
-        durationSec: 7.5,
+        canvas: "deep",
+        sfx: "pop",
+        durationSec: 3.8,
+        narration:
+          "Only twenty-one million bitcoin will ever exist. Not a single coin more.",
+        visual: {
+          icon: "lock",
+          kicker: "LOCKED MATH",
+          headline: "21 Million Forever",
+          highlightWord: "21 Million",
+          subtext: "Built into open code from day one.",
+        },
+      },
+      {
+        id: "open-check",
+        type: "diagram-flow",
+        accent: "cobalt",
+        canvas: "light",
+        sfx: "tick",
+        durationSec: 4.2,
         narration: insightLine,
         visual: {
-          heading: "OPEN VERIFICATION",
+          heading: "OPEN CHECKS",
           mode: "centralized-vs-p2p",
-          caption: "No central printer. No single point of failure.",
+          caption: "No single boss. No secret print button.",
+        },
+      },
+      {
+        id: "no-shortcut",
+        type: "punch-beat",
+        accent: "emerald",
+        canvas: "deep",
+        sfx: "whoosh",
+        durationSec: 3.8,
+        narration:
+          "No bank, boss, or politician can print an extra batch overnight.",
+        visual: {
+          icon: "shield",
+          kicker: "FAIR RULES",
+          headline: "Same Rules For Everyone",
+          highlightWord: "Everyone",
+          subtext: "Verify it yourself from any laptop.",
+        },
+      },
+      {
+        id: "takeaway",
+        type: "punch-beat",
+        accent: "orange",
+        canvas: "pop",
+        sfx: "pop",
+        durationSec: 3.6,
+        narration:
+          "Your savings represent your time. You deserve rules that never move.",
+        visual: {
+          icon: "bolt",
+          kicker: "BOTTOM LINE",
+          headline: "Guard Your Time",
+          highlightWord: "Time",
+          subtext: "Understand the rules before playing the game.",
         },
       },
       {
         id: "closing-cta",
         type: "call-to-action",
         accent: "emerald",
-        durationSec: 5.5,
+        canvas: "deep",
+        sfx: "chime",
+        durationSec: 3.8,
         narration:
-          "Money stores human time. Follow for the next chapter of The Second Enlightenment.",
+          "Next up, see what happens when banks hit the print button.",
         visual: {
-          headline: "Protect Your Time",
-          subline: "Follow for calm, first-principles Bitcoin education.",
-          thesisTag: "THE SECOND ENLIGHTENMENT",
+          headline: "Follow Plain Money",
+          subline: "Clear money truths in under 45 seconds.",
+          thesisTag: "PLAIN MONEY",
         },
       },
     ],

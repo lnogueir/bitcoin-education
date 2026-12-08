@@ -2,142 +2,238 @@
   "id": "03-honest-cons",
   "episode": "02-the-debt-snowball-and-bitcoin",
   "locale": "en",
-  "series": "THE INVESTOR THESIS",
-  "title": "4 Real Risks of Bitcoin (Honest Cons)",
-  "hook": "If someone explains Bitcoin without mentioning its flaws, they are selling you something. Here are four real risks every investor should weigh.",
+  "series": "PLAIN MONEY",
+  "title": "4 Real Risks of Bitcoin",
+  "hook": "Before you ever buy Bitcoin, hear the four real risks. Anyone calling it risk-free is selling you something.",
   "bridge": "investor-thesis",
   "cta": {
-    "headline": "Think Independently",
-    "subline": "Read the full Debt Snowball essay — link in description"
+    "headline": "Think For Yourself",
+    "subline": "Follow Plain Money — zero hype, plain English"
   },
   "social": {
-    "youtubeTitle": "4 Real Risks of Bitcoin Every Investor Should Weigh Honestly",
-    "description": "Volatility, an 18-year Lindy track record, regulatory uncertainty, and zero cash flow. An intellectually honest look at Bitcoin's real downsides—zero hype. Full essay: [LINK_TO_ESSAY]",
-    "hashtags": ["#Bitcoin", "#Investing", "#RiskManagement", "#PersonalFinance", "#Economics"]
+    "youtubeTitle": "Before You Buy Bitcoin: 4 Real Risks Nobody Mentions",
+    "description": "Wild price swings, an 18-year track record, changing government rules, and zero rent or dividends. Plain Money lays out Bitcoin's four real downsides honestly—with zero hype.",
+    "hashtags": ["#PlainMoney", "#Bitcoin", "#Investing", "#PersonalFinance", "#MoneyExplained"]
   },
   "scenes": [
     {
       "id": "hook",
-      "type": "title-card",
-      "narration": "Anyone who pitches Bitcoin as risk-free isn't being honest with you. Before owning a single satoshi, weigh these four real drawbacks.",
-      "durationSec": 7.0,
-      "accent": "crimson",
+      "type": "punch-beat",
+      "narration": "Before you buy Bitcoin, hear the 4 real risks.",
+      "durationSec": 3.0,
+      "canvas": "alert",
+      "accent": "ivory",
+      "sfx": "pop",
       "visual": {
-        "kicker": "INTELLECTUAL HONESTY",
-        "headline": "4 Real Risks of Bitcoin",
-        "subtitle": "Every scarce asset carries real tradeoffs."
+        "icon": "shield",
+        "kicker": "HONEST CHECKLIST",
+        "headline": "4 Real Bitcoin Risks",
+        "highlightWord": "4 Real",
+        "subtext": "Zero hype. Just the facts."
+      }
+    },
+    {
+      "id": "sales-warning",
+      "type": "punch-beat",
+      "narration": "Anyone calling it risk-free is selling you something.",
+      "durationSec": 2.8,
+      "canvas": "light",
+      "accent": "crimson",
+      "sfx": "tick",
+      "visual": {
+        "icon": "scale",
+        "kicker": "RED FLAG",
+        "headline": "Nothing Is Risk-Free",
+        "highlightWord": "Risk-Free",
+        "subtext": "Know the downsides first"
       }
     },
     {
       "id": "con-volatility",
       "type": "stat-reveal",
-      "narration": "Risk one: severe volatility. Because Bitcoin's supply is rigidly fixed, every swing in global demand hits the price directly—causing painful fifty-percent drawdowns.",
-      "durationSec": 8.5,
+      "narration": "Risk one: wild price swings. Drops of 50 percent happen.",
+      "durationSec": 3.5,
+      "canvas": "deep",
       "accent": "crimson",
+      "sfx": "pop",
       "visual": {
-        "kicker": "CON #1 — VOLATILITY",
+        "kicker": "RISK #1 · WILD SWINGS",
         "value": "±50%",
-        "unit": "CYCLE SWINGS",
-        "label": "Fixed supply absorbs every shift in demand",
-        "sublabel": "Poor fit for short-term cash you need soon"
+        "unit": "PRICE DROPS",
+        "label": "Huge ups and downs every few years",
+        "sublabel": "Bad fit for next month's rent money"
       }
     },
     {
-      "id": "con-lindy",
-      "type": "timeline",
-      "narration": "Risk two: youth. Under the Lindy Effect, survival predicts longevity. Gold has five thousand years of trust; Bitcoin has roughly eighteen.",
-      "durationSec": 9.0,
-      "accent": "ivory",
+      "id": "why-swings",
+      "type": "punch-beat",
+      "narration": "With fixed supply, every wave of fear hits the price.",
+      "durationSec": 3.5,
+      "canvas": "alert",
+      "accent": "gold",
+      "sfx": "tick",
       "visual": {
-        "heading": "CON #2 — The Lindy Effect",
+        "icon": "bolt",
+        "kicker": "WHY IT JUMPS",
+        "headline": "Fixed Supply = Big Waves",
+        "highlightWord": "Waves",
+        "subtext": "Don't put short-term cash here"
+      }
+    },
+    {
+      "id": "con-track-record",
+      "type": "timeline",
+      "narration": "Risk two: short track record. Bitcoin is only eighteen years old.",
+      "durationSec": 3.8,
+      "canvas": "light",
+      "accent": "cobalt",
+      "sfx": "tick",
+      "visual": {
+        "heading": "RISK #2 · Short Track Record",
         "items": [
           {
-            "year": "~3000 BCE",
+            "year": "5,000 yrs",
             "title": "Gold",
-            "detail": "5,000+ years as a store of value"
+            "detail": "Trusted for millennia"
           },
           {
-            "year": "1602",
-            "title": "Public Equities",
-            "detail": "400+ years of stock markets"
+            "year": "400 yrs",
+            "title": "Stock Markets",
+            "detail": "Centuries of history"
           },
           {
-            "year": "2009",
+            "year": "18 yrs",
             "title": "Bitcoin",
-            "detail": "Only ~18 years of live history",
+            "detail": "Still very young",
             "highlight": true
           }
         ]
       }
     },
     {
+      "id": "age-gap",
+      "type": "punch-beat",
+      "narration": "Gold survived five thousand years. Bitcoin is still young.",
+      "durationSec": 3.1,
+      "canvas": "deep",
+      "accent": "gold",
+      "sfx": "pop",
+      "visual": {
+        "icon": "clock",
+        "kicker": "TIME TEST",
+        "headline": "18 Years vs. 5,000",
+        "highlightWord": "18 Years",
+        "subtext": "Still proving it lasts for decades"
+      }
+    },
+    {
+      "id": "risk-3-rules",
+      "type": "punch-beat",
+      "narration": "Risk three: governments can raise taxes or tighten bank rules.",
+      "durationSec": 3.5,
+      "canvas": "pop",
+      "accent": "ivory",
+      "sfx": "pop",
+      "visual": {
+        "icon": "lock",
+        "kicker": "RISK #3 · NEW LAWS",
+        "headline": "Rules & Taxes Change",
+        "highlightWord": "Change",
+        "subtext": "Countries can make buying harder"
+      }
+    },
+    {
+      "id": "risk-4-income",
+      "type": "punch-beat",
+      "narration": "Risk four: Bitcoin pays no rent and no company dividends.",
+      "durationSec": 3.5,
+      "canvas": "light",
+      "accent": "crimson",
+      "sfx": "tick",
+      "visual": {
+        "icon": "money",
+        "kicker": "RISK #4 · NO INCOME",
+        "headline": "Zero Rent or Dividends",
+        "highlightWord": "Zero",
+        "subtext": "It just sits there like gold"
+      }
+    },
+    {
       "id": "cons-3-and-4",
       "type": "split-compare",
-      "narration": "Risk three: regulatory uncertainty—governments can tax, restrict exchanges, or slow adoption. Risk four: zero cash flow. Unlike a business or rental home, Bitcoin produces no income unless you lend it and take extra risk.",
-      "durationSec": 12.0,
-      "accent": "gold",
+      "narration": "Businesses earn profits. Lending Bitcoin out adds extra bank risk.",
+      "durationSec": 3.5,
+      "canvas": "deep",
+      "accent": "crimson",
+      "sfx": "whoosh",
       "visual": {
-        "heading": "Cons #3 & #4",
+        "heading": "Risks #3 & #4 Up Close",
         "left": {
-          "label": "Policy Risk",
+          "label": "Government Rules",
           "badge": "UNCERTAIN",
           "points": [
-            "3. Shifting tax & legal rules",
-            "Restrictions on bank ramps",
-            "Governments guard control"
+            "Tax laws can shift",
+            "Bank links can tighten",
+            "Politicians guard power"
           ],
           "tone": "crimson"
         },
         "right": {
-          "label": "Zero Yield",
-          "badge": "NON-PRODUCTIVE",
+          "label": "Zero Cash Flow",
+          "badge": "NO PAYOUT",
           "points": [
-            "4. Produces no cash flow",
-            "No dividends or rent",
-            "Lending adds custody risk"
+            "No rent checks",
+            "No stock dividends",
+            "Lending adds real risk"
           ],
           "tone": "muted"
         }
       }
     },
     {
-      "id": "weighing-tradeoffs",
-      "type": "split-compare",
-      "narration": "Bitcoin isn't magic. It's simply one distinct asset profile—worth understanding calmly alongside stocks, property, and gold.",
-      "durationSec": 8.0,
+      "id": "not-magic",
+      "type": "punch-beat",
+      "narration": "Bitcoin isn't magic. It's one tool with real tradeoffs.",
+      "durationSec": 3.1,
+      "canvas": "light",
       "accent": "emerald",
+      "sfx": "pop",
       "visual": {
-        "heading": "Every Asset Has a Profile",
-        "left": {
-          "label": "Structural Risks",
-          "badge": "MARKET & AGE",
-          "points": [
-            "Violent price volatility",
-            "Short ~18-year track record"
-          ],
-          "tone": "crimson"
-        },
-        "right": {
-          "label": "Practical Risks",
-          "badge": "POLICY & YIELD",
-          "points": [
-            "Uncertain regulation & taxes",
-            "No native cash flow"
-          ],
-          "tone": "muted"
-        }
+        "icon": "scale",
+        "kicker": "KEEP IT CALM",
+        "headline": "Not Magic. Just a Tool.",
+        "highlightWord": "Tool.",
+        "subtext": "Weigh it calmly beside homes and stocks"
+      }
+    },
+    {
+      "id": "clear-eyes",
+      "type": "punch-beat",
+      "narration": "Learn both sides first, then decide for yourself.",
+      "durationSec": 2.8,
+      "canvas": "pop",
+      "accent": "ivory",
+      "sfx": "tick",
+      "visual": {
+        "icon": "shield",
+        "kicker": "PLAIN MONEY RULE",
+        "headline": "Clear Eyes Beat Hype",
+        "highlightWord": "Clear",
+        "subtext": "Never rush into anything"
       }
     },
     {
       "id": "cta",
       "type": "call-to-action",
-      "narration": "Calm education beats hype every time. Read our full Debt Snowball and Bitcoin breakdown in the description.",
-      "durationSec": 7.0,
+      "narration": "Follow Plain Money for calm, honest lessons every week.",
+      "durationSec": 3.2,
+      "canvas": "deep",
       "accent": "gold",
+      "sfx": "chime",
       "visual": {
-        "headline": "Think Independently",
-        "subline": "Read the full Debt Snowball essay — link in description",
-        "thesisTag": "DEBT SNOWBALL SERIES"
+        "headline": "Think For Yourself",
+        "subline": "Follow Plain Money — zero hype, plain English",
+        "thesisTag": "PLAIN MONEY · DEBT PART 3"
       }
     }
   ]

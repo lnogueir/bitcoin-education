@@ -4,12 +4,13 @@
   "private": true,
   "description": "Code-driven faceless Bitcoin educational video pipeline powered by Remotion, TypeScript, and Zod.",
   "scripts": {
-    "studio": "tsx scripts/sync-registry.ts && remotion studio src/index.ts",
+    "studio": "tsx scripts/generate-sfx.ts && tsx scripts/sync-registry.ts && remotion studio src/index.ts",
     "validate": "tsx scripts/validate-content.ts",
     "voice": "tsx scripts/generate-voice.ts",
     "render": "tsx scripts/render.ts",
     "new-short": "tsx scripts/new-short.ts",
     "localize": "tsx scripts/localize.ts",
+    "generate-sfx": "tsx scripts/generate-sfx.ts",
     "sync": "tsx scripts/sync-registry.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts"
@@ -17,7 +18,9 @@
   "dependencies": {
     "@remotion/bundler": "4.0.242",
     "@remotion/cli": "4.0.242",
+    "@remotion/google-fonts": "4.0.242",
     "@remotion/renderer": "4.0.242",
+    "@remotion/transitions": "4.0.242",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "remotion": "4.0.242",

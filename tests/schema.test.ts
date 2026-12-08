@@ -10,10 +10,17 @@ import {
   type ShortScript,
 } from "../src/schema/episode";
 import {
+  BREATH_PAD_SEC,
+  DEFAULT_WPM,
+  SCENE_TRANSITION_FRAMES,
   chunkWordTimings,
   countWords,
   estimateSpeakingDurationSec,
   estimateWordTimings,
+  getSceneAudioOffsetFrames,
+  getSceneDurationFrames,
+  getSceneSpokenFrames,
+  getSceneTimelineSpans,
   getTotalDurationFrames,
   sanitizeCompositionId,
 } from "../src/lib/timing";
@@ -25,13 +32,25 @@ import {
 } from "../scripts/lib/content-loader";
 import {
   assertValidVoiceName,
+  formatEdgePitchHz,
+  parseWavDurationSec,
   rateWpmToEdgeDelta,
+  shiftWordTimings,
 } from "../scripts/lib/audio-utils";
 import {
+  DEFAULT_SPEECH_RATE_WPM,
+  alignmentToWordTimings,
+  hasSufficientWordTimings,
+  normalizeNarrationKey,
   parseRateWpm,
   parseRequestedProvider,
   resolveEdgeTtsVoice,
 } from "../scripts/generate-voice";
+import {
+  SFX_FILES,
+  ensureSfxAssets,
+} from "../scripts/generate-sfx";
+import { lintShortForRetention } from "../scripts/validate-content";
 import {
   buildLocalizedTemplate,
   enforceLocalizationInvariants,
@@ -168,12 +187,126 @@ function makeValidShort(): ShortScript {
   };
 }
 
-test("ShortScriptSchema accepts all 7 scene types and enforces 100-char youtubeTitle max", () => {
+function makePlainEnglishShort(): ShortScript {
+  const narrations = [
+    "Ever wonder why your grocery cart costs twice as much today?",
+    "Prices did not just climb alone. Your money got stretched thinner.",
+    "Over the last twenty years, trillions of new bills were printed.",
+    "Every extra bill quietly shrinks the hours you worked to save.",
+    "Paper money has no upper limit. Bitcoin has one fixed ceiling.",
+    "Only twenty-one million bitcoin will ever exist in all of history.",
+    "Thousands of independent computers check that math every ten minutes.",
+    "No bank or politician can secretly add extra coins overnight.",
+    "Your savings represent your time. You deserve rules that never move.",
+    "Next up, see what happens when banks hit the print button.",
+  ];
+
+  const moods = [
+    "pop",
+    "light",
+    "deep",
+    "alert",
+    "light",
+    "deep",
+    "light",
+    "deep",
+    "pop",
+    "deep",
+  ] as const;
+
+  const icons = [
+    "flame",
+    "money",
+    "snowball",
+    "clock",
+    "scale",
+    "lock",
+    "globe",
+    "shield",
+    "bolt",
+    "bottle",
+  ] as const;
+
+  return ShortScriptSchema.parse({
+    id: "why-groceries-cost-more",
+    episode: "ep01-plain-money",
+    locale: "en",
+    series: "PLAIN MONEY",
+    title: "Why Your Grocery Cart Costs More",
+    hook: "Ever wonder why your grocery cart costs twice as much today?",
+    bridge: "everyday-economics",
+    cta: {
+      headline: "Protect Your Time",
+      subline: "Follow for clear money truths every week.",
+    },
+    social: {
+      youtubeTitle: "Why Your Grocery Cart Costs More | Plain Money",
+      description: "A simple look at why prices keep climbing and how fixed rules work.",
+      hashtags: ["#Bitcoin", "#Money", "#PlainMoney"],
+    },
+    scenes: narrations.map((narration, idx) => ({
+      id: `beat-${idx + 1}`,
+      type: "punch-beat" as const,
+      accent: idx % 2 === 0 ? ("orange" as const) : ("cobalt" as const),
+      canvas: moods[idx],
+      sfx: idx === narrations.length - 1 ? ("chime" as const) : ("pop" as const),
+      durationSec: 3.9,
+      narration,
+      visual: {
+        icon: icons[idx],
+        kicker: "PLAIN MONEY",
+        headline: `Clear Money Point ${idx + 1}`,
+        highlightWord: "Money",
+        subtext: "Simple everyday truth.",
+      },
+    })),
+  });
+}
+
+test("ShortScriptSchema accepts all 8 scene types, canvas/sfx/accents, and enforces 100-char youtubeTitle max", () => {
   const short = makeValidShort();
   const parsed = ShortScriptSchema.parse(short);
   assert.equal(parsed.id, short.id);
   assert.equal(parsed.scenes.length, 7);
   assert.equal(parsed.locale, "en");
+
+  // Validate new punch-beat scene, canvas moods, sfx cues, and orange/cobalt accents
+  const withPunchBeat = makeValidShort();
+  withPunchBeat.scenes.push({
+    id: "s8-punch",
+    type: "punch-beat",
+    accent: "orange",
+    canvas: "pop",
+    sfx: "pop",
+    durationSec: 3.4,
+    narration: "Here is the one rule nobody explains.",
+    visual: {
+      icon: "flame",
+      kicker: "PLAIN MONEY",
+      headline: "One Rule Changes Everything",
+      highlightWord: "Rule",
+      subtext: "Built into open code.",
+    },
+  });
+  withPunchBeat.scenes[0] = {
+    id: "s1-hook",
+    type: "title-card",
+    accent: "cobalt",
+    canvas: "light",
+    sfx: "whoosh",
+    durationSec: 5.5,
+    narration: "Three hundred years ago we separated church and state.",
+    visual: {
+      kicker: "HISTORY",
+      headline: "The Unfinished Enlightenment",
+      subtitle: "One monopoly remained untouched.",
+    },
+  };
+  const parsedEight = ShortScriptSchema.parse(withPunchBeat);
+  assert.equal(parsedEight.scenes.length, 8);
+  assert.equal(parsedEight.scenes[7]?.type, "punch-beat");
+  assert.equal(parsedEight.scenes[7]?.canvas, "pop");
+  assert.equal(parsedEight.scenes[7]?.sfx, "pop");
 
   const overlongTitle = makeValidShort();
   overlongTitle.social.youtubeTitle = "A".repeat(101);
@@ -195,13 +328,26 @@ test("ShortScriptSchema rejects duplicate scene IDs", () => {
   }
 });
 
-test("ShortScriptSchema enforces min 3 and max 12 scenes", () => {
+test("ShortScriptSchema enforces min 3 and max 18 scenes", () => {
   const tooShort = makeValidShort();
   tooShort.scenes = tooShort.scenes.slice(0, 2);
   assert.equal(ShortScriptSchema.safeParse(tooShort).success, false);
 
+  const maxAllowed = makeValidShort();
+  maxAllowed.scenes = Array.from({ length: 18 }, (_, i) => ({
+    id: `scene-${i}`,
+    type: "punch-beat" as const,
+    accent: i % 2 === 0 ? ("orange" as const) : ("cobalt" as const),
+    canvas: i % 2 === 0 ? ("light" as const) : ("deep" as const),
+    sfx: "pop" as const,
+    durationSec: 3.5,
+    narration: "Short test beat narration.",
+    visual: { icon: "bolt" as const, headline: `Beat ${i}` },
+  }));
+  assert.equal(ShortScriptSchema.safeParse(maxAllowed).success, true);
+
   const tooLong = makeValidShort();
-  const extra = Array.from({ length: 13 }, (_, i) => ({
+  tooLong.scenes = Array.from({ length: 19 }, (_, i) => ({
     id: `scene-${i}`,
     type: "title-card" as const,
     accent: "gold" as const,
@@ -209,7 +355,6 @@ test("ShortScriptSchema enforces min 3 and max 12 scenes", () => {
     narration: "Test narration.",
     visual: { headline: `Headline ${i}` },
   }));
-  tooLong.scenes = extra;
   assert.equal(ShortScriptSchema.safeParse(tooLong).success, false);
 });
 
@@ -235,7 +380,13 @@ test("ShortScriptSchema accepts all 4 diagram-flow modes", () => {
   }
 });
 
-test("TimingManifestSchema validates safe relative audioFile paths and computes total frames", () => {
+test("TimingManifestSchema validates safe relative audioFile paths and computes zero-overlap transition total frames", () => {
+  assert.equal(BREATH_PAD_SEC, 0.1);
+  assert.equal(SCENE_TRANSITION_FRAMES, 7);
+  assert.equal(DEFAULT_WPM, 178);
+  assert.equal(getSceneAudioOffsetFrames(0), 0);
+  assert.equal(getSceneAudioOffsetFrames(1), SCENE_TRANSITION_FRAMES);
+
   const short = makeValidShort();
   const manifest = TimingManifestSchema.parse({
     shortId: short.id,
@@ -252,8 +403,46 @@ test("TimingManifestSchema validates safe relative audioFile paths and computes 
   });
 
   assert.equal(manifest.fps, 30);
-  const frames = getTotalDurationFrames(short, manifest, 30);
-  assert.equal(frames, 1320);
+
+  // Each scene idx > 0 reserves SCENE_TRANSITION_FRAMES so voices never collide on 7-frame cuts;
+  // total duration equals the exact sum of spoken scene frames.
+  const spokenSum = short.scenes.reduce(
+    (sum, scene) => sum + getSceneSpokenFrames(scene, manifest, 30),
+    0
+  );
+  const sequenceSum = short.scenes.reduce(
+    (sum, scene, idx) => sum + getSceneDurationFrames(scene, manifest, 30, idx),
+    0
+  );
+  const expectedOverlap = (short.scenes.length - 1) * SCENE_TRANSITION_FRAMES;
+  assert.equal(spokenSum, 1320);
+  assert.equal(sequenceSum, 1320 + expectedOverlap);
+  assert.equal(getTotalDurationFrames(short, manifest, 30), 1320);
+
+  const spans = getSceneTimelineSpans(short, manifest, 30);
+  assert.equal(spans.length, short.scenes.length);
+  assert.equal(spans[0]?.audioOffsetFrames, 0);
+  assert.equal(spans[spans.length - 1]?.endFrame, 1320);
+  for (let i = 1; i < spans.length; i++) {
+    const prev = spans[i - 1]!;
+    const cur = spans[i]!;
+    assert.equal(cur.audioOffsetFrames, SCENE_TRANSITION_FRAMES);
+    assert.equal(
+      cur.startFrame + cur.audioOffsetFrames,
+      prev.endFrame,
+      `Scene ${cur.id} voiceover should begin on the exact frame ${prev.id} ends`
+    );
+  }
+
+  // Verify the same invariant scales cleanly for a 10-scene short
+  const tenSceneShort = makePlainEnglishShort();
+  const tenSpokenSum = tenSceneShort.scenes.reduce(
+    (sum, scene) => sum + getSceneSpokenFrames(scene, null, 30),
+    0
+  );
+  const tenSpans = getSceneTimelineSpans(tenSceneShort, null, 30);
+  assert.equal(getTotalDurationFrames(tenSceneShort, null, 30), tenSpokenSum);
+  assert.equal(tenSpans[tenSpans.length - 1]?.endFrame, tenSpokenSum);
 
   // Reject unsafe audioFile paths
   const badPaths = [
@@ -291,7 +480,7 @@ test("estimateWordTimings produces monotonic timestamps within duration", () => 
   assert.ok(estimateSpeakingDurationSec(narration) > 2);
 });
 
-test("chunkWordTimings preserves all words in compact 4-6 word chunks", () => {
+test("chunkWordTimings preserves all words in compact caption chunks", () => {
   const narration =
     "Three hundred years ago, the Enlightenment separated church and state, yet money stayed centralized.";
   const timings = estimateWordTimings(narration, 6.0);
@@ -306,6 +495,112 @@ test("chunkWordTimings preserves all words in compact 4-6 word chunks", () => {
     .flatMap((c) => c.words.map((w) => w.word))
     .join(" ");
   assert.equal(reconstructed, narration);
+});
+
+test("lintShortForRetention catches jargon, slow scenes, and long sentences while passing clean plain-English scripts", () => {
+  const cleanShort = makePlainEnglishShort();
+  const cleanLint = lintShortForRetention(cleanShort);
+  assert.deepEqual(cleanLint.warnings, []);
+  assert.ok(
+    cleanLint.estimatedDurationSec >= 30 && cleanLint.estimatedDurationSec <= 52
+  );
+
+  // Build a script that violates jargon, scene-count, scene-duration, and sentence-length
+  const jargonyShort = makeValidShort();
+  jargonyShort.scenes[0] = {
+    id: "s1-hook",
+    type: "title-card",
+    accent: "gold",
+    durationSec: 6.5,
+    narration:
+      "When national GDP rises alongside fiat debasement and quiet purchasing power dilution, ordinary people rarely notice how fast their savings disappear every year.",
+    visual: {
+      kicker: "FISCAL POLICY",
+      headline: "GDP vs Fiat Debasement",
+      subtitle: "Understanding bearer asset rules.",
+    },
+  };
+
+  const lint = lintShortForRetention(jargonyShort);
+  const codes = new Set(lint.warnings.map((w) => w.code));
+  assert.ok(codes.has("jargon"), "Expected jargon warnings");
+  assert.ok(codes.has("scene-count"), "Expected scene-count warning (< 8 scenes)");
+  assert.ok(codes.has("scene-duration"), "Expected scene-duration warning (> 5.0s)");
+  assert.ok(
+    codes.has("sentence-length"),
+    "Expected sentence-length warning (> 16 words)"
+  );
+
+  const jargonMessages = lint.warnings
+    .filter((w) => w.code === "jargon")
+    .map((w) => w.message);
+  assert.ok(jargonMessages.some((m) => m.includes('"GDP"')));
+  assert.ok(jargonMessages.some((m) => m.includes('"fiat"')));
+  assert.ok(jargonMessages.some((m) => m.includes('"purchasing power"')));
+  assert.ok(jargonMessages.some((m) => m.includes('"debasement"')));
+});
+
+test("ensureSfxAssets generates valid non-empty RIFF/WAVE PCM files and respects cache/force", () => {
+  const tmpPublic = fs.mkdtempSync(path.join(os.tmpdir(), "btc-edu-sfx-"));
+  try {
+    const first = ensureSfxAssets(tmpPublic);
+    assert.equal(first.created.length, SFX_FILES.length);
+    assert.equal(first.skipped.length, 0);
+
+    const expectedRanges: Record<(typeof SFX_FILES)[number], [number, number]> = {
+      "whoosh.wav": [0.22, 0.3],
+      "pop.wav": [0.11, 0.18],
+      "tick.wav": [0.05, 0.1],
+      "chime.wav": [0.6, 0.72],
+      "bed.wav": [15.5, 18.0],
+    };
+
+    for (const fileName of SFX_FILES) {
+      const filePath = first.files[fileName];
+      assert.ok(fs.existsSync(filePath), `Missing ${fileName}`);
+
+      const buf = fs.readFileSync(filePath);
+      assert.ok(buf.length > 44, `${fileName} must have PCM data`);
+      assert.equal(buf.toString("ascii", 0, 4), "RIFF");
+      assert.equal(buf.toString("ascii", 8, 12), "WAVE");
+      assert.equal(buf.toString("ascii", 12, 16), "fmt ");
+      assert.equal(buf.readUInt16LE(20), 1, `${fileName} must be PCM format`);
+      assert.equal(buf.readUInt16LE(34), 16, `${fileName} must be 16-bit`);
+
+      const duration = parseWavDurationSec(filePath);
+      const [minSec, maxSec] = expectedRanges[fileName];
+      assert.ok(
+        duration !== null && duration >= minSec && duration <= maxSec,
+        `${fileName} duration ${duration}s outside expected [${minSec}, ${maxSec}]`
+      );
+
+      // Verify clean non-silent audio with no hard digital clipping or large DC offset
+      let peak = 0;
+      let sum = 0;
+      const sampleCount = (buf.length - 44) / 2;
+      for (let i = 0; i < sampleCount; i++) {
+        const s = buf.readInt16LE(44 + i * 2);
+        const abs = Math.abs(s);
+        if (abs > peak) peak = abs;
+        sum += s;
+      }
+      const meanAbs = Math.abs(sum / Math.max(1, sampleCount));
+      assert.ok(peak > 500, `${fileName} appears silent (peak=${peak})`);
+      assert.ok(peak <= 32700, `${fileName} clipped (peak=${peak})`);
+      assert.ok(meanAbs < 50, `${fileName} has DC offset (mean=${meanAbs})`);
+    }
+
+    // Second invocation reuses cached files
+    const second = ensureSfxAssets(tmpPublic);
+    assert.equal(second.created.length, 0);
+    assert.equal(second.skipped.length, SFX_FILES.length);
+
+    // Force flag regenerates all 5 files
+    const forced = ensureSfxAssets(tmpPublic, { force: true });
+    assert.equal(forced.created.length, SFX_FILES.length);
+  } finally {
+    fs.rmSync(tmpPublic, { recursive: true, force: true });
+  }
 });
 
 test("assertPathInside blocks traversal, sibling-prefix, and symlink escapes", () => {
@@ -407,22 +702,32 @@ test("parseCliArgs does not allow boolean flags to swallow positional args", () 
     "--all",
     "extra-positional",
     "--thumb",
+    "--strict",
+    "second-positional",
+    "--no-music",
+    "--no-sfx",
     "--format",
     "16:9",
     "--with-voice=false",
   ]);
   assert.equal(parsed.flags.all, true);
   assert.equal(parsed.flags.thumb, true);
+  assert.equal(parsed.flags.strict, true);
+  assert.equal(parsed.flags["no-music"], true);
+  assert.equal(parsed.flags["no-sfx"], true);
   assert.equal(parsed.flags.format, "16:9");
   assert.equal(parsed.flags["with-voice"], false);
-  assert.deepEqual(parsed.positional, ["extra-positional"]);
+  assert.deepEqual(parsed.positional, ["extra-positional", "second-positional"]);
 });
 
 test("voice, provider, and rate validators reject invalid inputs", () => {
   assert.equal(assertValidVoiceName("Daniel"), "Daniel");
   assert.equal(assertValidVoiceName("Mónica"), "Mónica");
   assert.equal(assertValidVoiceName("Amélie"), "Amélie");
-  assert.equal(assertValidVoiceName("en-US-AndrewNeural"), "en-US-AndrewNeural");
+  assert.equal(
+    assertValidVoiceName("en-US-BrianMultilingualNeural"),
+    "en-US-BrianMultilingualNeural"
+  );
   assert.equal(assertValidVoiceName("Reed (English (US))"), "Reed (English (US))");
   assert.throws(() => assertValidVoiceName("-v"), /Invalid voice name/);
   assert.throws(() => assertValidVoiceName("Daniel;rm -rf /"), /Invalid voice name/);
@@ -432,16 +737,17 @@ test("voice, provider, and rate validators reject invalid inputs", () => {
   assert.equal(parseRequestedProvider("MACOS-SAY"), "macos-say");
   assert.throws(() => parseRequestedProvider("bogus"), /Invalid provider/);
 
-  assert.equal(parseRateWpm("165", "MACOS_RATE"), 165);
+  assert.equal(DEFAULT_SPEECH_RATE_WPM, 182);
+  assert.equal(parseRateWpm("182", "DEFAULT_SPEECH_RATE"), 182);
   assert.throws(() => parseRateWpm("abc", "MACOS_RATE"), /Invalid MACOS_RATE/);
   assert.throws(() => parseRateWpm(500, "--rate"), /Invalid --rate/);
 });
 
-test("edge-tts provider manifest, locale voice defaults, and rateWpmToEdgeDelta conversion", () => {
+test("edge-tts multilingual voice defaults, rateWpmToEdgeDelta, pitch formatting, and timing alignment helpers", () => {
   const manifest = TimingManifestSchema.parse({
     shortId: "01-debt-snowball",
     provider: "edge-tts",
-    voice: "en-US-AndrewNeural",
+    voice: "en-US-BrianMultilingualNeural",
     fps: 30,
     scenes: {
       hook: {
@@ -456,13 +762,16 @@ test("edge-tts provider manifest, locale voice defaults, and rateWpmToEdgeDelta 
   const savedEnvVoice = process.env.EDGE_TTS_VOICE;
   delete process.env.EDGE_TTS_VOICE;
   try {
-    assert.equal(resolveEdgeTtsVoice("en"), "en-US-AndrewNeural");
-    assert.equal(resolveEdgeTtsVoice("es"), "es-MX-JorgeNeural");
-    assert.equal(resolveEdgeTtsVoice("pt"), "pt-BR-AntonioNeural");
-    assert.equal(resolveEdgeTtsVoice("pt-BR"), "pt-BR-AntonioNeural");
-    assert.equal(resolveEdgeTtsVoice("fr"), "fr-FR-HenriNeural");
-    assert.equal(resolveEdgeTtsVoice("de"), "de-DE-ConradNeural");
-    assert.equal(resolveEdgeTtsVoice("ja"), "en-US-AndrewNeural");
+    assert.equal(resolveEdgeTtsVoice("en"), "en-US-BrianMultilingualNeural");
+    assert.equal(resolveEdgeTtsVoice("es"), "es-ES-XimenaMultilingualNeural");
+    assert.equal(resolveEdgeTtsVoice("pt"), "pt-BR-ThalitaMultilingualNeural");
+    assert.equal(
+      resolveEdgeTtsVoice("pt-BR"),
+      "pt-BR-ThalitaMultilingualNeural"
+    );
+    assert.equal(resolveEdgeTtsVoice("fr"), "fr-FR-VivienneMultilingualNeural");
+    assert.equal(resolveEdgeTtsVoice("de"), "de-DE-FlorianMultilingualNeural");
+    assert.equal(resolveEdgeTtsVoice("ja"), "en-US-BrianMultilingualNeural");
     assert.equal(
       resolveEdgeTtsVoice("en", "en-GB-RyanNeural"),
       "en-GB-RyanNeural"
@@ -476,12 +785,91 @@ test("edge-tts provider manifest, locale voice defaults, and rateWpmToEdgeDelta 
   assert.equal(rateWpmToEdgeDelta(165), "+0%");
   assert.equal(rateWpmToEdgeDelta(150), "-9%");
   assert.equal(rateWpmToEdgeDelta(182), "+10%");
+  assert.equal(rateWpmToEdgeDelta(182, 2), "+12%");
+  assert.equal(rateWpmToEdgeDelta(182, -4), "+6%");
   assert.equal(rateWpmToEdgeDelta(80), "-30%");
   assert.equal(rateWpmToEdgeDelta(300), "+40%");
+
+  assert.equal(formatEdgePitchHz(0), "+0Hz");
+  assert.equal(formatEdgePitchHz(1), "+1Hz");
+  assert.equal(formatEdgePitchHz(-2), "-2Hz");
+  assert.equal(formatEdgePitchHz(25), "+10Hz");
+
+  // shiftWordTimings clamps cleanly after leading silence trim
+  const shifted = shiftWordTimings(
+    [
+      { word: "Wait", startSec: 0.12, endSec: 0.42 },
+      { word: "look", startSec: 0.48, endSec: 0.9 },
+    ],
+    0.15,
+    0.72
+  );
+  assert.equal(shifted[0]?.startSec, 0);
+  assert.equal(shifted[0]?.endSec, 0.27);
+  assert.equal(shifted[1]?.startSec, 0.33);
+  assert.equal(shifted[1]?.endSec, 0.72);
+
+  // ElevenLabs character alignment -> word timings
+  const words = alignmentToWordTimings({
+    characters: ["H", "i", " ", "B", "T", "C", "!"],
+    character_start_times_seconds: [0.05, 0.12, 0.2, 0.25, 0.32, 0.4, 0.48],
+    character_end_times_seconds: [0.12, 0.19, 0.25, 0.32, 0.4, 0.48, 0.55],
+  });
+  assert.deepEqual(words, [
+    { word: "Hi", startSec: 0.05, endSec: 0.19 },
+    { word: "BTC!", startSec: 0.25, endSec: 0.55 },
+  ]);
+
+  // Guard real-sync word timings against sparse/partial WordBoundary captures
+  const tenWordNarration = "One two three four five six seven eight nine ten.";
+  assert.equal(
+    hasSufficientWordTimings(tenWordNarration, [
+      { word: "One", startSec: 0, endSec: 0.2 },
+      { word: "two", startSec: 0.2, endSec: 0.4 },
+    ]),
+    false
+  );
+  assert.equal(
+    hasSufficientWordTimings(
+      tenWordNarration,
+      Array.from({ length: 6 }, (_, i) => ({
+        word: `w${i}`,
+        startSec: i * 0.2,
+        endSec: (i + 1) * 0.2,
+      }))
+    ),
+    true
+  );
+
+  // Narration normalization ignores punctuation splits while catching script edits
+  assert.equal(
+    normalizeNarrationKey("$36.2 trillion — twenty-one million!"),
+    normalizeNarrationKey("36 2 trillion twenty one million")
+  );
+  assert.notEqual(
+    normalizeNarrationKey("Prices rose fast."),
+    normalizeNarrationKey("Prices tripled fast.")
+  );
 });
 
-test("buildLocalizedTemplate and enforceLocalizationInvariants lock structural fields", () => {
+test("buildLocalizedTemplate and enforceLocalizationInvariants lock structural fields including punch-beat/canvas/sfx", () => {
   const short = makeValidShort();
+  short.scenes.push({
+    id: "s8-punch",
+    type: "punch-beat",
+    accent: "orange",
+    canvas: "pop",
+    sfx: "pop",
+    durationSec: 3.6,
+    narration: "One rule never moves.",
+    visual: {
+      icon: "lock",
+      kicker: "PLAIN MONEY",
+      headline: "Fixed Rules",
+      highlightWord: "Fixed",
+    },
+  });
+
   assert.equal(normalizeLocaleCode("PT-BR"), "pt-br");
   assert.throws(() => normalizeLocaleCode("../../bad"), /Invalid locale/);
 
@@ -503,6 +891,12 @@ test("buildLocalizedTemplate and enforceLocalizationInvariants lock structural f
     statScene.visual.comparison.fromValue = 999;
     statScene.visual.comparison.toValue = 1;
   }
+  const punchScene = tampered.scenes[7]!;
+  if (punchScene.type === "punch-beat") {
+    punchScene.canvas = "alert";
+    punchScene.sfx = "none";
+    punchScene.visual.icon = "globe";
+  }
 
   const locked = enforceLocalizationInvariants(short, tampered, "es");
   assert.equal(locked.scenes[0]!.id, short.scenes[0]!.id);
@@ -512,5 +906,11 @@ test("buildLocalizedTemplate and enforceLocalizationInvariants lock structural f
   if (lockedStat.type === "stat-reveal") {
     assert.equal(lockedStat.visual.comparison?.fromValue, 0.7);
     assert.equal(lockedStat.visual.comparison?.toValue, 21.2);
+  }
+  const lockedPunch = locked.scenes[7]!;
+  assert.equal(lockedPunch.canvas, "pop");
+  assert.equal(lockedPunch.sfx, "pop");
+  if (lockedPunch.type === "punch-beat") {
+    assert.equal(lockedPunch.visual.icon, "lock");
   }
 });

@@ -2,48 +2,84 @@
   "id": "04-rome-to-1971",
   "episode": "01-separation-of-state-and-money",
   "locale": "en",
-  "series": "MONETARY HISTORY",
-  "title": "Every Empire Debases Its Money",
-  "hook": "From the Roman Empire to August 15, 1971, governments have repeated the exact same monetary shortcut for two thousand years.",
+  "series": "PLAIN MONEY",
+  "title": "From Shaved Roman Coins to 1971",
+  "hook": "Raising taxes starts riots. Watering down cash doesn't. Empires repeated this trick for 2,000 years.",
   "bridge": "history-philosophy",
   "cta": {
-    "headline": "Incentives Drive History",
-    "subline": "Read the full essay — link in description"
+    "headline": "Hard Rules Beat Temptation",
+    "subline": "Follow Plain Money — A Peaceful Exit is next"
   },
   "social": {
-    "youtubeTitle": "From the Roman Denarius to 1971: Why Empires Debase Money",
-    "description": "Rome shaved the silver denarius from 95% purity down below 5%. In 1971, the entire world severed money from gold. Here is why rules without rulers matter. Full essay: [LINK_TO_ESSAY]",
-    "hashtags": ["#History", "#RomanEmpire", "#Economics", "#Bitcoin", "#1971"]
+    "youtubeTitle": "How Rome Shaved Its Coins — And Why 1971 Repeated It",
+    "description": "Roman emperors shrank silver coins from 95% purity down under 5%. In 1971, the entire world snapped the last link to gold. Plain Money traces the 2,000-year pattern behind Bitcoin's fixed limit.",
+    "hashtags": ["#PlainMoney", "#History", "#RomanEmpire", "#1971", "#Bitcoin"]
   },
   "scenes": [
     {
       "id": "hook",
-      "type": "title-card",
-      "narration": "Raising taxes starts riots. Diluting the currency is quiet. That single temptation has shaped two thousand years of monetary history.",
-      "durationSec": 7.5,
-      "accent": "gold",
+      "type": "punch-beat",
+      "narration": "Raising taxes starts riots. Watering down cash doesn't.",
+      "durationSec": 2.8,
+      "canvas": "alert",
+      "accent": "ivory",
+      "sfx": "pop",
       "visual": {
-        "kicker": "2,000 YEARS OF HISTORY",
-        "headline": "From Rome to 1971",
-        "subtitle": "Why empires always dilute their money."
+        "icon": "flame",
+        "kicker": "2,000-YEAR TRICK",
+        "headline": "Taxes Riot. Printing Hides.",
+        "highlightWord": "Hides.",
+        "subtext": "Why rulers love watered-down cash"
+      }
+    },
+    {
+      "id": "old-pattern",
+      "type": "title-card",
+      "narration": "Empires have repeated this exact trick for 2,000 years.",
+      "durationSec": 3.1,
+      "canvas": "deep",
+      "accent": "gold",
+      "sfx": "whoosh",
+      "visual": {
+        "kicker": "FROM ROME TO 1971",
+        "headline": "Same Shortcut. New Era.",
+        "subtitle": "Every empire waters down its cash"
+      }
+    },
+    {
+      "id": "roman-pure",
+      "type": "punch-beat",
+      "narration": "In ancient Rome, silver coins started out 95 percent pure.",
+      "durationSec": 3.5,
+      "canvas": "light",
+      "accent": "cobalt",
+      "sfx": "tick",
+      "visual": {
+        "icon": "money",
+        "kicker": "27 BCE · ROME",
+        "headline": "95% Pure Silver",
+        "highlightWord": "95%",
+        "subtext": "Trusted across the Roman world"
       }
     },
     {
       "id": "roman-denarius",
       "type": "stat-reveal",
-      "narration": "Under Emperor Augustus, the Roman silver denarius was ninety-five percent pure silver. To pay for wars and subsidies, later emperors shaved it down below five percent.",
-      "durationSec": 9.0,
-      "accent": "crimson",
+      "narration": "To pay for wars, emperors shrank that silver under 5 percent.",
+      "durationSec": 3.8,
+      "canvas": "alert",
+      "accent": "gold",
+      "sfx": "pop",
       "visual": {
-        "kicker": "ROMAN SILVER DENARIUS",
-        "value": "95% → <5%",
-        "unit": "SILVER PURITY",
-        "label": "Debased over three centuries",
-        "sublabel": "Replaced by copper with a thin silver wash",
+        "kicker": "ROMAN SILVER COIN",
+        "value": "95% → 5%",
+        "unit": "SILVER LEFT",
+        "label": "Quietly replaced with cheap copper",
+        "sublabel": "Prices soared and Roman trade broke",
         "comparison": {
-          "fromLabel": "Augustus (27 BCE)",
+          "fromLabel": "27 BCE",
           "fromValue": 95,
-          "toLabel": "Late 3rd Century",
+          "toLabel": "270 CE",
           "toValue": 4,
           "unit": "%"
         }
@@ -52,61 +88,97 @@
     {
       "id": "historical-pattern",
       "type": "timeline",
-      "narration": "The same script played out from Song Dynasty paper bills to 1920s Germany. Then on August 15, 1971, President Nixon severed the US dollar from gold.",
-      "durationSec": 9.5,
-      "accent": "ivory",
+      "narration": "China tried paper bills. Germany printed wildly. Then came August 15, 1971.",
+      "durationSec": 4.1,
+      "canvas": "light",
+      "accent": "cobalt",
+      "sfx": "tick",
       "visual": {
         "heading": "History's Repeating Script",
         "items": [
           {
             "year": "27 BCE",
-            "title": "Roman Denarius",
-            "detail": "95% pure silver standard"
+            "title": "Pure Roman Silver",
+            "detail": "95% real silver coins"
           },
           {
             "year": "270 CE",
-            "title": "Imperial Collapse",
-            "detail": "Under 5% silver; trade fractures"
+            "title": "Copper Wash",
+            "detail": "Under 5% silver left"
           },
           {
             "year": "1944",
-            "title": "Bretton Woods",
-            "detail": "Dollar pegged to gold at $35/oz"
+            "title": "Gold Promise",
+            "detail": "Dollars tied to gold"
           },
           {
             "year": "1971",
-            "title": "Gold Window Closed",
-            "detail": "Entire world shifts to unbacked fiat",
+            "title": "Gold Cut Off",
+            "detail": "No metal brake left",
             "highlight": true
           }
         ]
       }
     },
     {
+      "id": "nixon-cut",
+      "type": "punch-beat",
+      "narration": "President Nixon cut the last link between dollars and gold.",
+      "durationSec": 3.5,
+      "canvas": "pop",
+      "accent": "ivory",
+      "sfx": "pop",
+      "visual": {
+        "icon": "bolt",
+        "kicker": "AUGUST 15, 1971",
+        "headline": "The Gold Brake Snapped",
+        "highlightWord": "Snapped",
+        "subtext": "Every currency lost its anchor"
+      }
+    },
+    {
+      "id": "world-shift",
+      "type": "punch-beat",
+      "narration": "For the first time ever, no major currency had limits.",
+      "durationSec": 3.5,
+      "canvas": "deep",
+      "accent": "crimson",
+      "sfx": "tick",
+      "visual": {
+        "icon": "globe",
+        "kicker": "GLOBAL FIRST",
+        "headline": "Zero Physical Ceiling",
+        "highlightWord": "Zero",
+        "subtext": "Politicians set the new supply"
+      }
+    },
+    {
       "id": "anchored-vs-unanchored",
       "type": "split-compare",
-      "narration": "For the first time in history, every major currency on Earth lost its physical anchor simultaneously—leaving supply up to committees.",
-      "durationSec": 8.5,
-      "accent": "gold",
+      "narration": "Gold slowed spending down. Without it, debt and cash exploded.",
+      "durationSec": 3.5,
+      "canvas": "light",
+      "accent": "crimson",
+      "sfx": "whoosh",
       "visual": {
         "heading": "The 1971 Turning Point",
         "left": {
           "label": "Before 1971",
-          "badge": "ANCHORED",
+          "badge": "TIED TO GOLD",
           "points": [
-            "Gold constrained deficits",
-            "Physical scarcity brake",
-            "Slower supply growth"
+            "Gold slowed overspending",
+            "Real physical brake",
+            "Steadier prices"
           ],
           "tone": "gold"
         },
         "right": {
           "label": "After 1971",
-          "badge": "UNANCHORED",
+          "badge": "NO BRAKE",
           "points": [
-            "Zero physical ceiling",
-            "Debt & money expand freely",
-            "Purchasing power erodes"
+            "Zero supply ceiling",
+            "Debt grows fast",
+            "Cash buys less"
           ],
           "tone": "crimson"
         }
@@ -115,26 +187,62 @@
     {
       "id": "genesis-block",
       "type": "quote-moment",
-      "narration": "In 2009, Bitcoin's very first block embedded a newspaper headline about bank bailouts—signaling an opt-in currency whose supply no empire can shave.",
-      "durationSec": 8.5,
+      "narration": "In 2009, Bitcoin's first block saved a newspaper headline about bank bailouts.",
+      "durationSec": 4.1,
+      "canvas": "deep",
       "accent": "emerald",
+      "sfx": "chime",
       "visual": {
         "quote": "The Times 03/Jan/2009 Chancellor on brink of second bailout for banks",
-        "author": "Satoshi Nakamoto",
+        "author": "Bitcoin Block #0",
         "year": "2009",
-        "context": "Embedded inside Bitcoin Block #0"
+        "context": "Saved Forever in Code"
+      }
+    },
+    {
+      "id": "cant-shave",
+      "type": "punch-beat",
+      "narration": "Math set one hard ceiling no empire can shave.",
+      "durationSec": 3.1,
+      "canvas": "pop",
+      "accent": "ivory",
+      "sfx": "pop",
+      "visual": {
+        "icon": "lock",
+        "kicker": "21 MILLION MAX",
+        "headline": "Unshavable Digital Math",
+        "highlightWord": "Unshavable",
+        "subtext": "No ruler can water it down"
+      }
+    },
+    {
+      "id": "incentives",
+      "type": "punch-beat",
+      "narration": "History doesn't repeat by luck. It repeats by temptation.",
+      "durationSec": 3.1,
+      "canvas": "light",
+      "accent": "cobalt",
+      "sfx": "tick",
+      "visual": {
+        "icon": "scale",
+        "kicker": "THE LESSON",
+        "headline": "Temptation Drives History",
+        "highlightWord": "Temptation",
+        "subtext": "Hard rules remove the shortcut"
       }
     },
     {
       "id": "cta",
       "type": "call-to-action",
-      "narration": "History doesn't repeat by accident—it repeats by incentive. Follow for Episode Two on the modern debt snowball.",
-      "durationSec": 7.0,
+      "narration": "Next: why four billion people need a peaceful exit.",
+      "durationSec": 3.2,
+      "canvas": "deep",
       "accent": "gold",
+      "sfx": "chime",
       "visual": {
-        "headline": "Incentives Drive History",
-        "subline": "Read the full essay — link in description",
-        "thesisTag": "SEPARATION OF STATE & MONEY"
+        "headline": "Hard Rules Beat Temptation",
+        "subline": "Follow Plain Money — A Peaceful Exit is next",
+        "thesisTag": "PLAIN MONEY · PART 4"
       }
     }
   ]

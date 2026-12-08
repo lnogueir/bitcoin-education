@@ -4,10 +4,11 @@ import type { ShortScript } from "../schema/episode";
 import { EditorialBackdrop } from "../components/EditorialBackdrop";
 import {
   BRIDGE_LABELS,
+  CHANNEL_BRAND,
   COLORS,
   FONTS,
-  getAccentPalette,
   getLayoutMetrics,
+  resolveCanvasTheme,
 } from "../lib/theme";
 
 export interface ThumbnailStillProps {
@@ -17,24 +18,45 @@ export interface ThumbnailStillProps {
 export const ThumbnailStill: React.FC<ThumbnailStillProps> = ({ short }) => {
   const { width, height } = useVideoConfig();
   const layout = getLayoutMetrics(width, height);
-  const firstSceneAccent = short.scenes[0]?.accent ?? "gold";
-  const palette = getAccentPalette(firstSceneAccent);
+  const firstScene = short.scenes[0];
+  const preferredMood =
+    firstScene?.canvas === "deep" || firstScene?.accent === "cobalt"
+      ? "deep"
+      : "light";
+  const theme = resolveCanvasTheme(
+    preferredMood,
+    firstScene?.accent ?? "orange",
+    0
+  );
+
+  const titleSize =
+    short.title.length > 42
+      ? layout.isPortrait
+        ? 88
+        : 80
+      : layout.isPortrait
+        ? 104
+        : 92;
 
   return (
     <AbsoluteFill>
-      <EditorialBackdrop accent={firstSceneAccent} />
+      <EditorialBackdrop
+        canvasTheme={theme}
+        accent={firstScene?.accent ?? "orange"}
+        sceneIndex={0}
+      />
 
       <div
         style={{
           position: "absolute",
           inset: 0,
-          padding: layout.isPortrait ? "130px 84px" : "96px 130px",
+          padding: layout.isPortrait ? "108px 72px" : "82px 116px",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
         }}
       >
-        {/* Top series bar */}
+        {/* Top PLAIN MONEY brand header */}
         <div
           style={{
             display: "flex",
@@ -43,75 +65,79 @@ export const ThumbnailStill: React.FC<ThumbnailStillProps> = ({ short }) => {
             gap: 16,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 14,
+              backgroundColor: COLORS.orange,
+              color: COLORS.ink,
+              border: `3px solid ${COLORS.ink}`,
+              borderRadius: 18,
+              padding: layout.isPortrait ? "14px 26px" : "10px 22px",
+              boxShadow: "0 8px 0 rgba(17, 19, 24, 0.2)",
+            }}
+          >
             <span
               style={{
                 width: 14,
                 height: 14,
-                transform: "rotate(45deg)",
-                backgroundColor: COLORS.gold,
-                boxShadow: `0 0 18px ${COLORS.gold}`,
+                borderRadius: 999,
+                backgroundColor: COLORS.ink,
               }}
             />
             <span
               style={{
-                fontFamily: FONTS.mono,
-                fontSize: layout.isPortrait ? 24 : 22,
-                fontWeight: 700,
-                letterSpacing: "0.2em",
-                color: COLORS.ivory,
-                textTransform: "uppercase",
+                fontFamily: FONTS.display,
+                fontSize: layout.isPortrait ? 30 : 25,
+                fontWeight: 800,
+                letterSpacing: "0.08em",
               }}
             >
-              {short.series}
+              {CHANNEL_BRAND.name}
             </span>
           </div>
 
           <span
             style={{
               fontFamily: FONTS.mono,
-              fontSize: layout.isPortrait ? 18 : 17,
+              fontSize: layout.isPortrait ? 20 : 18,
               fontWeight: 700,
-              letterSpacing: "0.14em",
-              color: palette.bright,
-              backgroundColor: palette.soft,
-              border: `1px solid ${palette.border}`,
+              letterSpacing: "0.12em",
+              color: theme.badgeText,
+              backgroundColor: theme.badgeBg,
+              border: `2.5px solid ${theme.badgeBorder}`,
               borderRadius: 999,
-              padding: "8px 18px",
+              padding: "10px 22px",
             }}
           >
             {BRIDGE_LABELS[short.bridge]}
           </span>
         </div>
 
-        {/* Centerpiece editorial cover headline */}
+        {/* High-impact poster centerpiece readable at 150px feed size */}
         <div
           style={{
+            backgroundColor: theme.cardBg,
+            border: `4px solid ${theme.cardBorder}`,
+            borderLeft: `14px solid ${COLORS.orange}`,
+            borderRadius: 34,
+            padding: layout.isPortrait ? "64px 54px" : "52px 62px",
+            boxShadow: theme.cardShadow,
             display: "flex",
             flexDirection: "column",
-            gap: layout.isPortrait ? 38 : 28,
-            maxWidth: layout.isPortrait ? "100%" : "82%",
+            gap: layout.isPortrait ? 34 : 24,
           }}
         >
-          <div
-            style={{
-              width: 160,
-              height: 5,
-              borderRadius: 99,
-              background: `linear-gradient(90deg, ${palette.main}, ${palette.bright})`,
-            }}
-          />
-
           <h1
             style={{
               margin: 0,
-              fontFamily: FONTS.serif,
-              fontSize: layout.isPortrait ? 96 : 86,
-              fontWeight: 700,
-              lineHeight: 1.06,
-              letterSpacing: "-0.025em",
-              color: COLORS.ivory,
-              textShadow: "0 12px 42px rgba(0,0,0,0.65)",
+              fontFamily: FONTS.display,
+              fontSize: titleSize,
+              fontWeight: 800,
+              lineHeight: 1.03,
+              letterSpacing: "-0.03em",
+              color: theme.inkPrimary,
             }}
           >
             {short.title}
@@ -120,47 +146,53 @@ export const ThumbnailStill: React.FC<ThumbnailStillProps> = ({ short }) => {
           <p
             style={{
               margin: 0,
-              fontFamily: FONTS.sans,
+              fontFamily: FONTS.body,
               fontSize: layout.isPortrait ? 38 : 32,
-              lineHeight: 1.38,
-              color: COLORS.ivorySoft,
-              borderLeft: `4px solid ${palette.main}`,
-              paddingLeft: 28,
+              fontWeight: 700,
+              lineHeight: 1.32,
+              color: theme.inkSecondary,
             }}
           >
             {short.hook}
           </p>
         </div>
 
-        {/* Footer badge */}
+        {/* Bottom focal callout strip */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: `1px solid ${COLORS.surfaceBorder}`,
-            paddingTop: 28,
+            backgroundColor: theme.badgeBg,
+            color: theme.badgeText,
+            border: `3px solid ${theme.badgeBorder}`,
+            borderRadius: 20,
+            padding: layout.isPortrait ? "20px 30px" : "16px 28px",
           }}
         >
           <span
             style={{
               fontFamily: FONTS.mono,
-              fontSize: layout.isPortrait ? 22 : 20,
-              letterSpacing: "0.16em",
-              color: COLORS.goldLight,
+              fontSize: layout.isPortrait ? 24 : 20,
+              fontWeight: 700,
+              letterSpacing: "0.14em",
               textTransform: "uppercase",
             }}
           >
-            {short.episode.toUpperCase()}
+            {short.series}
           </span>
           <span
             style={{
-              fontFamily: FONTS.mono,
-              fontSize: layout.isPortrait ? 22 : 20,
-              color: COLORS.ivoryMuted,
+              fontFamily: FONTS.display,
+              fontSize: layout.isPortrait ? 26 : 22,
+              fontWeight: 800,
+              color: COLORS.highlighterYellow,
+              backgroundColor: COLORS.ink,
+              borderRadius: 12,
+              padding: "6px 16px",
             }}
           >
-            ₿ FIRST PRINCIPLES
+            {CHANNEL_BRAND.mark}
           </span>
         </div>
       </div>

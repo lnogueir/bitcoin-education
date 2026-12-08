@@ -2,44 +2,80 @@
   "id": "03-silent-tax",
   "episode": "01-separation-of-state-and-money",
   "locale": "en",
-  "series": "EVERYDAY ECONOMICS",
-  "title": "The Silent Tax on Your Time",
-  "hook": "Why does working harder today feel like running faster on a treadmill that keeps speeding up?",
+  "series": "PLAIN MONEY",
+  "title": "The Silent Tax on Your Paycheck",
+  "hook": "One paycheck bought a house fifty years ago. Today, two full paychecks barely cover rent and groceries.",
   "bridge": "everyday-economics",
   "cta": {
-    "headline": "Protect Your Time",
-    "subline": "Read the full essay — link in description"
+    "headline": "Keep What You Earn",
+    "subline": "Follow Plain Money — Rome to 1971 is next"
   },
   "social": {
-    "youtubeTitle": "The Silent Tax: Why Working Harder Feels Like Falling Behind",
-    "description": "Since 1971, even the US dollar has lost over 85% of its purchasing power—and inflation never hits everyone equally. Here is why money was supposed to be a fixed measuring stick. Full essay: [LINK_TO_ESSAY]",
-    "hashtags": ["#Inflation", "#Economics", "#PersonalFinance", "#Bitcoin", "#PurchasingPower"]
+    "youtubeTitle": "Why Working Harder Feels Like Falling Behind (The Silent Tax)",
+    "description": "Since 1971, a single US dollar has lost 85% of what it buys—and newly printed money never reaches everyone equally. Plain Money explains the silent tax hiding inside everyday prices.",
+    "hashtags": ["#PlainMoney", "#Inflation", "#Money", "#PersonalFinance", "#Bitcoin"]
   },
   "scenes": [
     {
       "id": "hook",
-      "type": "title-card",
-      "narration": "Why could one income support a family fifty years ago, while two incomes today still feel stretched thin? Part of the answer hides inside money itself.",
-      "durationSec": 7.5,
-      "accent": "crimson",
+      "type": "punch-beat",
+      "narration": "One paycheck bought a house fifty years ago.",
+      "durationSec": 2.8,
+      "canvas": "alert",
+      "accent": "ivory",
+      "sfx": "pop",
       "visual": {
-        "kicker": "EVERYDAY ECONOMICS",
-        "headline": "The Silent Tax",
-        "subtitle": "Why working harder still feels like falling behind."
+        "icon": "money",
+        "kicker": "EVERYDAY REALITY",
+        "headline": "One Paycheck Bought a Home",
+        "highlightWord": "One",
+        "subtext": "Back in the 1970s"
       }
     },
     {
-      "id": "purchasing-power",
-      "type": "stat-reveal",
-      "narration": "Since 1971, the US dollar—the world's strongest currency—has lost over 85 percent of its purchasing power. One dollar buys roughly thirteen cents of what it did.",
-      "durationSec": 9.0,
+      "id": "today-stretch",
+      "type": "punch-beat",
+      "narration": "Today, two full paychecks barely cover rent and groceries.",
+      "durationSec": 3.1,
+      "canvas": "light",
       "accent": "crimson",
+      "sfx": "tick",
       "visual": {
-        "kicker": "US DOLLAR PURCHASING POWER",
+        "icon": "flame",
+        "kicker": "TODAY",
+        "headline": "Two Incomes Feel Stretched",
+        "highlightWord": "Stretched",
+        "subtext": "Groceries and homes keep climbing"
+      }
+    },
+    {
+      "id": "not-lazy",
+      "type": "title-card",
+      "narration": "You are not lazy. Your money is quietly shrinking.",
+      "durationSec": 3.1,
+      "canvas": "deep",
+      "accent": "gold",
+      "sfx": "whoosh",
+      "visual": {
+        "kicker": "THE SILENT TAX",
+        "headline": "Your Money Is Shrinking",
+        "subtitle": "And nobody voted for it"
+      }
+    },
+    {
+      "id": "dollar-drop",
+      "type": "stat-reveal",
+      "narration": "Since 1971, the US dollar lost 85 percent of its strength.",
+      "durationSec": 3.8,
+      "canvas": "alert",
+      "accent": "gold",
+      "sfx": "tick",
+      "visual": {
+        "kicker": "WHAT A DOLLAR BUYS",
         "value": "-85%",
         "unit": "SINCE 1971",
-        "label": "Purchasing power quietly erased",
-        "sublabel": "Even in the world's reserve currency",
+        "label": "Lost from every saved dollar",
+        "sublabel": "Even in the world's strongest currency",
         "comparison": {
           "fromLabel": "1971 Dollar",
           "fromValue": 100,
@@ -50,72 +86,144 @@
       }
     },
     {
-      "id": "keynes-quote",
-      "type": "quote-moment",
-      "narration": "Even John Maynard Keynes noted in 1919 that continuous inflation lets governments quietly confiscate citizens' wealth without passing a tax bill.",
-      "durationSec": 8.5,
-      "accent": "gold",
+      "id": "thirteen-cents",
+      "type": "punch-beat",
+      "narration": "A dollar now buys thirteen cents of 1971 groceries.",
+      "durationSec": 3.1,
+      "canvas": "light",
+      "accent": "crimson",
+      "sfx": "pop",
       "visual": {
-        "quote": "By a continuing process of inflation, governments can confiscate, secretly and unobserved, an important part of the wealth of their citizens.",
-        "author": "John Maynard Keynes",
-        "year": "1919",
-        "context": "The Economic Consequences of the Peace"
+        "icon": "scale",
+        "kicker": "THE MELTING BUCK",
+        "headline": "$1 Now Buys 13¢",
+        "highlightWord": "13¢",
+        "subtext": "Compared to a 1971 dollar"
       }
     },
     {
-      "id": "cantillon-effect",
-      "type": "split-compare",
-      "narration": "Worse, new money never spreads evenly. Asset owners receive it first. Wage earners and savers absorb higher groceries and rent last.",
-      "durationSec": 9.5,
+      "id": "keynes-quote",
+      "type": "quote-moment",
+      "narration": "Famous economist John Keynes admitted rising prices quietly take your saved wealth.",
+      "durationSec": 4.1,
+      "canvas": "deep",
       "accent": "gold",
+      "sfx": "chime",
+      "visual": {
+        "quote": "Through inflation, governments can confiscate, secretly and unobserved, the wealth of their citizens.",
+        "author": "John Maynard Keynes",
+        "year": "1919",
+        "context": "Economic Consequences of the Peace"
+      }
+    },
+    {
+      "id": "unfair-line",
+      "type": "punch-beat",
+      "narration": "Worse, newly printed cash never reaches everyone at once.",
+      "durationSec": 3.1,
+      "canvas": "pop",
+      "accent": "ivory",
+      "sfx": "pop",
+      "visual": {
+        "icon": "bolt",
+        "kicker": "HIDDEN CATCH",
+        "headline": "New Cash Isn't Fair",
+        "highlightWord": "Fair",
+        "subtext": "Some get it early. You get higher bills."
+      }
+    },
+    {
+      "id": "first-vs-last",
+      "type": "split-compare",
+      "narration": "Owners of homes and stocks rise first. Paycheck savers pay last.",
+      "durationSec": 3.8,
+      "canvas": "light",
+      "accent": "crimson",
+      "sfx": "whoosh",
       "visual": {
         "heading": "Who Pays the Silent Tax?",
         "left": {
-          "label": "Asset Holders",
+          "label": "Asset Owners",
           "badge": "FIRST IN LINE",
           "points": [
-            "Own stocks & real estate",
-            "Asset prices rise early",
-            "Hedged against dilution"
+            "Own homes and stocks",
+            "Prices jump early",
+            "Savings stay ahead"
           ],
           "tone": "gold"
         },
         "right": {
-          "label": "Wage Earners",
+          "label": "Paycheck Savers",
           "badge": "LAST IN LINE",
           "points": [
-            "Save in cash",
-            "Pay higher rent & food",
-            "Forced into market risk"
+            "Keep savings in cash",
+            "Pay more for rent",
+            "Groceries climb faster"
           ],
           "tone": "crimson"
         }
       }
     },
     {
+      "id": "shrinking-ruler",
+      "type": "punch-beat",
+      "narration": "Try building a bridge if an inch shrank every year.",
+      "durationSec": 3.5,
+      "canvas": "deep",
+      "accent": "orange",
+      "sfx": "tick",
+      "visual": {
+        "icon": "scale",
+        "kicker": "BROKEN RULER",
+        "headline": "Imagine a Shrinking Inch",
+        "highlightWord": "Shrinking",
+        "subtext": "Money is our measuring stick"
+      }
+    },
+    {
       "id": "fixed-measuring-stick",
       "type": "stat-reveal",
-      "narration": "Imagine building a bridge if an inch shrank every year. Bitcoin proposes a fixed measuring stick: twenty-one million coins, never diluted by policy.",
-      "durationSec": 8.5,
-      "accent": "emerald",
+      "narration": "Bitcoin offers a ruler that never shrinks: 21 million max.",
+      "durationSec": 3.5,
+      "canvas": "pop",
+      "accent": "ivory",
+      "sfx": "pop",
       "visual": {
-        "kicker": "A FIXED MEASURING STICK",
+        "kicker": "FIXED MEASURING STICK",
         "value": "21M",
-        "unit": "HARD CAP",
-        "label": "Maximum bitcoin that can ever exist",
-        "sublabel": "Transparent supply schedule audited by anyone"
+        "unit": "NEVER MORE",
+        "label": "Total bitcoin that can ever exist",
+        "sublabel": "Open math anyone can check"
+      }
+    },
+    {
+      "id": "store-time",
+      "type": "punch-beat",
+      "narration": "Money should protect your time, not melt it.",
+      "durationSec": 2.8,
+      "canvas": "light",
+      "accent": "emerald",
+      "sfx": "tick",
+      "visual": {
+        "icon": "shield",
+        "kicker": "SIMPLE IDEA",
+        "headline": "Protect Your Hard Work",
+        "highlightWord": "Protect",
+        "subtext": "Your hours shouldn't melt away"
       }
     },
     {
       "id": "cta",
       "type": "call-to-action",
-      "narration": "Money should store your time, not leak it. Read our jargon-free guide to sound money in the description.",
-      "durationSec": 7.0,
+      "narration": "Next: how Roman emperors started this exact trick in silver.",
+      "durationSec": 3.5,
+      "canvas": "deep",
       "accent": "gold",
+      "sfx": "chime",
       "visual": {
-        "headline": "Protect Your Time",
-        "subline": "Read the full essay — link in description",
-        "thesisTag": "SEPARATION OF STATE & MONEY"
+        "headline": "Keep What You Earn",
+        "subline": "Follow Plain Money — Rome to 1971 is next",
+        "thesisTag": "PLAIN MONEY · PART 3"
       }
     }
   ]
