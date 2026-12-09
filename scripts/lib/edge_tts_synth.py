@@ -268,7 +268,7 @@ def parse_args() -> argparse.Namespace:
         description="Synthesize speech with edge-tts and export WordBoundary/SentenceBoundary timings."
     )
     parser.add_argument("--voice", required=True, help="Microsoft Edge neural voice name")
-    parser.add_argument("--rate", default="+0%", help="Signed rate percentage (e.g. +7%)")
+    parser.add_argument("--rate", default="+0%", help="Signed rate percentage (e.g. +7%%)")
     parser.add_argument("--pitch", default="+0Hz", help="Signed pitch shift (e.g. +0Hz)")
     parser.add_argument("--text-file", required=True, help="UTF-8 narration text file")
     parser.add_argument("--out-audio", required=True, help="Output MP3 file path")
