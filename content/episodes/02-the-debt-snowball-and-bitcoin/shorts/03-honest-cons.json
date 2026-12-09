@@ -2,77 +2,77 @@
   "id": "03-honest-cons",
   "episode": "02-the-debt-snowball-and-bitcoin",
   "locale": "en",
-  "series": "PLAIN MONEY",
-  "title": "4 Real Risks of Bitcoin",
-  "hook": "Before you buy Bitcoin, hear the four real risks. Anyone promising zero risk is selling something.",
+  "series": "UNPRINTABLE",
+  "title": "Bitcoin's 4 Real Cons Nobody Mentions",
+  "hook": "If someone pitches Bitcoin without mentioning its cons, walk away. Here are four real risks.",
   "bridge": "investor-thesis",
   "cta": {
     "headline": "Think For Yourself",
-    "subline": "Follow Plain Money — zero hype, plain English"
+    "subline": "Follow Unprintable — zero hype, pure signal"
   },
   "social": {
-    "youtubeTitle": "Before You Buy Bitcoin: 4 Real Risks Nobody Mentions",
-    "description": "Wild price swings, an 18-year track record, changing government rules, and zero rent or dividends. Plain Money lays out Bitcoin's four real downsides honestly—with zero hype.",
-    "hashtags": ["#PlainMoney", "#Bitcoin", "#Investing", "#PersonalFinance", "#MoneyExplained"]
+    "youtubeTitle": "Before You Buy Bitcoin: 4 Real Cons Every Investor Should Know",
+    "description": "Brutal 50% crashes, a short 17-year track record next to gold, shifting tax and banking policy, and zero cash flow. Unprintable lays out Bitcoin's 4 honest cons with zero hype.",
+    "hashtags": ["#Unprintable", "#Bitcoin", "#Investing", "#PersonalFinance", "#MoneyExplained"]
   },
   "scenes": [
     {
       "id": "hook",
       "type": "punch-beat",
-      "narration": "Before you buy Bitcoin, hear the four real risks. Anyone promising zero risk is selling something.",
-      "durationSec": 5.8,
+      "narration": "If someone pitches Bitcoin without mentioning its cons, walk away. Here are four real risks.",
+      "durationSec": 5.5,
       "canvas": "alert",
       "accent": "ivory",
       "sfx": "pop",
       "visual": {
         "icon": "shield",
-        "kicker": "HONEST CHECKLIST",
-        "headline": "4 Real Bitcoin Risks",
-        "highlightWord": "4 Real",
-        "subtext": "Zero hype. Just the facts."
+        "kicker": "NO-HYPE CHECKLIST",
+        "headline": "Bitcoin's 4 Real Cons",
+        "highlightWord": "4 Real Cons",
+        "subtext": "Every honest investor weighs these first"
       }
     },
     {
       "id": "con-volatility",
       "type": "stat-reveal",
-      "narration": "Risk one: wild price swings. Because supply is fixed, fear can drop the price 50 percent fast.",
-      "durationSec": 6.1,
+      "narration": "Con one: brutal price swings. Because supply can't budge, waves of panic regularly trigger 50 percent crashes.",
+      "durationSec": 6.2,
       "canvas": "light",
       "accent": "crimson",
       "sfx": "tick",
       "visual": {
-        "kicker": "RISK #1 · WILD SWINGS",
-        "value": "±50%",
-        "unit": "PRICE DROPS",
-        "label": "Fixed supply turns fear into big waves",
-        "sublabel": "Never put next month's rent here"
+        "kicker": "CON #1 · WILD SWINGS",
+        "value": "-50%",
+        "unit": "CYCLE CRASHES",
+        "label": "Fixed supply amplifies every mood swing",
+        "sublabel": "Terrible place for next month's rent money"
       }
     },
     {
       "id": "con-track-record",
       "type": "timeline",
-      "narration": "Risk two: a short track record. Gold survived 5,000 years. Bitcoin is only eighteen years old.",
-      "durationSec": 5.8,
+      "narration": "Con two: it's still young. Gold has survived five thousand years. Bitcoin is only seventeen years old.",
+      "durationSec": 6.2,
       "canvas": "deep",
       "accent": "gold",
       "sfx": "tick",
       "visual": {
-        "heading": "RISK #2 · Short Track Record",
+        "heading": "CON #2 · Short Track Record",
         "items": [
           {
             "year": "5,000 yrs",
             "title": "Gold",
-            "detail": "Trusted for millennia"
+            "detail": "Trusted across empires"
           },
           {
             "year": "400 yrs",
             "title": "Stock Markets",
-            "detail": "Centuries of history"
+            "detail": "Centuries of live proof"
           },
           {
-            "year": "18 yrs",
+            "year": "17 yrs",
             "title": "Bitcoin",
-            "detail": "Still very young",
+            "detail": "Still proving its staying power",
             "highlight": true
           }
         ]
@@ -81,44 +81,44 @@
     {
       "id": "risk-3-rules",
       "type": "punch-beat",
-      "narration": "Risk three: changing laws. Governments can raise taxes or make buying through banks much harder.",
-      "durationSec": 5.4,
+      "narration": "Con three: government policy. Countries can't shut Bitcoin down, but they can hike taxes and restrict banks.",
+      "durationSec": 6.2,
       "canvas": "light",
       "accent": "crimson",
       "sfx": "pop",
       "visual": {
         "icon": "lock",
-        "kicker": "RISK #3 · NEW LAWS",
-        "headline": "Rules & Taxes Change",
-        "highlightWord": "Change",
-        "subtext": "Countries can tighten bank links"
+        "kicker": "CON #3 · POLICY RISK",
+        "headline": "Taxes & Bank Rules Shift",
+        "highlightWord": "Shift",
+        "subtext": "Governments still guard the on-ramps"
       }
     },
     {
       "id": "cons-3-and-4",
       "type": "split-compare",
-      "narration": "Risk four: zero income. Unlike rentals or businesses, Bitcoin pays no rent, no profits, and no dividends.",
-      "durationSec": 6.1,
+      "narration": "Con four: zero cash flow. Unlike rental homes or businesses, Bitcoin pays no rent and no dividends.",
+      "durationSec": 6.2,
       "canvas": "deep",
       "accent": "crimson",
       "sfx": "whoosh",
       "visual": {
-        "heading": "Risks #3 & #4 Up Close",
+        "heading": "Cons #3 & #4 Up Close",
         "left": {
-          "label": "Government Rules",
+          "label": "Policy & Taxes",
           "badge": "UNCERTAIN",
           "points": [
-            "Tax laws can shift",
-            "Bank links can tighten",
-            "Politicians guard power"
+            "Tax rules can tighten",
+            "Bank ramps can be limited",
+            "States guard money control"
           ],
           "tone": "crimson"
         },
         "right": {
           "label": "Zero Cash Flow",
-          "badge": "NO PAYOUT",
+          "badge": "NO INCOME",
           "points": [
-            "No rent checks",
+            "No monthly rent checks",
             "No stock dividends",
             "Lending adds bank risk"
           ],
@@ -129,47 +129,47 @@
     {
       "id": "bitcoin-balanced",
       "type": "punch-beat",
-      "narration": "Bitcoin isn't magic, and it isn't a scam. It is scarce digital money with real tradeoffs.",
-      "durationSec": 5.8,
+      "narration": "Bitcoin isn't magic, and it isn't a get-rich-quick ticket. It's unprintable money with real pros and cons.",
+      "durationSec": 6.2,
       "canvas": "pop",
       "accent": "ivory",
       "sfx": "pop",
       "visual": {
         "icon": "bitcoin",
-        "kicker": "THE HONEST VIEW",
-        "headline": "Scarce Tool. Real Risks.",
-        "highlightWord": "Scarce Tool.",
-        "subtext": "Weigh it calmly beside homes and stocks"
+        "kicker": "THE HONEST VERDICT",
+        "headline": "Unprintable. Not Risk-Free.",
+        "highlightWord": "Unprintable.",
+        "subtext": "Weigh both sides beside homes and stocks"
       }
     },
     {
       "id": "clear-eyes",
       "type": "punch-beat",
-      "narration": "Understand both sides before putting a dollar in. Clear eyes always beat hype.",
-      "durationSec": 4.7,
+      "narration": "Never risk money you need soon. Understand the trade-offs before buying anything.",
+      "durationSec": 4.5,
       "canvas": "light",
       "accent": "emerald",
       "sfx": "tick",
       "visual": {
         "icon": "scale",
-        "kicker": "PLAIN MONEY RULE",
+        "kicker": "UNPRINTABLE RULE",
         "headline": "Clear Eyes Beat Hype",
         "highlightWord": "Clear Eyes",
-        "subtext": "Never rush into any investment"
+        "subtext": "Calm facts over loud predictions"
       }
     },
     {
       "id": "cta",
       "type": "call-to-action",
-      "narration": "Follow Plain Money for calm, honest lessons on money and Bitcoin every week.",
-      "durationSec": 4.7,
+      "narration": "Follow Unprintable for sharp, honest stories on money, history, and Bitcoin every week.",
+      "durationSec": 4.8,
       "canvas": "deep",
       "accent": "gold",
       "sfx": "chime",
       "visual": {
         "headline": "Think For Yourself",
-        "subline": "Follow Plain Money — zero hype, plain English",
-        "thesisTag": "PLAIN MONEY · DEBT PART 3"
+        "subline": "Follow Unprintable — zero hype, pure signal",
+        "thesisTag": "21M · OPEN RULES"
       }
     }
   ]

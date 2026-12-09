@@ -24,24 +24,32 @@ export const EditorialBackdrop: React.FC<EditorialBackdropProps> = ({
   const theme = canvasTheme ?? resolveCanvasTheme("auto", accent, sceneIndex);
   const isPortrait = height > width;
 
-  // Gentle living parallax drift for editorial dot-matrix grid
+  // Living parallax drift for editorial dot-matrix grid
   const dotDriftX = (frame * 0.45) % 44;
   const dotDriftY = (frame * 0.28) % 44;
 
-  // Sweeping diagonal press-pop color ribbon with subtle drift
+  // Sweeping diagonal press-pop color ribbon with gentle breathing motion
   const ribbonShift = interpolate(
     Math.sin(frame * 0.025 + sceneIndex * 1.1),
     [-1, 1],
-    [-28, 28]
+    [-26, 26]
   );
   const spotlightPulse = interpolate(
     Math.sin(frame * 0.04 + sceneIndex),
     [-1, 1],
-    [0.82, 1.0]
+    [0.84, 1.0]
   );
+
+  // Slow rotating architectural compass ring + drifting coordinate ticks
+  const ringAngle = (frame * 0.16 + sceneIndex * 38) % 360;
+  const counterRingAngle = (-frame * 0.11 + sceneIndex * 22) % 360;
+  const tickDrift = (frame * 0.5) % 64;
 
   const ribbonTop = isPortrait ? "64%" : "58%";
   const ribbonAngle = sceneIndex % 2 === 0 ? -9 : 8;
+  const ringCx = isPortrait ? width * 0.84 : width * 0.88;
+  const ringCy = isPortrait ? height * 0.22 : height * 0.26;
+  const ringR = isPortrait ? 250 : 220;
 
   return (
     <AbsoluteFill
@@ -70,6 +78,59 @@ export const EditorialBackdrop: React.FC<EditorialBackdropProps> = ({
             "radial-gradient(ellipse 92% 84% at 50% 48%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.28) 74%, transparent 100%)",
         }}
       />
+
+      {/* Living Studio Geometry: rotating architectural compass arcs & coordinate ruler */}
+      <svg
+        width={width}
+        height={height}
+        viewBox={`0 0 ${width} ${height}`}
+        style={{
+          position: "absolute",
+          inset: 0,
+          pointerEvents: "none",
+          opacity: theme.isDark ? 0.22 : 0.14,
+        }}
+      >
+        <g transform={`rotate(${ringAngle} ${ringCx} ${ringCy})`}>
+          <circle
+            cx={ringCx}
+            cy={ringCy}
+            r={ringR}
+            fill="none"
+            stroke={theme.inkPrimary}
+            strokeWidth={1.6}
+            strokeDasharray="18 14 4 14"
+          />
+        </g>
+        <g transform={`rotate(${counterRingAngle} ${ringCx} ${ringCy})`}>
+          <circle
+            cx={ringCx}
+            cy={ringCy}
+            r={ringR * 0.68}
+            fill="none"
+            stroke={theme.ribbonColor}
+            strokeWidth={2}
+            strokeDasharray="48 28"
+          />
+        </g>
+
+        {/* Subtle drifting editorial coordinate ticks along left margin */}
+        {Array.from({ length: 12 }, (_, idx) => {
+          const ty = ((idx * 160 + tickDrift) % (height - 160)) + 80;
+          const isMajor = idx % 3 === 0;
+          return (
+            <line
+              key={`tick-${idx}`}
+              x1={22}
+              y1={ty}
+              x2={isMajor ? 42 : 32}
+              y2={ty}
+              stroke={theme.inkPrimary}
+              strokeWidth={isMajor ? 2 : 1.2}
+            />
+          );
+        })}
+      </svg>
 
       {/* Bold sweeping diagonal Modern Press Pop color ribbon */}
       <div

@@ -18,9 +18,11 @@ import type {
   WordTiming,
 } from "../schema/episode";
 import {
+  HALF_TRANSITION_FRAMES,
   SCENE_TRANSITION_FRAMES,
   getSceneTimelineSpans,
   getTotalDurationFrames,
+  isContinuousTrackTiming,
 } from "../lib/timing";
 import { resolveCanvasTheme, type CanvasTheme } from "../lib/theme";
 import { EditorialBackdrop } from "../components/EditorialBackdrop";
@@ -71,7 +73,7 @@ const SceneStageSlide: React.FC<{
   audioOffsetFrames: number;
   canvasTheme: CanvasTheme;
   wordTimings: WordTiming[];
-  audioFile?: string;
+  perSceneAudioFile?: string;
 }> = ({
   scene,
   sceneIndex,
@@ -80,7 +82,7 @@ const SceneStageSlide: React.FC<{
   audioOffsetFrames,
   canvasTheme,
   wordTimings,
-  audioFile,
+  perSceneAudioFile,
 }) => {
   const frame = useCurrentFrame();
 
@@ -103,14 +105,14 @@ const SceneStageSlide: React.FC<{
         sceneIndex={sceneIndex}
       />
 
-      {/* Voiceover starts at audioOffsetFrames so adjacent scenes NEVER overlap on transitions */}
-      {audioFile && (
+      {/* Legacy per-scene voiceover (skipped automatically in continuous single-track mode) */}
+      {perSceneAudioFile && (
         <Sequence
           from={audioOffsetFrames}
           durationInFrames={spokenFrames}
           name={`voice-${scene.id}`}
         >
-          <Audio src={staticFile(audioFile)} volume={1.0} />
+          <Audio src={staticFile(perSceneAudioFile)} volume={1.0} />
         </Sequence>
       )}
 
@@ -129,7 +131,7 @@ const SceneStageSlide: React.FC<{
         />
       </AbsoluteFill>
 
-      {/* Frameless pop captions frame-locked to voiceover start */}
+      {/* Frameless pop captions frame-locked to exact spoken start */}
       <Sequence
         from={audioOffsetFrames}
         durationInFrames={spokenFrames}
@@ -148,6 +150,9 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+
+  const continuousMode = isContinuousTrackTiming(timing);
+  const fullTrackAudioFile = timing?.fullTrackAudioFile;
 
   const musicBedFile = audioFx?.musicBedFile ?? "audio-fx/bed.wav";
   const sfxEnabled = audioFx?.sfxEnabled ?? audioFx?.enabled ?? true;
@@ -174,11 +179,10 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
   );
 
   // Active scene theme for TopChrome switches cleanly at the 50% transition midpoint
-  const midpointOffset = Math.floor(SCENE_TRANSITION_FRAMES / 2);
   let activeIdx = 0;
   for (let i = 0; i < spans.length; i++) {
     const s = spans[i];
-    if (s && frame >= s.startFrame + (i > 0 ? midpointOffset : 0)) {
+    if (s && frame >= s.startFrame + (i > 0 ? HALF_TRANSITION_FRAMES : 0)) {
       activeIdx = i;
     }
   }
@@ -218,6 +222,11 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
 
   return (
     <AbsoluteFill>
+      {/* Layer 1 (Continuous Mode): Single uninterrupted voiceover track from frame 0 to end */}
+      {continuousMode && fullTrackAudioFile && (
+        <Audio src={staticFile(fullTrackAudioFile)} volume={1.0} />
+      )}
+
       {/* Layer 2: Warm ambient pulse music bed */}
       {musicEnabled && (
         <Audio src={staticFile(musicBedFile)} loop volume={bedVolume} />
@@ -270,7 +279,9 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
           const theme =
             themes[idx] ??
             resolveCanvasTheme(span.scene.canvas, span.scene.accent, idx);
-          const audioFile = timing?.scenes?.[span.scene.id]?.audioFile;
+          const perSceneAudioFile = continuousMode
+            ? undefined
+            : timing?.scenes?.[span.scene.id]?.audioFile;
           const isLast = idx === spans.length - 1;
           const useFade = idx % 2 === 0;
 
@@ -288,7 +299,7 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
                   audioOffsetFrames={span.audioOffsetFrames}
                   canvasTheme={theme}
                   wordTimings={span.words}
-                  audioFile={audioFile}
+                  perSceneAudioFile={perSceneAudioFile}
                 />
               </TransitionSeries.Sequence>
 

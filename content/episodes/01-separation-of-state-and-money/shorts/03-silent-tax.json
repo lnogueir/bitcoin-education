@@ -2,55 +2,55 @@
   "id": "03-silent-tax",
   "episode": "01-separation-of-state-and-money",
   "locale": "en",
-  "series": "PLAIN MONEY",
-  "title": "The Silent Tax on Your Paycheck",
-  "hook": "Fifty years ago, one paycheck bought a house. Today, two full incomes barely cover rent and groceries.",
+  "series": "UNPRINTABLE",
+  "title": "Why a 1971 House Cost $25,200 (The Silent Tax)",
+  "hook": "In 1971, a brand-new American home cost 25,200 dollars. Today, that same house costs over 410,000.",
   "bridge": "everyday-economics",
   "cta": {
     "headline": "Keep What You Earn",
-    "subline": "Follow Plain Money — Rome to 1971 is next"
+    "subline": "Follow Unprintable — Rome to 1971 is next"
   },
   "social": {
-    "youtubeTitle": "Why Working Harder Feels Like Falling Behind (The Silent Tax)",
-    "description": "Since 1971, a single US dollar has lost 85% of what it buys—and newly printed money never reaches everyone equally. Plain Money explains why Bitcoin offers a measuring stick that never shrinks.",
-    "hashtags": ["#PlainMoney", "#Inflation", "#Money", "#PersonalFinance", "#Bitcoin"]
+    "youtubeTitle": "Why a $25,200 Home Now Costs $410,000 (The Silent Tax)",
+    "description": "Since August 1971, the US dollar has lost 88% of its buying power—it takes $8.29 today to match $1 then. Unprintable breaks down the silent tax on your time and why Bitcoin's 21M cap never shrinks.",
+    "hashtags": ["#Unprintable", "#Inflation", "#Housing", "#PersonalFinance", "#Bitcoin"]
   },
   "scenes": [
     {
       "id": "hook",
       "type": "punch-beat",
-      "narration": "Fifty years ago, one paycheck bought a house. Today, two full incomes barely cover rent and groceries.",
-      "durationSec": 6.1,
+      "narration": "In 1971, a brand-new American home cost 25,200 dollars. Today, that same house costs over 410,000.",
+      "durationSec": 5.9,
       "canvas": "alert",
       "accent": "ivory",
       "sfx": "pop",
       "visual": {
         "icon": "money",
-        "kicker": "THE SILENT TAX",
-        "headline": "One Paycheck vs. Two",
-        "highlightWord": "Two",
-        "subtext": "Why working harder still feels behind"
+        "kicker": "1971 VS. TODAY",
+        "headline": "$25,200 → $410,000",
+        "highlightWord": "$410,000",
+        "subtext": "Homes jumped 16× while paychecks lagged"
       }
     },
     {
       "id": "dollar-drop",
       "type": "stat-reveal",
-      "narration": "You are not lazy. Since 1971, the US dollar lost 85 percent of what it buys.",
-      "durationSec": 5.8,
+      "narration": "You're not imagining it. Since 1971, the dollar lost 88 percent. Today, $8.29 equals one 1971 dollar.",
+      "durationSec": 6.2,
       "canvas": "light",
       "accent": "crimson",
       "sfx": "tick",
       "visual": {
-        "kicker": "WHAT A DOLLAR BUYS",
-        "value": "-85%",
+        "kicker": "US DOLLAR BUYING POWER",
+        "value": "-88%",
         "unit": "SINCE 1971",
-        "label": "A dollar now buys just 13¢ of 1971 groceries",
-        "sublabel": "Even in the world's strongest currency",
+        "label": "It takes $8.29 today to match $1 in 1971",
+        "sublabel": "And 97% lost since 1913",
         "comparison": {
           "fromLabel": "1971 Dollar",
           "fromValue": 100,
           "toLabel": "Today",
-          "toValue": 13,
+          "toValue": 12,
           "unit": "¢"
         }
       }
@@ -58,8 +58,8 @@
     {
       "id": "keynes-quote",
       "type": "quote-moment",
-      "narration": "Even economist John Keynes warned about this in 1919. Rising prices quietly tax your savings.",
-      "durationSec": 5.4,
+      "narration": "Economist John Keynes explained why back in 1919. Persistent inflation quietly taxes citizens without a single vote.",
+      "durationSec": 6.2,
       "canvas": "deep",
       "accent": "gold",
       "sfx": "chime",
@@ -73,8 +73,8 @@
     {
       "id": "first-vs-last",
       "type": "split-compare",
-      "narration": "Worse, new cash never reaches everyone equally. Home and stock owners rise first. Paycheck savers pay last.",
-      "durationSec": 6.1,
+      "narration": "Worse, fresh cash never hits everyone equally. Asset owners climb first. Paycheck savers absorb the bill last.",
+      "durationSec": 6.2,
       "canvas": "light",
       "accent": "crimson",
       "sfx": "whoosh",
@@ -84,9 +84,9 @@
           "label": "Asset Owners",
           "badge": "FIRST IN LINE",
           "points": [
-            "Own homes and stocks",
-            "Prices rise early",
-            "Savings stay ahead"
+            "Own homes & stocks",
+            "Prices climb early",
+            "Wealth stays ahead"
           ],
           "tone": "gold"
         },
@@ -94,9 +94,9 @@
           "label": "Paycheck Savers",
           "badge": "LAST IN LINE",
           "points": [
-            "Save in cash",
-            "Pay higher rent",
-            "Groceries climb faster"
+            "Save mostly in cash",
+            "Rent & groceries surge",
+            "Working harder falls behind"
           ],
           "tone": "crimson"
         }
@@ -105,8 +105,8 @@
     {
       "id": "shrinking-ruler",
       "type": "punch-beat",
-      "narration": "Imagine building a bridge if an inch shrank every year. That is our money today.",
-      "durationSec": 5.4,
+      "narration": "Imagine building a bridge if an inch shrank every year. That's what broken money does.",
+      "durationSec": 5.5,
       "canvas": "deep",
       "accent": "gold",
       "sfx": "tick",
@@ -115,14 +115,14 @@
         "kicker": "BROKEN RULER",
         "headline": "Imagine a Shrinking Inch",
         "highlightWord": "Shrinking",
-        "subtext": "Money is how we measure our time"
+        "subtext": "Money is how we measure our hours"
       }
     },
     {
       "id": "bitcoin-ruler",
       "type": "punch-beat",
-      "narration": "Bitcoin fixes the ruler with hard math. Only 21 million will ever exist, never watered down.",
-      "durationSec": 5.8,
+      "narration": "Bitcoin restores a fixed measuring stick. Only 21 million can ever exist, strictly unprintable forever.",
+      "durationSec": 5.5,
       "canvas": "pop",
       "accent": "ivory",
       "sfx": "pop",
@@ -131,37 +131,37 @@
         "kicker": "FIXED MEASURING STICK",
         "headline": "21 Million. Never Shrunk.",
         "highlightWord": "21 Million.",
-        "subtext": "Open math anyone can verify"
+        "subtext": "Over 95% already mined · zero secret printing"
       }
     },
     {
       "id": "protect-time",
       "type": "punch-beat",
       "narration": "Your paycheck is stored hours of your life. Money should protect that time.",
-      "durationSec": 4.7,
+      "durationSec": 4.8,
       "canvas": "light",
       "accent": "emerald",
       "sfx": "tick",
       "visual": {
         "icon": "shield",
-        "kicker": "SIMPLE PRINCIPLE",
-        "headline": "Protect Your Hard Work",
-        "highlightWord": "Protect",
-        "subtext": "Your hours shouldn't melt away"
+        "kicker": "SIMPLE TRUTH",
+        "headline": "Protect Your Time",
+        "highlightWord": "Time",
+        "subtext": "Your hard work shouldn't melt away"
       }
     },
     {
       "id": "cta",
       "type": "call-to-action",
-      "narration": "Next: how Roman emperors started this exact trick in silver. Follow Plain Money.",
-      "durationSec": 4.7,
+      "narration": "Next: the Sunday night in 1971 when Nixon cut gold on live TV. Follow Unprintable.",
+      "durationSec": 5.5,
       "canvas": "deep",
       "accent": "gold",
       "sfx": "chime",
       "visual": {
         "headline": "Keep What You Earn",
-        "subline": "Follow Plain Money — Rome to 1971 is next",
-        "thesisTag": "PLAIN MONEY · PART 3"
+        "subline": "Follow Unprintable — Rome to 1971 is next",
+        "thesisTag": "21M · OPEN RULES"
       }
     }
   ]

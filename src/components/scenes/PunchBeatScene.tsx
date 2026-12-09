@@ -77,7 +77,10 @@ const PunchIconSvg: React.FC<{
     case "bottle":
       return (
         <svg {...common}>
-          <path d="M25 10H39M27 10V19L19 29V52C19 54 21 56 23 56H41C43 56 45 54 45 52V29L37 19V10" fill={fill} />
+          <path
+            d="M25 10H39M27 10V19L19 29V52C19 54 21 56 23 56H41C43 56 45 54 45 52V29L37 19V10"
+            fill={fill}
+          />
           <path d="M22 38H42V52H22V38Z" fill={accent} stroke="none" />
           <path d="M25 10H39M27 10V19L19 29V52C19 54 21 56 23 56H41C43 56 45 54 45 52V29L37 19V10" />
         </svg>
@@ -118,7 +121,14 @@ const PunchIconSvg: React.FC<{
       return (
         <svg {...common}>
           <circle cx="32" cy="32" r="22" fill={fill} />
-          <ellipse cx="32" cy="32" rx="10" ry="22" fill={accent} fillOpacity={0.35} />
+          <ellipse
+            cx="32"
+            cy="32"
+            rx="10"
+            ry="22"
+            fill={accent}
+            fillOpacity={0.35}
+          />
           <path d="M10 32H54M14 21H50M14 43H50" />
         </svg>
       );
@@ -138,7 +148,6 @@ function splitHighlight(
   const startsWord = /^\w/.test(highlightWord);
   const endsWord = /\w$/.test(highlightWord);
 
-  // Prefer whole-word boundary matching when highlightWord starts/ends with word chars
   if (startsWord || endsWord) {
     const boundaryPattern = `${startsWord ? "\\b" : ""}${escaped}${endsWord ? "\\b" : ""}`;
     const boundaryParts = headline
@@ -174,30 +183,29 @@ export const PunchBeatScene: React.FC<Props> = ({
   const layout = getLayoutMetrics(width, height);
   const { icon, kicker, headline, highlightWord, subtext } = scene.visual;
 
-  // Pace across 8% -> 72% of durationFrames
-  const iconStart = Math.round(durationFrames * 0.06);
-  const headlineStart = Math.round(durationFrames * 0.14);
-  const markerStart = Math.round(durationFrames * 0.28);
+  const iconStart = Math.round(durationFrames * 0.05);
+  const headlineStart = Math.round(durationFrames * 0.12);
+  const markerStart = Math.round(durationFrames * 0.26);
+  const arcStart = Math.round(durationFrames * 0.34);
   const subtextStart = Math.round(durationFrames * 0.44);
 
   const iconSpring = spring({
     frame: Math.max(0, frame - iconStart),
     fps,
-    config: { damping: 12, stiffness: 210, mass: 0.7 },
+    config: { damping: 13, stiffness: 195, mass: 0.7 },
   });
-  const floatY = Math.sin(frame * 0.1) * 7;
-  const iconPulse = interpolate(Math.sin(frame * 0.12), [-1, 1], [0.97, 1.05]);
-
-  const headlineSpring = spring({
-    frame: Math.max(0, frame - headlineStart),
-    fps,
-    config: { damping: 14, stiffness: 180, mass: 0.75 },
-  });
+  const floatY = Math.sin(frame * 0.1) * 6;
+  const iconPulse = interpolate(Math.sin(frame * 0.12), [-1, 1], [0.97, 1.04]);
 
   const markerSpring = spring({
     frame: Math.max(0, frame - markerStart),
     fps,
     config: { damping: 13, stiffness: 220, mass: 0.6 },
+  });
+
+  const arcDraw = interpolate(frame, [arcStart, arcStart + 16], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
   });
 
   const subtextSpring = spring({
@@ -220,10 +228,10 @@ export const PunchBeatScene: React.FC<Props> = ({
           : 86;
 
   const segments = splitHighlight(headline, highlightWord);
-  // Opaque cutout fill so shield checkmark, lock keyhole, flame inner, and money circle stay crisp on dark canvases
   const iconCutoutFill = canvasTheme.isDark
     ? canvasTheme.bgFrom
     : canvasTheme.cardBg;
+  const arcLen = 320;
 
   return (
     <div
@@ -238,10 +246,10 @@ export const PunchBeatScene: React.FC<Props> = ({
         justifyContent: "center",
         alignItems: "center",
         textAlign: "center",
-        gap: layout.isPortrait ? 34 : 24,
+        gap: layout.isPortrait ? 30 : 22,
       }}
     >
-      {/* Editorial Vector Emblem (or prominent glowing Bitcoin coin for icon === "bitcoin") */}
+      {/* Editorial Vector Emblem (or prominent Bitcoin medallion for icon === "bitcoin") */}
       {icon === "bitcoin" ? (
         <div
           style={{
@@ -332,43 +340,108 @@ export const PunchBeatScene: React.FC<Props> = ({
         </div>
       )}
 
-      {/* Giant Full-Bleed Bricolage Grotesque Headline with Kinetic Marker */}
+      {/* Masked Kinetic Typography Headline with Kinetic Marker */}
       <h1
         style={{
           margin: 0,
-          opacity: headlineSpring,
-          transform: `translateY(${interpolate(headlineSpring, [0, 1], [28, 0])}px) scale(${interpolate(headlineSpring, [0, 1], [0.94, 1])})`,
           fontFamily: FONTS.display,
           fontSize: headlineSize,
           fontWeight: 800,
-          lineHeight: 1.06,
+          lineHeight: 1.08,
           letterSpacing: "-0.03em",
           color: canvasTheme.inkPrimary,
           maxWidth: layout.isPortrait ? "98%" : "86%",
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          alignItems: "baseline",
+          columnGap: headlineSize * 0.2,
+          rowGap: headlineSize * 0.08,
         }}
       >
-        {segments.map((seg, idx) =>
-          seg.highlight ? (
-            <span
-              key={`${seg.text}-${idx}`}
-              style={{
-                display: "inline-block",
-                padding: "4px 18px 8px",
-                margin: "0 4px",
-                borderRadius: 16,
-                backgroundColor: canvasTheme.captionPillBg,
-                color: canvasTheme.captionPillText,
-                transform: `rotate(${interpolate(markerSpring, [0, 1], [-4, -1.6])}deg) scale(${interpolate(markerSpring, [0, 1], [0.82, 1.04])})`,
-                boxShadow: "0 10px 26px rgba(0, 0, 0, 0.2)",
-              }}
-            >
-              {seg.text}
-            </span>
-          ) : (
-            <span key={`${seg.text}-${idx}`}>{seg.text}</span>
-          )
-        )}
+        {segments.flatMap((seg, segIdx) => {
+          if (seg.highlight) {
+            const hlSpring = spring({
+              frame: Math.max(0, frame - headlineStart - Math.min(segIdx, 4) * 5),
+              fps,
+              config: { damping: 14, stiffness: 195 },
+            });
+            return [
+              <span
+                key={`hl-${segIdx}`}
+                style={{
+                  display: "inline-block",
+                  overflow: "hidden",
+                  padding: "6px 6px 10px",
+                }}
+              >
+                <span
+                  style={{
+                    display: "inline-block",
+                    padding: "4px 18px 8px",
+                    borderRadius: 16,
+                    backgroundColor: canvasTheme.captionPillBg,
+                    color: canvasTheme.captionPillText,
+                    transform: `translateY(${interpolate(hlSpring, [0, 1], [108, 0])}%) rotate(${interpolate(markerSpring, [0, 1], [-4, -1.5])}deg) scale(${interpolate(markerSpring, [0, 1], [0.88, 1.04])})`,
+                    boxShadow: "0 10px 26px rgba(0, 0, 0, 0.2)",
+                  }}
+                >
+                  {seg.text}
+                </span>
+              </span>,
+            ];
+          }
+
+          return seg.text
+            .split(/\s+/)
+            .filter(Boolean)
+            .map((word, wIdx) => {
+              const delay = headlineStart + Math.min(segIdx * 2 + wIdx, 7) * 4;
+              const wordSpring = spring({
+                frame: Math.max(0, frame - delay),
+                fps,
+                config: { damping: 16, stiffness: 195, mass: 0.7 },
+              });
+              return (
+                <span
+                  key={`w-${segIdx}-${wIdx}`}
+                  style={{
+                    display: "inline-block",
+                    overflow: "hidden",
+                    paddingBottom: 6,
+                  }}
+                >
+                  <span
+                    style={{
+                      display: "inline-block",
+                      transform: `translateY(${interpolate(wordSpring, [0, 1], [108, 0])}%)`,
+                    }}
+                  >
+                    {word}
+                  </span>
+                </span>
+              );
+            });
+        })}
       </h1>
+
+      {/* Hand-drawn Vox-style SVG accent brush arc */}
+      <svg
+        width={layout.isPortrait ? 280 : 250}
+        height={18}
+        viewBox="0 0 280 18"
+        style={{ overflow: "visible", marginTop: -12 }}
+      >
+        <path
+          d="M 8 12 Q 140 2 272 11"
+          fill="none"
+          stroke={canvasTheme.accent}
+          strokeWidth={7}
+          strokeLinecap="round"
+          strokeDasharray={arcLen}
+          strokeDashoffset={interpolate(arcDraw, [0, 1], [arcLen, 0])}
+        />
+      </svg>
 
       {/* Crisp Editorial Subtext */}
       {subtext && (

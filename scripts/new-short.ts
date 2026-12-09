@@ -41,7 +41,7 @@ function buildStarterShort(params: {
     sourceLines[2] ??
     "Thousands of everyday computers check that rule every ten minutes right out in the open.";
 
-  const rawYoutubeTitle = `${title} | Plain Money`;
+  const rawYoutubeTitle = `${title} | UNPRINTABLE`;
   const youtubeTitle =
     rawYoutubeTitle.length <= 100
       ? rawYoutubeTitle
@@ -51,18 +51,18 @@ function buildStarterShort(params: {
     id,
     episode,
     locale,
-    series: "PLAIN MONEY",
+    series: "UNPRINTABLE",
     title,
     hook: hookLine,
     bridge,
     cta: {
       headline: "Protect Your Time",
-      subline: "Follow for clear, simple money breakdowns.",
+      subline: "Follow UNPRINTABLE for clear, simple money breakdowns.",
     },
     social: {
       youtubeTitle,
-      description: `${hookLine}\n\n${insightLine}\n\nPart of the Plain Money educational series.`,
-      hashtags: ["#Bitcoin", "#Money", "#PersonalFinance", "#PlainMoney"],
+      description: `${hookLine}\n\n${insightLine}\n\nPart of the UNPRINTABLE educational series.`,
+      hashtags: ["#Bitcoin", "#Money", "#PersonalFinance", "#Unprintable"],
     },
     scenes: [
       {
@@ -75,7 +75,7 @@ function buildStarterShort(params: {
         narration: hookLine,
         visual: {
           icon: "flame",
-          kicker: "PLAIN MONEY",
+          kicker: "UNPRINTABLE",
           headline: title.slice(0, 105),
           highlightWord: (title.split(/\s+/)[0] ?? "Money").slice(0, 50),
           subtext: "The quiet rule nobody explains in school.",
@@ -209,11 +209,11 @@ function buildStarterShort(params: {
         sfx: "chime",
         durationSec: 4.8,
         narration:
-          "Your savings are your stored time. Follow Plain Money to see what happens when banks hit print.",
+          "Your savings are your stored time. Follow Unprintable to see what happens when banks hit print.",
         visual: {
-          headline: "Follow Plain Money",
+          headline: "Follow UNPRINTABLE",
           subline: "Clear money truths in under a minute.",
-          thesisTag: "PLAIN MONEY",
+          thesisTag: "UNPRINTABLE",
         },
       },
     ],

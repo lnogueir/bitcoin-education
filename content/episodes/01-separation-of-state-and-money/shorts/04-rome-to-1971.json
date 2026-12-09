@@ -2,54 +2,54 @@
   "id": "04-rome-to-1971",
   "episode": "01-separation-of-state-and-money",
   "locale": "en",
-  "series": "PLAIN MONEY",
-  "title": "From Shaved Roman Coins to 1971",
-  "hook": "Raising taxes starts riots. Watering down money is quiet. Empires used that trick for 2,000 years.",
+  "series": "UNPRINTABLE",
+  "title": "Nixon, Bonanza, and Rome's 5% Silver Coins",
+  "hook": "One Sunday in 1971, President Nixon interrupted Bonanza on TV. Minutes later, gold backed dollars no more.",
   "bridge": "history-philosophy",
   "cta": {
     "headline": "Hard Rules Beat Temptation",
-    "subline": "Follow Plain Money — A Peaceful Exit is next"
+    "subline": "Follow Unprintable — A Peaceful Exit is next"
   },
   "social": {
-    "youtubeTitle": "How Rome Shaved Its Coins — And Why 1971 Repeated It",
-    "description": "Roman emperors shrank silver coins from 95% purity down under 5%. In 1971, the world snapped its last link to gold. Plain Money traces the 2,000-year pattern that led to Bitcoin's 21 million limit.",
-    "hashtags": ["#PlainMoney", "#History", "#RomanEmpire", "#1971", "#Bitcoin"]
+    "youtubeTitle": "The Night Nixon Cut Gold on TV — And How Rome Did It First",
+    "description": "On Sunday, August 15, 1971, Nixon interrupted Bonanza to end the gold link—repeating Rome's 2,000-year slide from 95% silver denarii down to Aurelian's 5% XXI copper wash. Unprintable explains how Bitcoin ended the cycle.",
+    "hashtags": ["#Unprintable", "#History", "#RomanEmpire", "#1971", "#Bitcoin"]
   },
   "scenes": [
     {
       "id": "hook",
       "type": "punch-beat",
-      "narration": "Raising taxes starts riots. Watering down money is quiet. Empires used that trick for 2,000 years.",
-      "durationSec": 5.8,
+      "narration": "One Sunday in 1971, President Nixon interrupted Bonanza on TV. Minutes later, gold backed dollars no more.",
+      "durationSec": 6.2,
       "canvas": "alert",
       "accent": "ivory",
       "sfx": "pop",
       "visual": {
-        "icon": "flame",
-        "kicker": "2,000-YEAR SHORTCUT",
-        "headline": "Taxes Riot. Printing Hides.",
-        "highlightWord": "Hides.",
-        "subtext": "History's favorite political temptation"
+        "icon": "bolt",
+        "kicker": "AUGUST 15, 1971",
+        "headline": "Nixon Cut Gold on TV",
+        "highlightWord": "Gold",
+        "subtext": "Interrupted Bonanza to end the gold link"
       }
     },
     {
       "id": "roman-denarius",
       "type": "stat-reveal",
-      "narration": "Roman silver coins started 95 percent pure. To fund wars, emperors shrank them under 5 percent.",
-      "durationSec": 5.8,
+      "narration": "Rome wrote this playbook. Augustus minted 95 percent silver coins. Later emperors shaved them under 5 percent.",
+      "durationSec": 6.2,
       "canvas": "light",
       "accent": "crimson",
       "sfx": "tick",
       "visual": {
-        "kicker": "ROMAN SILVER COIN",
-        "value": "95% → 5%",
+        "kicker": "ROMAN SILVER DENARIUS",
+        "value": "95% → <5%",
         "unit": "SILVER LEFT",
-        "label": "Quietly replaced with cheap copper",
-        "sublabel": "Prices soared and Roman trade broke",
+        "label": "Aurelian's XXI coin: 20 parts copper, 1 silver",
+        "sublabel": "Started with Nero after the AD 64 fire",
         "comparison": {
-          "fromLabel": "27 BCE",
+          "fromLabel": "Augustus (27 BCE)",
           "fromValue": 95,
-          "toLabel": "270 CE",
+          "toLabel": "Aurelian (270 CE)",
           "toValue": 4,
           "unit": "%"
         }
@@ -58,33 +58,33 @@
     {
       "id": "historical-pattern",
       "type": "timeline",
-      "narration": "China tried paper bills. Germany printed wildly. Then on August 15, 1971, Nixon dropped gold completely.",
-      "durationSec": 5.8,
+      "narration": "Raising taxes sparks riots. Quietly watering down money doesn't. Every empire eventually reached for that shortcut.",
+      "durationSec": 5.9,
       "canvas": "deep",
       "accent": "gold",
       "sfx": "tick",
       "visual": {
-        "heading": "History's Repeating Script",
+        "heading": "2,000 Years, Same Shortcut",
         "items": [
           {
             "year": "27 BCE",
-            "title": "Pure Roman Silver",
-            "detail": "95% real silver coins"
+            "title": "Augustus",
+            "detail": "95% pure silver denarius"
           },
           {
             "year": "270 CE",
-            "title": "Copper Wash",
-            "detail": "Under 5% silver left"
+            "title": "XXI Coin",
+            "detail": "Under 5% silver; prices soar"
           },
           {
             "year": "1944",
-            "title": "Gold Promise",
-            "detail": "Dollars tied to gold"
+            "title": "Bretton Woods",
+            "detail": "Dollars backed by gold"
           },
           {
             "year": "1971",
-            "title": "Gold Cut Off",
-            "detail": "No metal brake left",
+            "title": "Nixon Shock",
+            "detail": "World loses its gold brake",
             "highlight": true
           }
         ]
@@ -93,8 +93,8 @@
     {
       "id": "anchored-vs-unanchored",
       "type": "split-compare",
-      "narration": "For the first time ever, no currency had a physical limit. Debt and cash exploded together.",
-      "durationSec": 5.8,
+      "narration": "After 1971, no major currency had a physical ceiling. Debt and living costs took off together.",
+      "durationSec": 5.9,
       "canvas": "light",
       "accent": "crimson",
       "sfx": "whoosh",
@@ -102,21 +102,21 @@
         "heading": "The 1971 Turning Point",
         "left": {
           "label": "Before 1971",
-          "badge": "TIED TO GOLD",
+          "badge": "GOLD BRAKE",
           "points": [
-            "Gold slowed overspending",
-            "Real physical brake",
-            "Steadier prices"
+            "Gold checked overspending",
+            "Real physical ceiling",
+            "Steadier long-term prices"
           ],
           "tone": "gold"
         },
         "right": {
           "label": "After 1971",
-          "badge": "NO BRAKE",
+          "badge": "NO CEILING",
           "points": [
-            "Zero supply ceiling",
-            "Debt grows fast",
-            "Cash buys less"
+            "Zero supply limit",
+            "Debt hit $40 trillion",
+            "Dollars lost 88% since"
           ],
           "tone": "crimson"
         }
@@ -125,8 +125,8 @@
     {
       "id": "genesis-block",
       "type": "quote-moment",
-      "narration": "In 2009, Bitcoin's very first block saved a front-page headline about massive bank bailouts.",
-      "durationSec": 5.0,
+      "narration": "On January 3, 2009, Bitcoin's very first block etched a bank bailout headline into code.",
+      "durationSec": 5.5,
       "canvas": "deep",
       "accent": "emerald",
       "sfx": "chime",
@@ -134,30 +134,30 @@
         "quote": "The Times 03/Jan/2009 Chancellor on brink of second bailout for banks",
         "author": "Bitcoin Block #0",
         "year": "2009",
-        "context": "Saved Forever in Code"
+        "context": "Etched Forever on Launch Day"
       }
     },
     {
       "id": "bitcoin-ceiling",
       "type": "punch-beat",
-      "narration": "Bitcoin broke the 2,000-year cycle. Math locked in 21 million coins no empire can shave.",
-      "durationSec": 5.4,
+      "narration": "Bitcoin broke that 2,000-year cycle. Math locked supply at 21 million coins no emperor can ever shave.",
+      "durationSec": 6.2,
       "canvas": "pop",
       "accent": "ivory",
       "sfx": "pop",
       "visual": {
         "icon": "bitcoin",
-        "kicker": "21 MILLION MAX",
+        "kicker": "20M OF 21M MINED",
         "headline": "Unshavable Digital Math",
         "highlightWord": "Unshavable",
-        "subtext": "No ruler can ever water it down"
+        "subtext": "No empire can water it down"
       }
     },
     {
       "id": "incentives",
       "type": "punch-beat",
-      "narration": "History doesn't repeat by luck. It repeats whenever rulers have an easy shortcut.",
-      "durationSec": 4.7,
+      "narration": "History doesn't repeat by accident. It repeats whenever leaders have an easy shortcut.",
+      "durationSec": 4.8,
       "canvas": "light",
       "accent": "cobalt",
       "sfx": "tick",
@@ -166,21 +166,21 @@
         "kicker": "THE REAL LESSON",
         "headline": "Hard Rules Beat Temptation",
         "highlightWord": "Hard Rules",
-        "subtext": "Remove the shortcut, protect the saver"
+        "subtext": "Remove the shortcut, protect savers"
       }
     },
     {
       "id": "cta",
       "type": "call-to-action",
-      "narration": "Next: why four billion people need a peaceful exit. Follow Plain Money.",
-      "durationSec": 4.4,
+      "narration": "Next: why 4.5 billion people need a peaceful exit. Follow Unprintable for Part 5.",
+      "durationSec": 5.2,
       "canvas": "deep",
       "accent": "gold",
       "sfx": "chime",
       "visual": {
         "headline": "Hard Rules Beat Temptation",
-        "subline": "Follow Plain Money — A Peaceful Exit is next",
-        "thesisTag": "PLAIN MONEY · PART 4"
+        "subline": "Follow Unprintable — A Peaceful Exit is next",
+        "thesisTag": "21M · OPEN RULES"
       }
     }
   ]

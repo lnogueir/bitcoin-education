@@ -3,13 +3,12 @@ import { useCurrentFrame, useVideoConfig } from "remotion";
 import type { Bridge } from "../schema/episode";
 import {
   BRIDGE_LABELS,
-  CHANNEL_BRAND,
   FONTS,
   getLayoutMetrics,
   type CanvasTheme,
 } from "../lib/theme";
 import { SCENE_TRANSITION_FRAMES } from "../lib/timing";
-import { BitcoinLogo } from "./BitcoinLogo";
+import { UnprintableLogo } from "./UnprintableLogo";
 
 interface SceneSpan {
   id: string;
@@ -96,7 +95,7 @@ export const TopChrome: React.FC<TopChromeProps> = ({
         })}
       </div>
 
-      {/* PLAIN MONEY editorial badge + beat indicator */}
+      {/* UNPRINTA₿LE editorial brand pill + beat indicator */}
       <div
         style={{
           display: "flex",
@@ -109,36 +108,23 @@ export const TopChrome: React.FC<TopChromeProps> = ({
           style={{
             display: "inline-flex",
             alignItems: "center",
-            gap: 10,
             backgroundColor: canvasTheme.badgeBg,
             color: canvasTheme.badgeText,
             border: `2px solid ${canvasTheme.badgeBorder}`,
             borderRadius: 999,
-            padding: layout.isPortrait ? "7px 18px 7px 10px" : "5px 16px 5px 8px",
+            padding: layout.isPortrait ? "7px 20px" : "6px 16px",
             boxShadow: canvasTheme.isDark
               ? "0 6px 18px rgba(0,0,0,0.28)"
               : "0 4px 0 rgba(17,19,24,0.16)",
           }}
         >
-          <BitcoinLogo
-            size={layout.isPortrait ? 26 : 22}
-            variant={
-              canvasTheme.mood === "pop" || canvasTheme.mood === "alert"
-                ? "ink"
-                : "coin"
-            }
+          <UnprintableLogo
+            fontSize={layout.isPortrait ? 21 : 18}
+            letterSpacing="0.06em"
+            textColor={canvasTheme.badgeText}
+            btcColor="#F7931A"
+            btcBgColor={canvasTheme.mood !== "light" ? "#111318" : undefined}
           />
-          <span
-            style={{
-              fontFamily: FONTS.display,
-              fontSize: layout.isPortrait ? 20 : 17,
-              fontWeight: 800,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-            }}
-          >
-            {CHANNEL_BRAND.name}
-          </span>
         </div>
 
         <div

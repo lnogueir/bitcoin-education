@@ -48,6 +48,40 @@ function formatAnimatedValue(rawValue: string, progress: number): string {
   return `${prefix}${formatted}${suffix}`;
 }
 
+/**
+ * Parses compact monetary/numeric tokens (e.g. "$1.05T", "$965B", "40%") to a comparable
+ * magnitude so hero comparisons like "$1.05T > $965B" auto-render proportional bars!
+ */
+function parseMagnitude(token: string): number | null {
+  const m = token
+    .trim()
+    .match(
+      /(-?[0-9][0-9,]*(?:\.[0-9]+)?)\s*(trillion|billion|million|thousand|[KMBT%](?![a-zA-Z]))?/i
+    );
+  if (!m?.[1]) return null;
+  const base = Number(m[1].replace(/,/g, ""));
+  if (!Number.isFinite(base)) return null;
+  const unit = (m[2] ?? "").toUpperCase();
+  const mult =
+    unit === "T" || unit === "TRILLION"
+      ? 1e12
+      : unit === "B" || unit === "BILLION"
+        ? 1e9
+        : unit === "M" || unit === "MILLION"
+          ? 1e6
+          : unit === "K" || unit === "THOUSAND"
+            ? 1e3
+            : 1;
+  return Math.abs(base * mult);
+}
+
+interface DerivedBar {
+  label: string;
+  displayValue: string;
+  pct: number;
+  highlight: boolean;
+}
+
 export const StatRevealScene: React.FC<Props> = ({
   scene,
   durationFrames,
@@ -58,12 +92,12 @@ export const StatRevealScene: React.FC<Props> = ({
   const layout = getLayoutMetrics(width, height);
   const { kicker, value, unit, label, sublabel, comparison } = scene.visual;
 
-  // Pace across 8% -> 72% of durationFrames
-  const kickerStart = Math.round(durationFrames * 0.06);
-  const valueStart = Math.round(durationFrames * 0.12);
-  const underlineStart = Math.round(durationFrames * 0.28);
+  // Pace across 6% -> 72% of durationFrames
+  const kickerStart = Math.round(durationFrames * 0.05);
+  const valueStart = Math.round(durationFrames * 0.11);
+  const brushStart = Math.round(durationFrames * 0.26);
   const labelStart = Math.round(durationFrames * 0.34);
-  const barStart = Math.round(durationFrames * 0.5);
+  const barStart = Math.round(durationFrames * 0.48);
 
   const kickerSpring = spring({
     frame: Math.max(0, frame - kickerStart),
@@ -74,25 +108,24 @@ export const StatRevealScene: React.FC<Props> = ({
   const numberSpring = spring({
     frame: Math.max(0, frame - valueStart),
     fps,
-    config: { damping: 14, stiffness: 130, mass: 0.9 },
+    config: { damping: 14, stiffness: 140, mass: 0.85 },
   });
 
-  const underlineSpring = spring({
-    frame: Math.max(0, frame - underlineStart),
-    fps,
-    config: { damping: 18, stiffness: 130 },
+  const brushDraw = interpolate(frame, [brushStart, brushStart + 16], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
   });
 
   const labelSpring = spring({
     frame: Math.max(0, frame - labelStart),
     fps,
-    config: { damping: 16, stiffness: 150 },
+    config: { damping: 16, stiffness: 160 },
   });
 
   const barSpring = spring({
     frame: Math.max(0, frame - barStart),
     fps,
-    config: { damping: 16, stiffness: 110 },
+    config: { damping: 15, stiffness: 115 },
   });
 
   const operatorMatch = value.match(/^(.+?)\s*([><→=])\s*(.+)$/);
@@ -119,9 +152,67 @@ export const StatRevealScene: React.FC<Props> = ({
               ? 156
               : 152;
 
-  const maxComparisonVal = comparison
-    ? Math.max(Math.abs(comparison.fromValue), Math.abs(comparison.toValue), 1)
-    : 1;
+  // Build comparison bars from explicit `comparison` OR auto-derived from hero `A > B` / `A < B` value!
+  let bars: DerivedBar[] = [];
+  if (comparison) {
+    const maxVal = Math.max(
+      Math.abs(comparison.fromValue),
+      Math.abs(comparison.toValue),
+      1
+    );
+    const unitSuffix = comparison.unit ? comparison.unit : "";
+    bars = [
+      {
+        label: comparison.fromLabel,
+        displayValue: `${comparison.fromValue.toLocaleString("en-US")}${unitSuffix}`,
+        pct: Math.max(8, (Math.abs(comparison.fromValue) / maxVal) * 100),
+        highlight: false,
+      },
+      {
+        label: comparison.toLabel,
+        displayValue: `${comparison.toValue.toLocaleString("en-US")}${unitSuffix}`,
+        pct: Math.max(8, (Math.abs(comparison.toValue) / maxVal) * 100),
+        highlight: true,
+      },
+    ];
+  } else if (
+    operatorMatch?.[1] &&
+    operatorMatch[2] &&
+    operatorMatch[3] &&
+    (operatorMatch[2] === ">" || operatorMatch[2] === "<")
+  ) {
+    const leftTxt = operatorMatch[1].trim();
+    const op = operatorMatch[2];
+    const rightTxt = operatorMatch[3].trim();
+    const leftMag = parseMagnitude(leftTxt);
+    const rightMag = parseMagnitude(rightTxt);
+
+    let leftPct = op === ">" ? 100 : 72;
+    let rightPct = op === ">" ? 74 : 100;
+
+    if (leftMag !== null && rightMag !== null && Math.max(leftMag, rightMag) > 0) {
+      const m = Math.max(leftMag, rightMag);
+      leftPct = Math.max(18, (leftMag / m) * 100);
+      rightPct = Math.max(18, (rightMag / m) * 100);
+    }
+
+    bars = [
+      {
+        label: leftTxt,
+        displayValue: op === ">" ? "LARGER" : "",
+        pct: leftPct,
+        highlight: op === ">",
+      },
+      {
+        label: rightTxt,
+        displayValue: op === "<" ? "LARGER" : "",
+        pct: rightPct,
+        highlight: op === "<",
+      },
+    ];
+  }
+
+  const brushLen = 380;
 
   return (
     <div
@@ -135,7 +226,7 @@ export const StatRevealScene: React.FC<Props> = ({
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
-        gap: layout.isPortrait ? 30 : 22,
+        gap: layout.isPortrait ? 28 : 20,
         textAlign: "center",
       }}
     >
@@ -166,8 +257,8 @@ export const StatRevealScene: React.FC<Props> = ({
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: 14,
-          transform: `scale(${interpolate(numberSpring, [0, 1], [0.86, 1])})`,
+          gap: 12,
+          transform: `scale(${interpolate(numberSpring, [0, 1], [0.88, 1])})`,
           opacity: interpolate(numberSpring, [0, 0.25, 1], [0, 1, 1]),
           maxWidth: "100%",
         }}
@@ -198,7 +289,7 @@ export const StatRevealScene: React.FC<Props> = ({
                 borderRadius: 18,
                 backgroundColor: canvasTheme.captionPillBg,
                 color: canvasTheme.captionPillText,
-                transform: `scale(${interpolate(underlineSpring, [0, 1], [0.75, 1.08])})`,
+                transform: `scale(${interpolate(brushDraw, [0, 1], [0.78, 1.06])})`,
                 boxShadow: "0 10px 26px rgba(0,0,0,0.22)",
               }}
             >
@@ -227,15 +318,23 @@ export const StatRevealScene: React.FC<Props> = ({
           </div>
         )}
 
-        {/* Bold animated accent underline wipe */}
-        <div
-          style={{
-            width: `${interpolate(underlineSpring, [0, 1], [0, layout.isPortrait ? 340 : 380])}px`,
-            height: 8,
-            borderRadius: 99,
-            backgroundColor: canvasTheme.accent,
-          }}
-        />
+        {/* Hand-drawn animated SVG brush underline */}
+        <svg
+          width={layout.isPortrait ? 340 : 380}
+          height={20}
+          viewBox="0 0 360 20"
+          style={{ overflow: "visible" }}
+        >
+          <path
+            d="M 6 13 Q 120 3 230 12 T 354 8"
+            fill="none"
+            stroke={canvasTheme.accent}
+            strokeWidth={8}
+            strokeLinecap="round"
+            strokeDasharray={brushLen}
+            strokeDashoffset={interpolate(brushDraw, [0, 1], [brushLen, 0])}
+          />
+        </svg>
 
         {unit && (
           <div
@@ -253,11 +352,9 @@ export const StatRevealScene: React.FC<Props> = ({
         )}
       </div>
 
-      {/* Label & Sublabel */}
+      {/* Masked Kinetic Label & Sublabel */}
       <div
         style={{
-          opacity: labelSpring,
-          transform: `translateY(${interpolate(labelSpring, [0, 1], [20, 0])}px)`,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -265,20 +362,25 @@ export const StatRevealScene: React.FC<Props> = ({
           maxWidth: layout.isPortrait ? "94%" : "74%",
         }}
       >
-        <div
-          style={{
-            fontFamily: FONTS.display,
-            fontSize: layout.isPortrait ? 44 : 40,
-            fontWeight: 700,
-            lineHeight: 1.15,
-            color: canvasTheme.inkPrimary,
-          }}
-        >
-          {label}
+        <div style={{ overflow: "hidden", paddingBottom: 4 }}>
+          <div
+            style={{
+              transform: `translateY(${interpolate(labelSpring, [0, 1], [105, 0])}%)`,
+              fontFamily: FONTS.display,
+              fontSize: layout.isPortrait ? 44 : 40,
+              fontWeight: 700,
+              lineHeight: 1.15,
+              color: canvasTheme.inkPrimary,
+            }}
+          >
+            {label}
+          </div>
         </div>
         {sublabel && (
           <div
             style={{
+              opacity: labelSpring,
+              transform: `translateY(${interpolate(labelSpring, [0, 1], [14, 0])}px)`,
               fontFamily: FONTS.body,
               fontSize: layout.isPortrait ? 27 : 23,
               fontWeight: 500,
@@ -291,8 +393,8 @@ export const StatRevealScene: React.FC<Props> = ({
         )}
       </div>
 
-      {/* Optional Horizontal Comparison Bar Chart */}
-      {comparison && (
+      {/* Dynamic Racing Comparison Bar Chart (explicit `comparison` OR auto-derived from `A > B`) */}
+      {bars.length > 0 && (
         <div
           style={{
             width: layout.isPortrait ? "100%" : "74%",
@@ -309,28 +411,17 @@ export const StatRevealScene: React.FC<Props> = ({
             opacity: interpolate(barSpring, [0, 0.2, 1], [0, 1, 1]),
           }}
         >
-          {[
-            {
-              lbl: comparison.fromLabel,
-              val: comparison.fromValue,
-              color: canvasTheme.neutralColor,
-            },
-            {
-              lbl: comparison.toLabel,
-              val: comparison.toValue,
-              color: canvasTheme.accent,
-            },
-          ].map((row, idx) => {
-            const pct = Math.max(
-              8,
-              (Math.abs(row.val) / maxComparisonVal) * 100
-            );
-            const animatedWidth = pct * barSpring;
-            const unitSuffix = comparison.unit ? comparison.unit : "";
+          {bars.map((row, idx) => {
+            const barDelaySpring = spring({
+              frame: Math.max(0, frame - barStart - idx * 5),
+              fps,
+              config: { damping: 15, stiffness: 120 },
+            });
+            const animatedWidth = row.pct * barDelaySpring;
 
             return (
               <div
-                key={`${row.lbl}-${idx}`}
+                key={`${row.label}-${idx}`}
                 style={{ display: "flex", flexDirection: "column", gap: 8 }}
               >
                 <div
@@ -345,34 +436,33 @@ export const StatRevealScene: React.FC<Props> = ({
                     style={{
                       fontFamily: FONTS.body,
                       fontSize: layout.isPortrait ? 23 : 20,
-                      color:
-                        idx === 1
-                          ? canvasTheme.inkPrimary
-                          : canvasTheme.inkSecondary,
-                      fontWeight: idx === 1 ? 700 : 500,
+                      color: row.highlight
+                        ? canvasTheme.inkPrimary
+                        : canvasTheme.inkSecondary,
+                      fontWeight: row.highlight ? 700 : 500,
                     }}
                   >
-                    {row.lbl}
+                    {row.label}
                   </span>
-                  <span
-                    style={{
-                      fontFamily: FONTS.mono,
-                      fontSize: layout.isPortrait ? 25 : 22,
-                      fontWeight: 700,
-                      color:
-                        idx === 1
+                  {row.displayValue && (
+                    <span
+                      style={{
+                        fontFamily: FONTS.mono,
+                        fontSize: layout.isPortrait ? 23 : 20,
+                        fontWeight: 700,
+                        color: row.highlight
                           ? canvasTheme.accent
                           : canvasTheme.inkPrimary,
-                    }}
-                  >
-                    {row.val.toLocaleString("en-US")}
-                    {unitSuffix}
-                  </span>
+                      }}
+                    >
+                      {row.displayValue}
+                    </span>
+                  )}
                 </div>
                 <div
                   style={{
                     width: "100%",
-                    height: layout.isPortrait ? 16 : 14,
+                    height: layout.isPortrait ? 18 : 15,
                     borderRadius: 999,
                     backgroundColor: canvasTheme.progressTrack,
                     overflow: "hidden",
@@ -383,7 +473,9 @@ export const StatRevealScene: React.FC<Props> = ({
                       width: `${animatedWidth}%`,
                       height: "100%",
                       borderRadius: 999,
-                      backgroundColor: row.color,
+                      backgroundColor: row.highlight
+                        ? canvasTheme.accent
+                        : canvasTheme.neutralColor,
                     }}
                   />
                 </div>

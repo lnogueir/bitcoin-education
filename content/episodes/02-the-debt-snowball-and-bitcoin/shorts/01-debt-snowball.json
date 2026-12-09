@@ -2,107 +2,108 @@
   "id": "01-debt-snowball",
   "episode": "02-the-debt-snowball-and-bitcoin",
   "locale": "en",
-  "series": "PLAIN MONEY",
-  "title": "The Debt Snowball & 100 Water Bottles",
-  "hook": "America spends more on debt interest than on schools. And that bill keeps speeding up.",
+  "series": "UNPRINTABLE",
+  "title": "The $40 Trillion Debt Snowball & 100 Water Bottles",
+  "hook": "America just crossed 40 trillion dollars in debt. Interest alone now beats the entire defense budget.",
   "bridge": "investor-thesis",
   "cta": {
-    "headline": "See the Tradeoffs Next",
-    "subline": "Follow Plain Money — Part 2 compares them all"
+    "headline": "Compare Them Honestly",
+    "subline": "Follow Unprintable — Part 2 is next"
   },
   "social": {
-    "youtubeTitle": "America's Debt Snowball Explained With 100 Water Bottles",
-    "description": "America spends more paying debt interest than on schools—and cutting healthcare or Social Security is political suicide. Plain Money explains how printing cash waters down savings with 100 water bottles, and why Bitcoin's 21M cap matters.",
-    "hashtags": ["#PlainMoney", "#NationalDebt", "#MoneyExplained", "#Investing", "#Bitcoin"]
+    "youtubeTitle": "$40 Trillion in Debt Explained With 100 Water Bottles",
+    "description": "US national debt crossed $40 trillion in 2026, with $1.05 trillion in annual interest—more than the defense budget and 13× federal education. Unprintable explains how printing cash shrinks savings and why Bitcoin's 21M cap matters.",
+    "hashtags": ["#Unprintable", "#NationalDebt", "#Bitcoin", "#Investing", "#MoneyExplained"]
   },
   "scenes": [
     {
       "id": "hook",
       "type": "stat-reveal",
-      "narration": "America spends more on debt interest than on schools. And that bill keeps speeding up.",
-      "durationSec": 5.4,
+      "narration": "America just crossed 40 trillion dollars in debt. Interest alone now beats the entire defense budget.",
+      "durationSec": 5.9,
       "canvas": "alert",
       "accent": "ivory",
       "sfx": "pop",
       "visual": {
-        "kicker": "US BUDGET REALITY",
-        "value": "Interest > Schools",
-        "label": "Debt payments now beat federal school spending",
-        "sublabel": "And the bill keeps growing faster"
+        "kicker": "2026 US TREASURY DATA",
+        "value": "$1.05T",
+        "unit": "INTEREST / YEAR",
+        "label": "More than defense—and 13× federal education",
+        "sublabel": "Nearly 20¢ of every federal tax dollar"
       }
     },
     {
       "id": "snowball-loop",
       "type": "diagram-flow",
-      "narration": "National debt grows faster than the economy, like a snowball. Bigger interest squeezes roads and public services.",
-      "durationSec": 6.1,
+      "narration": "Nearly twenty cents of every tax dollar pays interest. Once debt snowballs like this, borrowing feeds itself.",
+      "durationSec": 6.2,
       "canvas": "light",
       "accent": "crimson",
       "sfx": "whoosh",
       "visual": {
-        "heading": "How the Snowball Grows",
+        "heading": "The $40T Debt Snowball",
         "mode": "debt-snowball",
-        "caption": "Bigger debt means higher interest and tighter budgets",
+        "caption": "More debt creates a bigger interest bill every year",
         "nodes": ["More Debt", "High Interest", "Bigger Bill", "Print Cash"]
       }
     },
     {
       "id": "political-trap",
       "type": "punch-beat",
-      "narration": "Cutting healthcare or Social Security is political suicide. So when taxes fall short, governments print more cash.",
-      "durationSec": 6.1,
+      "narration": "Slashing Medicare or Social Security loses elections overnight. So when revenue falls short, Washington creates more dollars.",
+      "durationSec": 6.2,
       "canvas": "deep",
       "accent": "gold",
       "sfx": "tick",
       "visual": {
         "icon": "lock",
         "kicker": "THE POLITICAL TRAP",
-        "headline": "Can't Cut. Just Print.",
-        "highlightWord": "Print.",
-        "subtext": "Cutting benefits loses elections fast"
+        "headline": "Can't Cut. Keep Printing.",
+        "highlightWord": "Printing.",
+        "subtext": "Big benefit cuts end political careers"
       }
     },
     {
       "id": "water-bottles",
       "type": "diagram-flow",
-      "narration": "Picture 100 water bottles on Earth. Each is priceless. Make 100 billion, and each is worth pennies.",
-      "durationSec": 6.1,
+      "narration": "Imagine 100 water bottles on Earth. Each is priceless. Now add 100 billion, and each costs pennies.",
+      "durationSec": 6.2,
       "canvas": "light",
       "accent": "cobalt",
       "sfx": "whoosh",
       "visual": {
         "heading": "The Water Bottle Rule",
         "mode": "scarcity-bottles",
-        "caption": "Flooding supply makes every single one worth less",
-        "nodes": ["100 Billion Bottles", "100 Rare Bottles"]
+        "caption": "Rare supply holds value. Endless supply melts it.",
+        "nodes": ["100 Rare Bottles", "100 Billion Bottles"]
       }
     },
     {
       "id": "cash-vs-scarce",
       "type": "split-compare",
-      "narration": "Printing cash waters down savings. So people own scarce assets: homes, stocks, gold, and Bitcoin.",
-      "durationSec": 5.4,
+      "narration": "Every fresh wave of cash shrinks what your dollars buy. That's why savers own scarce assets instead.",
+      "durationSec": 6.2,
       "canvas": "deep",
       "accent": "emerald",
       "sfx": "whoosh",
       "visual": {
-        "heading": "Where Savers Move",
+        "heading": "Melting Cash vs. Scarce Assets",
         "left": {
-          "label": "Sitting in Cash",
-          "badge": "MELTING",
+          "label": "Holding Cash",
+          "badge": "UNLIMITED",
           "points": [
-            "Supply keeps growing",
-            "Buys less every year",
-            "Quiet loss over time"
+            "Supply keeps expanding",
+            "Buys less every decade",
+            "Quiet drag on savings"
           ],
           "tone": "crimson"
         },
         "right": {
           "label": "Scarce Assets",
-          "badge": "LIMITED",
+          "badge": "HARD TO MAKE",
           "points": [
-            "Homes and strong stocks",
-            "Gold bars",
+            "Real estate & strong stocks",
+            "Physical gold",
             "Bitcoin (21M hard cap)"
           ],
           "tone": "emerald"
@@ -112,47 +113,47 @@
     {
       "id": "bitcoin-spotlight",
       "type": "punch-beat",
-      "narration": "Bitcoin was built for this problem. Only 21 million will ever exist. No government can print more.",
-      "durationSec": 6.1,
+      "narration": "Bitcoin makes scarcity unbreakable. Twenty million of 21 million already exist. The final million takes 114 years.",
+      "durationSec": 6.2,
       "canvas": "pop",
       "accent": "ivory",
       "sfx": "pop",
       "visual": {
         "icon": "bitcoin",
-        "kicker": "BUILT FOR SCARCITY",
-        "headline": "Only 21 Million. Ever.",
-        "highlightWord": "21 Million.",
-        "subtext": "Hard math no government can print"
+        "kicker": "MARCH 2026 MILESTONE",
+        "headline": "20M Mined. 21M Max.",
+        "highlightWord": "21M Max.",
+        "subtext": "The last million takes 114 years"
       }
     },
     {
-      "id": "honest-tradeoffs",
+      "id": "tradeoffs-bridge",
       "type": "punch-beat",
-      "narration": "Every scarce asset has real pros and downsides. Smart savers weigh both sides.",
-      "durationSec": 4.7,
+      "narration": "Still, there's no free lunch. Homes, stocks, gold, and Bitcoin each have pros and cons.",
+      "durationSec": 5.5,
       "canvas": "light",
       "accent": "cobalt",
       "sfx": "tick",
       "visual": {
         "icon": "scale",
-        "kicker": "NO PERFECT ASSET",
-        "headline": "Know Every Tradeoff",
-        "highlightWord": "Tradeoff",
-        "subtext": "Calm facts beat hype every time"
+        "kicker": "THE REAL CONTEXT",
+        "headline": "Every Asset Has Trade-Offs",
+        "highlightWord": "Trade-Offs",
+        "subtext": "Homes, stocks, gold, and Bitcoin"
       }
     },
     {
       "id": "cta",
       "type": "call-to-action",
-      "narration": "In Part 2, we compare beach houses, tech stocks, and Bitcoin. Follow Plain Money.",
-      "durationSec": 5.0,
+      "narration": "Next on Unprintable: beach houses, tech stocks, and Bitcoin compared honestly. Follow for Part 2.",
+      "durationSec": 5.5,
       "canvas": "deep",
       "accent": "gold",
       "sfx": "chime",
       "visual": {
-        "headline": "See the Tradeoffs Next",
-        "subline": "Follow Plain Money — Part 2 compares them all",
-        "thesisTag": "PLAIN MONEY · DEBT PART 1"
+        "headline": "Compare Them Honestly",
+        "subline": "Follow Unprintable — Part 2 is next",
+        "thesisTag": "21M · OPEN RULES"
       }
     }
   ]

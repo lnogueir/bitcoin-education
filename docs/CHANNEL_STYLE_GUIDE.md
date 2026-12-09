@@ -1,206 +1,163 @@
-# PLAIN MONEY — Channel Style Guide
+# UNPRINTABLE — Channel Style Guide
 
-> **Modern Press Pop (v3 Smooth Flow)** — Smart, warm, plain-English explainers on money, history, national debt, and Bitcoin for everyday people scrolling on their phones.
+> **21M · OPEN RULES (v4 Modern Press Pop)** — Original, deeply researched, plain-English mini-documentaries on money, history, national debt, and Bitcoin for everyday viewers on YouTube Shorts, TikTok, and Reels.
 
-Think **Vox × Johnny Harris × Morning Brew**: crisp editorial design, vivid everyday analogies, calm and confident spoken pacing, unmistakable Bitcoin storytelling, zero crypto-bro hype, zero price predictions, and zero lecturing.
+Think **Johnny Harris × Vox × Kurzgesagt**: verified real-world data, vivid concrete hooks, idiomatic spoken storytelling flowing in one continuous breath, unmistakable Bitcoin design, zero crypto-bro hype, zero price targets, and zero lecturing.
 
 ---
 
 ## 1. Brand Identity & Editorial Voice
 
-- **Channel Name:** `PLAIN MONEY`
-- **Series Field:** Keep `"series": "PLAIN MONEY"` consistent across every Short so viewers build instant visual and brand recognition in the first frame.
-- **Target Reading Level:** **6th-to-8th grade everyday English.** Write like a smart, warm friend explaining over coffee—never like a textbook and never in choppy bullet fragments.
-- **Core Thesis:** Money works best when it follows **open rules, not political rulers**—and Bitcoin's fixed 21 million limit makes it a distinct, scarce tool worth understanding clearly alongside its honest tradeoffs.
-- **Voice Principles:**
-  1. **Smooth conversational breath.** Pair related thoughts in one natural 11–18 word beat (`3.5s–6.4s`) instead of frantic 7-word jump cuts.
-  2. **Confident on Bitcoin, zero hype.** Never sound hesitant or apologetic (avoid weak phrases like *"or maybe Bitcoin"*). Explain clearly *why* Bitcoin was built for the problem, while staying calm and grounded.
-  3. **Honest about tradeoffs.** Always acknowledge real downsides—wild price swings, an 18-year track record, changing tax laws, and zero rent or dividends.
-  4. **Humane lens.** Remember that for over 4 billion people outside stable banking systems, open money is a peaceful exit—not a casino.
-  5. **Breathable sentences.** Every spoken sentence stays **`<= 17 words`** (sweet spot: **7–14 words**).
+- **Channel Name:** **`UNPRINTABLE`**
+- **Series Field:** Keep `"series": "UNPRINTABLE"` consistent across every Short for instant visual recognition.
+- **Tagline (`thesisTag`):** **`21M · OPEN RULES`**
+- **Flagship Hashtag:** **`#Unprintable`**
+- **Core Story Arc:** **Problem** (debt snowball & shrinking buying power) → **Context** (every asset has real trade-offs) → **Solution** (Bitcoin's specific pros and cons, told honestly).
+- **Voice & Idiomatic Storytelling Principles:**
+  1. **Original, researched scripts—never stiff paraphrases.** Ground every Short in surprising, verified facts (e.g., $40T U.S. debt & $1.05T annual interest beating defense and 13× federal education; Nixon interrupting *Bonanza* on August 15, 1971; $25,200 vs. $410,000 homes; Rome's `XXI` <5% silver coins; March 2026's 20M-mined Bitcoin milestone; 13+ years of 100% network uptime).
+  2. **Natural, idiomatic everyday English.** Say **"pros and cons"**, **"trade-offs"**, **"buying power"**, and **"no free lunch"**—never awkward euphemisms like *"pros and downsides"* or robotic bullet lists.
+  3. **Written for one continuous spoken breath.** Voiceovers synthesize as a single continuous track (`en-US-ChristopherNeural` via `edge-tts` with real `WordBoundary` sync), so every scene flows seamlessly into the next with zero stitched pauses.
+  4. **Confident on Bitcoin, honest on cons.** Explain clearly *why* Bitcoin's unprintable 21M cap exists without hesitation, while candidly naming its four real cons (50% crashes, 17-year track record, shifting tax/bank policy, zero cash flow).
+  5. **Breathable sentences.** Every spoken sentence stays **`<= 18 words`** (sweet spot: **7–15 words**).
 
 ---
 
 ## 2. Modern Press Pop: Calm, Cohesive Canvas Arc
 
-Rapid random color flashing feels frantic. Every `PLAIN MONEY` Short follows a deliberate, cohesive editorial color arc across its 8–9 scenes:
+Every `UNPRINTABLE` Short follows a calm, cohesive editorial color arc across its 8–9 scenes—eliminating frantic color whiplash:
 
 ### Canvas Moods (`canvas`)
 
 | Canvas | Visual Feel | Role in the Editorial Arc | Recommended Accents |
 | --- | --- | --- | --- |
-| **`light`** | Warm Editorial Cream | Primary explanation canvas — comparisons, timelines, diagrams, calm takeaways | `cobalt`, `crimson`, `emerald`, `orange` |
-| **`deep`** | Electric Cobalt / Deep Ink | Authority & depth — historical setups, quotes, diagrams, and every closing CTA | `gold`, `emerald`, `crimson`, `ivory` |
-| **`alert`** | Press Crimson Impact | **Use ONLY ONCE per Short** for the single sharpest warning, hook, or shock stat | `ivory`, `gold` |
-| **`pop`** | Vibrant Bitcoin Orange | **Signature Bitcoin Payoff beat** — paired with `icon: "bitcoin"` for unmistakable brand recall | `ivory`, `gold` |
+| **`light`** | Warm Editorial Cream | Primary story canvas — comparisons, timelines, diagrams, calm takeaways | `cobalt`, `crimson`, `emerald`, `orange` |
+| **`deep`** | Electric Cobalt / Deep Ink | Authority & depth — historical context, quotes, diagrams, and every closing CTA | `gold`, `emerald`, `crimson`, `ivory` |
+| **`alert`** | Press Crimson Impact | **Use AT MOST ONCE per Short** for the single sharpest shock stat or opening hook | `ivory`, `gold` |
+| **`pop`** | Vibrant Bitcoin Orange | **Reserved ONLY for the signature `"icon": "bitcoin"` payoff scene** | `ivory`, `gold` |
 | **`auto`** | Engine default fallback | Only when letting the renderer infer a default | Any valid accent |
 
 ### Valid Accents (`accent`)
 `gold` · `crimson` · `emerald` · `ivory` · `orange` · `cobalt`
 
-### The Canonical Smooth Arc
-**Hook (`alert` or `deep`) → Main Story alternating calmly between `light` (Warm Cream) and `deep` (Electric Cobalt) → Bitcoin Payoff (`pop` Orange with `icon: "bitcoin"`) → Reflection (`light`) → End Card (`deep`).**
-
-- **Never** repeat the exact same `canvas` on two consecutive scenes.
-- **Never** use `alert` more than once in a Short.
-
+### Canonical 8-Scene Editorial Arc
 ```text
-Standard 8-Scene Arc:
-alert (Hook) → light (Setup) → deep (Tension) → light (Analogy)
-→ deep (Contrast) → pop (Bitcoin Payoff + icon: "bitcoin") → light (Takeaway) → deep (CTA)
+alert (Hook / Shock Stat) → light (Data / Diagram) → deep (Context / Trap)
+→ light (Analogy / Contrast) → deep (Comparison / History)
+→ pop (Bitcoin Spotlight + icon: "bitcoin") → light (Honest Context / Takeaway)
+→ deep (Call to Action · "21M · OPEN RULES")
 ```
 
----
-
-## 3. Bitcoin Payoff & Official Logo Guidelines (`icon: "bitcoin"`)
-
-Our channel exists to help everyday people clearly understand why Bitcoin matters—without hype, jargon, or hesitation.
-
-- **Mandatory Payoff Beat:** Every single Short MUST include at least one `punch-beat` scene with **`"icon": "bitcoin"`** right when Bitcoin enters as the clear, confident payoff.
-- **Visual Pairing:** Showcase `"icon": "bitcoin"` on the **`pop` (Orange)** or **`deep` (Cobalt)** canvas with crisp `ivory` or `gold` accents so the animated Bitcoin logo pops cleanly above the punchline.
-- **Copy Discipline:** Keep the Bitcoin payoff headline bold and specific (`"Only 21 Million. Ever."`, `"Rules, Not Rulers"`, `"The Printing Press of Money"`, `"A Peaceful Exit"`, `"12 Words in Your Head"`, `"Scarce Tool. Real Risks."`).
+- **Never** repeat the same `canvas` across two consecutive scenes.
+- **Never** use `alert` more than once per Short.
+- **Reserve `pop`** strictly for the Bitcoin payoff beat (`icon: "bitcoin"`).
 
 ---
 
-## 4. Typography Roles & On-Screen Copy Discipline
+## 3. Bitcoin Spotlight & Official Logo (`icon: "bitcoin"`)
 
-Viewers watch on 9:16 mobile screens with captions active. Keep on-screen text scannable in under one second:
-
-- **`kicker` (1–3 words, ALL CAPS):** Fast editorial context tag (e.g., `US BUDGET REALITY`, `BUILT FOR SCARCITY`, `BEFORE 1450`).
-- **`headline` (2–5 words):** Bold visual anchor that reinforces—never duplicates verbatim—the spoken narration.
-- **`highlightWord` (`punch-beat`):** Single focal word or short phrase matching an exact substring of `headline`.
-- **`subtext` / `subtitle` (3–7 words):** Crisp clarifier underneath the headline.
-- **`split-compare` bullets:** Maximum **3 bullets per column**, **2–5 words per bullet**. Column `tone` must be one of `muted`, `crimson`, `gold`, `emerald`.
-- **Captions:** Chunked into crisp 2–3 word bursts inside mobile safe zones—avoid unspaced em-dashes (`word—word`) inside narration so captions split naturally on spaces.
-- **Metadata Hygiene:**
-  - `social.youtubeTitle`: **`<= 95` characters**, scroll-stopping, zero jargon.
-  - `social.description`: Clean, publish-ready copy with **zero placeholders** (never leave `[LINK_TO_ESSAY]`).
-  - `social.hashtags`: Plain, searchable tags (`#PlainMoney`, `#MoneyExplained`, `#History`, `#Investing`, `#Bitcoin`)—never include banned jargon inside hashtags.
+- Every Short MUST feature a dedicated `punch-beat` scene with **`"icon": "bitcoin"`** on the **`pop` (Orange)** canvas right when Bitcoin enters as the clear payoff.
+- Pair `"icon": "bitcoin"` with `accent: "ivory"`, crisp kickers (`MARCH 2026 MILESTONE`, `13+ YEARS · 100% UPTIME`, `TRAIT #7 · UNSEIZABLE`), and specific punchlines (`"20M Mined. 21M Max."`, `"Rules, Not Rulers"`, `"The Printing Press of Money"`, `"Unprintable. Not Risk-Free."`).
 
 ---
 
-## 5. Hook & Curiosity-Loop Ending Formula
+## 4. Typography, Captions & Continuous Audio Sync
 
-### Scene 1 Hook (`4.5s–6.1s`, `14–17 words`)
-Drop viewers straight into a surprising stat, vivid everyday contrast, or honest pattern interrupt at `0.0s`, finishing the complete opening thought in one smooth spoken beat:
-
-- **Surprising Everyday Stat:** *"America spends more on debt interest than on schools. And that bill keeps speeding up."*
-- **Relatable Contrast:** *"Fifty years ago, one paycheck bought a house. Today, two full incomes barely cover rent and groceries."*
-- **Historical Tension:** *"Raising taxes starts riots. Watering down money is quiet. Empires used that trick for 2,000 years."*
-- **Honest Pattern Interrupt:** *"Before you buy Bitcoin, hear the four real risks. Anyone promising zero risk is selling something."*
-
-### Final Scene Ending (`call-to-action`, `4.3s–5.0s`, `12–14 words`)
-Close calmly on a curiosity loop teasing the next Short or reinforcing the weekly habit. **Never** use generic homework endings like `"read the full essay in the description."`
-
-- Good: *"In Part 2, we compare beach houses, tech stocks, and Bitcoin. Follow Plain Money."*
-- Good: *"Follow Plain Money for calm, honest lessons on money and Bitcoin every week."*
+- **Single-Track Continuous Voiceover:** Default neural voice is **`en-US-ChristopherNeural`** (via free `edge-tts`) with exact `WordBoundary` timestamps synced directly to scene transitions and captions—zero robotic between-scene splices.
+- **No Unspaced Em-Dashes in Narration:** Avoid glued tokens like `Earth—each` in spoken `narration` so word-level captions break naturally on clean word boundaries.
+- **On-Screen Scannability:**
+  - `kicker` (1–3 words, ALL CAPS): fast editorial context tag.
+  - `headline` (2–5 words): punchy visual focal point reinforcing the narration.
+  - `highlightWord` (`punch-beat`): exact verbatim substring of `headline`.
+  - `subtext` / `subtitle` (3–8 words): crisp factual clarifier.
+  - `split-compare` columns: max **3 bullets per side**, **2–5 words per bullet** (`tone`: `muted | crimson | gold | emerald`).
+- **Social Metadata Hygiene:**
+  - `social.youtubeTitle`: **`<= 95` characters**, concrete, scroll-stopping, zero jargon.
+  - `social.description`: Clean, publish-ready copy with zero placeholders (no `[LINK_TO_ESSAY]`).
+  - `social.hashtags`: Always lead with `#Unprintable` alongside clean topic tags (`#Bitcoin`, `#History`, `#NationalDebt`, `#Investing`, `#MoneyExplained`).
 
 ---
 
-## 6. The 6th-Grade Plain-English Swap Table
+## 5. Bespoke v4 Diagram Narrative-to-Visual Sync
 
-`npm run validate -- --strict` enforces **zero banned jargon** across **both `narration` AND every visual/social text field** (headlines, kickers, quotes, badges, bullet points, titles, descriptions, and hashtags).
+Each `diagram-flow` mode animates in lockstep with spoken narration:
 
-| Never Use (Banned Jargon) | Use Instead (Everyday Plain English) |
+1. **`scarcity-bottles` (CRITICAL ORDERING):**
+   - `nodes[0]` animates **FIRST** (Left/Top = **Rare / 100 Bottles**, `$$$`).
+   - `nodes[1]` animates **SECOND** (Right/Bottom = **Flood / 100 Billion Bottles**, `¢`).
+   - Always set `nodes: ["100 Rare Bottles", "100 Billion Bottles"]` AND narrate 100 rare bottles **first**, then 100 billion **second**!
+2. **`debt-snowball`:**
+   - 3–5 short step labels **`<= 13` characters each** to avoid truncation (e.g., `["More Debt", "High Interest", "Bigger Bill", "Print Cash"]`).
+3. **`asset-matrix`:**
+   - Exactly 4 short column headers (`["24/7", "Split It", "Fixed Cap", "No Bank"]`).
+4. **`centralized-vs-p2p`:**
+   - Exactly 2 crisp contrast titles (e.g., `["Closed Control", "Open Network"]`, `["Closed Banks", "Open Public List"]`).
+
+---
+
+## 6. Plain-English Swap Table (Zero Banned Jargon)
+
+`npm run validate -- --strict` enforces **0 banned jargon terms** across `narration`, all visible `visual` fields, and top-level/social copy:
+
+| Never Use (Banned Jargon) | Use Instead (Natural Everyday English) |
 | --- | --- |
 | `GDP` | `the economy` |
-| `fiat` | `government money`, `cash` |
-| `debasement` / `debased` | `watered down`, `shaved down`, `shrinking cash` |
-| `dilution` / `diluted` / `dilute` | `watered down`, `printing extra cash` |
-| `purchasing power` | `what your money buys`, `what a dollar buys` |
+| `fiat` | `state money`, `government money`, `cash` |
+| `debasement` / `debased` | `watering down`, `shaving silver`, `shrinking cash` |
+| `dilution` / `diluted` / `dilute` | `watering down`, `expanding supply`, `shrinking cash` |
+| `purchasing power` | `buying power`, `what your dollars buy` |
 | `equities` | `stocks` |
-| `bearer asset` | `own it yourself`, `hold it yourself` |
-| `permissionless` | `no permission needed`, `open to everyone` |
-| `Lindy Effect` | `track record`, `years of history` |
-| `sovereign` / `self-sovereignty` | `own it yourself`, `portable savings`, `independent` |
-| `fiscal` | `budget`, `spending` |
-| `illiquid` | `hard to sell fast`, `slow sales` |
-| `satoshi` | `tiny slice`, `tiny piece`, `Bitcoin's creator` |
+| `bearer asset` | `hold it directly`, `own it yourself` |
+| `permissionless` | `open to anyone`, `no bank gatekeeper` |
+| `Lindy Effect` | `track record`, `staying power` |
+| `sovereign` / `self-sovereignty` | `direct control`, `portable savings` |
+| `fiscal` | `budget`, `federal spending` |
+| `illiquid` | `slow sales`, `takes months to sell` |
+| `satoshi` | `100 million pieces`, `Bitcoin's creator` |
 | `by decree` | `by politicians`, `from the top` |
 | `discretion` | `political choice`, `shifting rules` |
-| `macro` | `big-picture economy`, `global economy` |
-| `capital controls` | `border limits`, `borders block cash` |
-| `arbitrarily` | `unfairly`, `without warning`, `overnight` |
-| `authoritarian` | `unchecked governments`, `strict rulers` |
-| `central committees` | `politicians`, `central bankers` |
+| `capital controls` | `border limits`, `cash stopped at borders` |
+| `arbitrarily` | `without warning`, `overnight` |
+| `authoritarian` | `outside full democracies`, `unchecked governments` |
+| `central committees` | `politicians`, `central banks` |
 | `intermediaries` | `banks`, `middlemen` |
-| `issuer risk` | `company risk`, `CEO risk` |
-| `drawdowns` | `wild price swings`, `50 percent drops` |
-| `store of value` | `protect your savings`, `hold value` |
-| `unbacked` | `not tied to gold`, `no metal brake` |
+| `issuer risk` | `CEO & company scandals`, `corporate risk` |
+| `drawdowns` | `50 percent crashes`, `wild swings` |
+| `store of value` | `protect your time`, `scarce savings` |
+| `unbacked` | `no gold brake`, `no physical ceiling` |
 | `fungible` | `same value everywhere`, `interchangeable` |
-| `asymmetric` | `still early`, `small today` |
+| `asymmetric` | `still early`, `young next to gold` |
 
 ---
 
-## 7. Smooth-Flow Pacing & Visual Beat Choreography (v3)
+## 7. Smooth-Flow Pacing & Quality Guardrails (v4)
 
-All 8 Shorts are tuned for warm, conversational neural TTS (~170 WPM) and effortless visual comprehension:
-
-| Metric | Target Range (v3) | Hard Guardrail |
+| Metric | v4 Target | Linter Hard Guardrail (`validate --strict`) |
 | --- | --- | --- |
-| **Scenes per Short** | **8 – 9 scenes** | Never < 8 (keeps energy) or > 10 (avoids frantic whiplash) |
-| **Total Duration** | **40s – 50s** (sweet spot: 42–46s) | Clean vertical Short sweet spot |
-| **Total Spoken Words** | **110 – 130 words** (sweet spot: 118–127) | Natural conversational delivery at ~170 WPM |
-| **Duration per Scene** | **3.5s – 6.4s** (sweet spot: 4.4–6.1s) | **NEVER > 7.0s** |
-| **Words per Scene** | **11 – 18 words** (sweet spot: 13–17) | Pairs complete thoughts in one natural breath |
-| **Max Sentence Length** | **<= 16 words** | Hard ceiling: **17 words** per spoken sentence |
-| **Bitcoin Payoff Beat** | **1+ `punch-beat` with `icon: "bitcoin"`** | Confident, clear payoff on `pop` or `deep` canvas |
-
-### The 8 Scene Types
-
-1. **`punch-beat`** *(Workhorse — 3 to 5 per Short)*
-   Bold icon, kicker, punchline headline, `highlightWord`, and short subtext.
-   - Valid `icon` values: **`bitcoin`**, `flame`, `money`, `snowball`, `lock`, `bottle`, `scale`, `bolt`, `shield`, `clock`, `globe`.
-2. **`stat-reveal`**
-   Hero stat or contrast (`-85%`, `21M`, `4B+`, `±50%`, `Interest > Schools`) with optional animated before/after bar.
-3. **`title-card`**
-   Clean chapter pivot or bold thesis reset (`Politicians Kept Money`, `The Printing Press`).
-4. **`split-compare`**
-   Two-column contrast with short badges and 2–3 crisp bullets per side.
-5. **`timeline`**
-   3–4 historical milestones showing how patterns repeat across centuries.
-6. **`diagram-flow`**
-   Bespoke animated visual metaphors with exact `nodes` constraints:
-   - `centralized-vs-p2p`: exactly 2 crisp titles (`["Closed Control", "Open Network"]`)
-   - `scarcity-bottles`: exactly 2 crisp labels (`["100 Billion Bottles", "100 Rare Bottles"]`)
-   - `debt-snowball`: 3–5 short labels **`<= 13` chars each** (`["More Debt", "High Interest", "Bigger Bill", "Print Cash"]`)
-   - `asset-matrix`: 4 short column headers (`["24/7", "Split It", "Fixed Cap", "No Bank"]`)
-7. **`quote-moment`**
-   Short, memorable historical anchor (14–18 words max on screen, zero banned jargon).
-8. **`call-to-action`**
-   Warm 4.3–5.0s closing card on the `deep` canvas with `headline`, `subline`, and `thesisTag` (`PLAIN MONEY · PART N`).
+| **Scenes per Short** | **8 – 9 scenes** | `>= 7` scenes (schema max 18) |
+| **Duration per Scene** | **4.5s – 6.2s** | `durationSec <= 7.2s` & est. speech `<= 7.4s` |
+| **Total Runtime** | **42s – 50s** (sweet spot: 45–48s) | `34s – 56s` at 170 WPM + 0.22s pad |
+| **Total Spoken Words** | **115 – 135 words** (sweet spot: 124–131) | Smooth single-breath documentary pace |
+| **Max Sentence Length** | **<= 16 words** | Hard ceiling: `<= 18 words` per sentence |
+| **Bitcoin Payoff Beat** | **1 `punch-beat` with `icon: "bitcoin"`** | Signature `pop` Orange spotlight scene |
 
 ---
 
 ## 8. Sound Design Specification (`sfx`)
 
-Subtle, editorial sound cues reinforce visual transitions without competing with the narrator. Run `npm run generate-sfx` to build local audio assets into `public/sfx/`.
+Run `npm run generate-sfx` to synthesize the subtle editorial transition pack into `public/sfx/`:
 
-| `sfx` Value | Sonic Character | Where to Use |
-| --- | --- | --- |
-| **`pop`** | Crisp, warm tactile pop | Scene 1 hook, `bitcoin` payoff beat, `21M` stat reveals |
-| **`tick`** | Clean mechanical press tick | Stats, timelines, numbered traits, honest reflection beats |
-| **`whoosh`** | Soft air-page sweep | `title-card` pivots, `split-compare` cards, `diagram-flow` reveals |
-| **`chime`** | Warm subtle editorial bell | `quote-moment` anchors and final `call-to-action` closes |
-| **`auto`** | Engine-selected default by scene type | Fallback for quick drafts |
-| **`none`** | Silent transition | Intentional dramatic pause where voice leads alone |
+- **`pop`**: Opening hook, Bitcoin `pop` spotlight, `21M` stat reveal.
+- **`tick`**: Data reveals, timelines, factual beats, clear-eyed takeaways.
+- **`whoosh`**: `title-card` pivots, `split-compare` reveals, `diagram-flow` transitions.
+- **`chime`**: `quote-moment` historical anchors and `call-to-action` closes.
+- **`none` / `auto`**: Optional overrides.
 
 ---
 
 ## 9. Pre-Publish Quality Gate
 
-Before voicing or rendering any Short, run:
-
 ```bash
 npm run validate -- --strict
 ```
 
-Every `PLAIN MONEY` Short must pass with **0 errors and 0 warnings**:
-- Valid JSON & `ShortScriptSchema` compliance
-- Zero banned jargon across narration, visuals, and social metadata
-- 8–9 smooth visual scenes, every scene `3.5s–6.4s` (never `> 7.0s`)
-- Every spoken sentence `<= 17 words`
-- Total runtime cleanly inside **40–50s** (**110–130 words**)
-- Cohesive canvas arc (max one `alert`, zero consecutive duplicate canvases, `pop` or `deep` Bitcoin payoff with `icon: "bitcoin"`, `deep` end card)
-- Clean, publish-ready `social` titles (`<= 95` chars) and descriptions
+Every `UNPRINTABLE` Short must pass with **0 errors and 0 warnings** before voice synthesis and rendering.

@@ -2,8 +2,8 @@ import type { Accent, Bridge, CanvasMood, Tone } from "../schema/episode";
 import { FONT_FAMILIES } from "./fonts";
 
 export const CHANNEL_BRAND = {
-  name: "PLAIN MONEY",
-  mark: "OPEN RULES",
+  name: "UNPRINTABLE",
+  mark: "21M · OPEN RULES",
 } as const;
 
 export const COLORS = {

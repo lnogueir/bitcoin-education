@@ -39,7 +39,8 @@ import {
 } from "./lib/audio-utils";
 import { syncShortsRegistry } from "./sync-registry";
 
-export const DEFAULT_SPEECH_RATE_WPM = 170;
+export const DEFAULT_SPEECH_RATE_WPM = 168;
+export const FINAL_SCENE_TAIL_PAD_SEC = 0.4;
 
 export type RequestedProvider =
   | "auto"
@@ -47,6 +48,8 @@ export type RequestedProvider =
   | "macos-say"
   | "openai"
   | "elevenlabs";
+
+export type VoiceSynthesisMode = "continuous" | "per-scene";
 
 const VALID_PROVIDERS = new Set<RequestedProvider>([
   "auto",
@@ -66,6 +69,16 @@ export function parseRequestedProvider(raw: string): RequestedProvider {
   return normalized as RequestedProvider;
 }
 
+export function parseSynthesisMode(raw: string): VoiceSynthesisMode {
+  const normalized = raw.trim().toLowerCase();
+  if (normalized !== "continuous" && normalized !== "per-scene") {
+    throw new Error(
+      `Invalid --mode "${raw}". Allowed values: continuous, per-scene.`
+    );
+  }
+  return normalized;
+}
+
 export function parseRateWpm(raw: string | number, sourceLabel: string): number {
   const num = typeof raw === "number" ? raw : Number(raw);
   if (!Number.isFinite(num) || num < 80 || num > 320) {
@@ -81,6 +94,7 @@ export interface GenerateVoiceOptions {
   voice?: string;
   rate?: number;
   locale?: string;
+  mode?: VoiceSynthesisMode;
   force?: boolean;
 }
 
@@ -92,13 +106,14 @@ const DEFAULT_OPENAI_VOICES: Record<string, string> = {
   de: "ash",
 };
 
+// Standard Neural voices emit 100% real millisecond WordBoundary timestamps in edge-tts
 const DEFAULT_EDGE_TTS_VOICES: Record<string, string> = {
-  en: "en-US-BrianMultilingualNeural",
-  es: "es-ES-XimenaMultilingualNeural",
-  pt: "pt-BR-ThalitaMultilingualNeural",
-  "pt-br": "pt-BR-ThalitaMultilingualNeural",
-  fr: "fr-FR-VivienneMultilingualNeural",
-  de: "de-DE-FlorianMultilingualNeural",
+  en: "en-US-ChristopherNeural",
+  es: "es-MX-JorgeNeural",
+  pt: "pt-BR-AntonioNeural",
+  "pt-br": "pt-BR-AntonioNeural",
+  fr: "fr-FR-HenriNeural",
+  de: "de-DE-ConradNeural",
 };
 
 interface SceneProsodyProfile {
@@ -182,7 +197,7 @@ export function resolveEdgeTtsVoice(
   return (
     DEFAULT_EDGE_TTS_VOICES[normalized] ??
     DEFAULT_EDGE_TTS_VOICES[baseLang] ??
-    "en-US-BrianMultilingualNeural"
+    "en-US-ChristopherNeural"
   );
 }
 
@@ -398,6 +413,274 @@ export function hasSufficientWordTimings(
   return wordTimings.length >= minExpected;
 }
 
+export interface AlignedSceneTiming {
+  sceneId: string;
+  startSec: number;
+  endSec: number;
+  durationSec: number;
+  wordTimings: WordTiming[];
+}
+
+function normalizeToken(raw: string): string {
+  return raw
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, "");
+}
+
+function extractNormalizedWords(narration: string): string[] {
+  return narration
+    .trim()
+    .split(/\s+/)
+    .map(normalizeToken)
+    .filter((t) => t.length > 0);
+}
+
+/**
+ * Aligns a single continuous track's real `WordBoundary` timings back to individual scenes.
+ *
+ * Uses sequential normalized-word matching with multi-token concatenation (handling
+ * contractions like `don't`, hyphens like `twenty-one`, dollar amounts like `$1.05` / `$40`,
+ * and expanded years like `1971`) plus lookahead boundary snapping and breath-midpoint cuts
+ * so visuals transition cleanly at the exact midpoint of each natural spoken pause.
+ */
+export function alignContinuousWordTimingsToScenes(
+  scenes: ReadonlyArray<Pick<Scene, "id" | "narration">>,
+  wordTimings: ReadonlyArray<WordTiming>,
+  totalAudioDurationSec: number,
+  finalTailPadSec = FINAL_SCENE_TAIL_PAD_SEC
+): AlignedSceneTiming[] {
+  const sceneCount = scenes.length;
+  if (sceneCount === 0) return [];
+
+  const tokenCount = wordTimings.length;
+  const lastWordEnd = tokenCount > 0 ? (wordTimings[tokenCount - 1]?.endSec ?? 0) : 0;
+  const effectiveAudioEnd = Math.max(totalAudioDurationSec, lastWordEnd, 0.5);
+  const finalEndSec = Number((effectiveAudioEnd + Math.max(0, finalTailPadSec)).toFixed(3));
+
+  if (tokenCount === 0) {
+    // Graceful proportional fallback if called with empty tokens
+    const weights = scenes.map((s) => Math.max(1, countWords(s.narration)));
+    const totalW = weights.reduce((a, b) => a + b, 0);
+    let cursorSec = 0;
+    return scenes.map((scene, idx) => {
+      const isLast = idx === sceneCount - 1;
+      const share = ((weights[idx] ?? 1) / totalW) * effectiveAudioEnd;
+      const startSec = Number(cursorSec.toFixed(3));
+      const endSec = isLast ? finalEndSec : Number((cursorSec + share).toFixed(3));
+      cursorSec = endSec;
+      const durationSec = Number(Math.max(0.25, endSec - startSec).toFixed(3));
+      return {
+        sceneId: scene.id,
+        startSec,
+        endSec,
+        durationSec,
+        wordTimings: estimateWordTimings(scene.narration, durationSec, isLast ? finalTailPadSec : 0),
+      };
+    });
+  }
+
+  const normTts = wordTimings.map((wt) => normalizeToken(wt.word));
+  const sceneWordLists = scenes.map((s) => extractNormalizedWords(s.narration));
+
+  /**
+   * Checks if `target` matches 1, 2, or 3 consecutive normalized TTS tokens starting at `idx`
+   * (skipping standalone symbol tokens like `$` whose normalized value is `""`).
+   */
+  const matchAt = (idx: number, target: string): number => {
+    if (!target || idx < 0 || idx >= tokenCount) return 0;
+    const t0 = normTts[idx] ?? "";
+    if (t0 === target) return 1;
+
+    if (idx + 1 < tokenCount) {
+      const t1 = normTts[idx + 1] ?? "";
+      if (t0 === "" && t1 === target) return 2;
+      if (t0 + t1 === target) return 2;
+    }
+
+    if (idx + 2 < tokenCount) {
+      const t1 = normTts[idx + 1] ?? "";
+      const t2 = normTts[idx + 2] ?? "";
+      if (t0 + t1 + t2 === target) return 3;
+    }
+
+    return 0;
+  };
+
+  // Compute exact token cut indices `cutTokens[i]` = start token of scene `i + 1`
+  const cutTokens: number[] = [];
+  let cursor = 0;
+  const WORD_LOOKAHEAD = 8;
+  const BOUNDARY_LOOKAHEAD = 12;
+
+  for (let i = 0; i < sceneCount - 1; i++) {
+    const prevCut = i > 0 ? (cutTokens[i - 1] ?? 0) : 0;
+    const remainingScenesAfter = sceneCount - 1 - i;
+    const maxCutIdx = Math.max(prevCut + 1, tokenCount - remainingScenesAfter);
+    const curWords = sceneWordLists[i] ?? [];
+    const nextWords = sceneWordLists[i + 1] ?? [];
+
+    // Advance sequentially through every script word in scene `i`
+    for (const sw of curWords) {
+      const limit = Math.min(maxCutIdx, cursor + WORD_LOOKAHEAD);
+      for (let probe = cursor; probe < limit; probe++) {
+        const consumed = matchAt(probe, sw);
+        if (consumed > 0 && probe + consumed <= maxCutIdx) {
+          cursor = probe + consumed;
+          break;
+        }
+      }
+    }
+
+    // Snap boundary cleanly to the start of scene `i + 1`
+    const nextW0 = nextWords[0];
+    const nextW1 = nextWords[1];
+    const nextW2 = nextWords[2];
+    let boundaryIdx = cursor;
+
+    if (nextW0) {
+      const c0Here = matchAt(cursor, nextW0);
+      const exactHere =
+        c0Here > 0 &&
+        (!nextW1 ||
+          matchAt(cursor + c0Here, nextW1) > 0 ||
+          matchAt(cursor + c0Here + 1, nextW1) > 0);
+
+      if (!exactHere) {
+        let bestScore = -Infinity;
+        let bestCandidate: number | null = null;
+        const searchStart = Math.max(prevCut + 1, cursor - 4);
+        const searchEnd = Math.min(maxCutIdx, cursor + BOUNDARY_LOOKAHEAD);
+
+        for (let j = searchStart; j <= searchEnd; j++) {
+          const c0 = matchAt(j, nextW0);
+          if (c0 <= 0) continue;
+
+          let score = 100 - Math.abs(j - cursor) * 2;
+          const after0 = j + c0;
+          const c1 = nextW1 ? matchAt(after0, nextW1) : 0;
+          if (c1 > 0) {
+            score += 80;
+            if (nextW2 && matchAt(after0 + c1, nextW2) > 0) {
+              score += 40;
+            }
+          } else if (nextW1 && matchAt(after0 + 1, nextW1) > 0) {
+            score += 55;
+          }
+
+          if (j > 0) {
+            const gapSec =
+              (wordTimings[j]?.startSec ?? 0) -
+              (wordTimings[j - 1]?.endSec ?? 0);
+            if (gapSec >= 0.12) {
+              score += Math.min(35, gapSec * 80);
+            }
+          }
+
+          if (score > bestScore) {
+            bestScore = score;
+            bestCandidate = j;
+          }
+        }
+
+        if (bestCandidate !== null) {
+          boundaryIdx = bestCandidate;
+        } else if (nextW1) {
+          // If the very first word of scene `i + 1` was an expanded number (e.g. `1971`),
+          // locate `nextW1` and place the cut strictly before `j1` at the largest breath gap.
+          const w1Start = Math.max(prevCut + 1, searchStart);
+          const w1End = Math.min(maxCutIdx, cursor + BOUNDARY_LOOKAHEAD);
+          for (let j1 = w1Start; j1 <= w1End; j1++) {
+            if (matchAt(j1, nextW1) > 0) {
+              let gapIdx = Math.max(prevCut + 1, j1 - 1);
+              if (cursor < j1) {
+                let maxGap = -1;
+                for (let g = Math.max(prevCut + 1, cursor); g < j1; g++) {
+                  const gap =
+                    (wordTimings[g]?.startSec ?? 0) -
+                    (wordTimings[g - 1]?.endSec ?? 0);
+                  if (gap > maxGap) {
+                    maxGap = gap;
+                    gapIdx = g;
+                  }
+                }
+              }
+              boundaryIdx = gapIdx;
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    const clampedBoundary = Math.max(
+      Math.min(prevCut + 1, maxCutIdx),
+      Math.min(maxCutIdx, boundaryIdx)
+    );
+    cutTokens.push(clampedBoundary);
+    cursor = clampedBoundary;
+  }
+
+  // Convert token boundaries into exact breath-midpoint cut timestamps
+  const cutTimes: number[] = [];
+  for (let i = 0; i < sceneCount - 1; i++) {
+    const cutIdx = cutTokens[i] ?? 0;
+    const prevCutSec = i > 0 ? (cutTimes[i - 1] ?? 0) : 0;
+    const remainingAfter = sceneCount - 1 - i;
+
+    const lastOfCur =
+      cutIdx > 0 ? wordTimings[Math.min(tokenCount - 1, cutIdx - 1)] : undefined;
+    const firstOfNext =
+      cutIdx < tokenCount ? wordTimings[cutIdx] : undefined;
+
+    let rawMidpoint: number;
+    if (lastOfCur && firstOfNext) {
+      rawMidpoint = (lastOfCur.endSec + firstOfNext.startSec) / 2;
+    } else if (lastOfCur) {
+      rawMidpoint = lastOfCur.endSec + 0.1;
+    } else if (firstOfNext) {
+      rawMidpoint = firstOfNext.startSec;
+    } else {
+      rawMidpoint = ((i + 1) / sceneCount) * effectiveAudioEnd;
+    }
+
+    const minAllowed = prevCutSec + 0.25;
+    const maxAllowed = Math.max(minAllowed, effectiveAudioEnd - remainingAfter * 0.25);
+    const clampedSec = Number(
+      Math.max(minAllowed, Math.min(maxAllowed, rawMidpoint)).toFixed(3)
+    );
+    cutTimes.push(clampedSec);
+  }
+
+  // Construct contiguous scene slices with scene-local word timings
+  return scenes.map((scene, i) => {
+    const startSec = i === 0 ? 0 : (cutTimes[i - 1] ?? 0);
+    const endSec = i === sceneCount - 1 ? finalEndSec : (cutTimes[i] ?? finalEndSec);
+    const durationSec = Number(Math.max(0.25, endSec - startSec).toFixed(3));
+
+    const tokStart = i === 0 ? 0 : (cutTokens[i - 1] ?? 0);
+    const tokEnd = i === sceneCount - 1 ? tokenCount : (cutTokens[i] ?? tokenCount);
+    const rawSlice = wordTimings.slice(tokStart, tokEnd);
+
+    const localWords: WordTiming[] =
+      rawSlice.length > 0
+        ? shiftWordTimings(rawSlice, startSec, durationSec)
+        : estimateWordTimings(
+            scene.narration,
+            durationSec,
+            i === sceneCount - 1 ? finalTailPadSec : 0
+          );
+
+    return {
+      sceneId: scene.id,
+      startSec,
+      endSec,
+      durationSec,
+      wordTimings: localWords,
+    };
+  });
+}
+
 export async function generateVoiceForShort(
   target: DiscoveredShort,
   options: GenerateVoiceOptions = {}
@@ -410,6 +693,8 @@ export async function generateVoiceForShort(
   const provider = resolveProvider(requestedProvider);
   const locale = options.locale ?? target.short.locale ?? "en";
   const lang = locale.toLowerCase().split(/[-_]/)[0] ?? "en";
+  const requestedMode: VoiceSynthesisMode =
+    options.mode ?? (provider === "edge-tts" ? "continuous" : "per-scene");
 
   const envRateRaw =
     process.env.DEFAULT_SPEECH_RATE?.trim() || process.env.MACOS_RATE?.trim();
@@ -447,7 +732,7 @@ export async function generateVoiceForShort(
   const safeShortDir = assertSafeSlug(target.fileStem, "shortId");
 
   // Reuse existing manifest + audio when `--force` and `--rate` are not set,
-  // provider & voice match, scene counts & narrations match, and every audio file exists on disk.
+  // provider, voice, synthesis mode, scene count & narrations match, and audio exists on disk.
   if (
     !options.force &&
     options.rate === undefined &&
@@ -457,17 +742,36 @@ export async function generateVoiceForShort(
     const voiceMatches = !options.voice || target.timing.voice === voice;
     const sceneCountMatches =
       Object.keys(target.timing.scenes).length === target.short.scenes.length;
+    const isExistingContinuous = Boolean(target.timing.fullTrackAudioFile);
+    const modeMatches =
+      provider === "edge-tts" && requestedMode === "continuous"
+        ? isExistingContinuous
+        : !isExistingContinuous;
+
+    let audioFilesExist = true;
+    if (target.timing.fullTrackAudioFile) {
+      const absFull = assertPathInside(
+        PUBLIC_DIR,
+        path.join(PUBLIC_DIR, target.timing.fullTrackAudioFile)
+      );
+      audioFilesExist = fs.existsSync(absFull);
+    }
+
     const allScenesFresh =
+      modeMatches &&
       sceneCountMatches &&
+      audioFilesExist &&
       target.short.scenes.every((scene) => {
         const existingScene = target.timing?.scenes[scene.id];
         if (!existingScene || existingScene.durationSec <= 0) return false;
-        if (!existingScene.audioFile) return false;
-        const absAudio = assertPathInside(
-          PUBLIC_DIR,
-          path.join(PUBLIC_DIR, existingScene.audioFile)
-        );
-        if (!fs.existsSync(absAudio)) return false;
+        if (!target.timing?.fullTrackAudioFile) {
+          if (!existingScene.audioFile) return false;
+          const absAudio = assertPathInside(
+            PUBLIC_DIR,
+            path.join(PUBLIC_DIR, existingScene.audioFile)
+          );
+          if (!fs.existsSync(absAudio)) return false;
+        }
 
         // Verify cached narration matches current script text so edits invalidate stale audio
         const cachedText = existingScene.wordTimings.map((w) => w.word).join(" ");
@@ -485,10 +789,105 @@ export async function generateVoiceForShort(
     }
   }
 
+  const useContinuousEdgeTts =
+    provider === "edge-tts" && requestedMode === "continuous";
+
   console.log(
-    `\nGenerating voiceover for "${target.short.id}" [locale=${locale}, provider=${provider}, voice=${voice}, rate=${rate}wpm]`
+    `\nGenerating voiceover for "${target.short.id}" [locale=${locale}, provider=${provider}, voice=${voice}, rate=${rate}wpm, mode=${useContinuousEdgeTts ? "continuous" : "per-scene"}]`
   );
 
+  // Primary v4 path: single-track continuous synthesis with real millisecond WordBoundary alignment
+  if (useContinuousEdgeTts) {
+    const fullScript = target.short.scenes
+      .map((s) => s.narration.trim())
+      .join("\n\n");
+    const relativeFullTrack = path.posix.join(
+      "audio",
+      safeEpisode,
+      safeShortDir,
+      "full-track.mp3"
+    );
+    const absoluteFullTrack = assertPathInside(
+      PUBLIC_DIR,
+      path.join(PUBLIC_DIR, relativeFullTrack)
+    );
+
+    const synthResult = synthesizeEdgeTts(
+      fullScript,
+      absoluteFullTrack,
+      voice,
+      rate,
+      { extraRatePct: 0, pitchHz: 0 }
+    );
+
+    if (hasSufficientWordTimings(fullScript, synthResult.wordTimings)) {
+      const masterResult = masterVocalAudioWithFfmpeg(
+        absoluteFullTrack,
+        absoluteFullTrack,
+        synthResult.wordTimings
+      );
+      const fallbackTotalSec = estimateSpeakingDurationSec(fullScript, rate, 0);
+      const measuredTotalSec = measureAudioDurationSec(
+        absoluteFullTrack,
+        masterResult.durationSec ?? fallbackTotalSec
+      );
+      const shiftedWords =
+        masterResult.wordTimings ?? synthResult.wordTimings ?? [];
+
+      const alignedScenes = alignContinuousWordTimingsToScenes(
+        target.short.scenes,
+        shiftedWords,
+        measuredTotalSec,
+        FINAL_SCENE_TAIL_PAD_SEC
+      );
+
+      const scenesRecord: Record<string, SceneTiming> = {};
+      for (const aligned of alignedScenes) {
+        scenesRecord[aligned.sceneId] = {
+          startSec: aligned.startSec,
+          endSec: aligned.endSec,
+          durationSec: aligned.durationSec,
+          wordTimings: aligned.wordTimings,
+        };
+        console.log(
+          `  ✓ ${aligned.sceneId.padEnd(20)} ${aligned.startSec.toFixed(2)}s–${aligned.endSec.toFixed(2)}s (${aligned.durationSec.toFixed(2)}s, ${aligned.wordTimings.length} words, real-sync)`
+        );
+      }
+
+      const manifest: TimingManifest = TimingManifestSchema.parse({
+        shortId: target.short.id,
+        provider,
+        voice,
+        fps: DEFAULT_FPS,
+        fullTrackAudioFile: relativeFullTrack,
+        scenes: scenesRecord,
+      });
+
+      fs.writeFileSync(
+        target.timingPath,
+        `${JSON.stringify(manifest, null, 2)}\n`,
+        "utf-8"
+      );
+      const masterTag = masterResult.mastered ? "mastered, " : "";
+      console.log(
+        `  -> Continuous full track: ${relativeFullTrack} (${measuredTotalSec.toFixed(2)}s, ${masterTag}${shiftedWords.length} real words)`
+      );
+      console.log(
+        `  -> Wrote timing manifest: ${path.relative(PROJECT_ROOT, target.timingPath)}`
+      );
+      return manifest;
+    }
+
+    // Fallback gracefully if voice does not emit WordBoundary timestamps (e.g. MultilingualNeural override)
+    console.warn(
+      `  ⚠ Voice "${voice}" emitted insufficient WordBoundary timestamps (${synthResult.wordTimings?.length ?? 0}/${countWords(fullScript)} words) for continuous alignment; falling back to per-scene synthesis.`
+    );
+    if (fs.existsSync(absoluteFullTrack)) {
+      fs.unlinkSync(absoluteFullTrack);
+    }
+  }
+
+  // Per-scene synthesis path (fallback for non-WordBoundary voices, OpenAI, ElevenLabs, macOS say, or --mode per-scene)
   const scenesRecord: Record<string, SceneTiming> = {};
 
   for (const scene of target.short.scenes) {
@@ -633,6 +1032,8 @@ async function main(): Promise<void> {
     typeof flags.rate === "string"
       ? parseRateWpm(flags.rate, "--rate")
       : undefined;
+  const modeFlag =
+    typeof flags.mode === "string" ? parseSynthesisMode(flags.mode) : undefined;
   const forceFlag = Boolean(flags.force);
 
   let targets: DiscoveredShort[];
@@ -646,7 +1047,7 @@ async function main(): Promise<void> {
     targets = [resolveShortTarget(flags.short)];
   } else {
     console.error(
-      "Usage: npm run voice -- --short <id-or-path> | --all [--provider auto|edge-tts|macos-say|openai|elevenlabs] [--voice <name>] [--rate <wpm>] [--locale <code>] [--force]"
+      "Usage: npm run voice -- --short <id-or-path> | --all [--provider auto|edge-tts|macos-say|openai|elevenlabs] [--voice <name>] [--rate <wpm>] [--locale <code>] [--mode continuous|per-scene] [--force]"
     );
     process.exit(1);
   }
@@ -657,6 +1058,7 @@ async function main(): Promise<void> {
       voice: voiceFlag,
       rate: rateFlag,
       locale: localeFlag,
+      mode: modeFlag,
       force: forceFlag,
     });
   }

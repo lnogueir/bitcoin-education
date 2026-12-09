@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, useVideoConfig } from "remotion";
 import type { ShortScript } from "../schema/episode";
 import { EditorialBackdrop } from "../components/EditorialBackdrop";
-import { BitcoinLogo } from "../components/BitcoinLogo";
+import { UnprintableLogo } from "../components/UnprintableLogo";
 import {
   BRIDGE_LABELS,
   CHANNEL_BRAND,
@@ -57,7 +57,7 @@ export const ThumbnailStill: React.FC<ThumbnailStillProps> = ({ short }) => {
           justifyContent: "space-between",
         }}
       >
-        {/* Top PLAIN MONEY brand header */}
+        {/* Top UNPRINTA₿LE brand header */}
         <div
           style={{
             display: "flex",
@@ -70,29 +70,21 @@ export const ThumbnailStill: React.FC<ThumbnailStillProps> = ({ short }) => {
             style={{
               display: "inline-flex",
               alignItems: "center",
-              gap: 12,
               backgroundColor: COLORS.orange,
               color: COLORS.ink,
               border: `3px solid ${COLORS.ink}`,
               borderRadius: 18,
-              padding: layout.isPortrait ? "12px 26px 12px 18px" : "9px 22px 9px 14px",
+              padding: layout.isPortrait ? "12px 26px" : "9px 22px",
               boxShadow: "0 8px 0 rgba(17, 19, 24, 0.2)",
             }}
           >
-            <BitcoinLogo
-              size={layout.isPortrait ? 30 : 24}
-              variant="ink"
+            <UnprintableLogo
+              fontSize={layout.isPortrait ? 31 : 25}
+              letterSpacing="0.06em"
+              textColor={COLORS.ink}
+              btcColor="#F7931A"
+              btcBgColor={COLORS.ink}
             />
-            <span
-              style={{
-                fontFamily: FONTS.display,
-                fontSize: layout.isPortrait ? 30 : 25,
-                fontWeight: 800,
-                letterSpacing: "0.08em",
-              }}
-            >
-              {CHANNEL_BRAND.name}
-            </span>
           </div>
 
           <span
@@ -164,24 +156,20 @@ export const ThumbnailStill: React.FC<ThumbnailStillProps> = ({ short }) => {
             color: theme.badgeText,
             border: `3px solid ${theme.badgeBorder}`,
             borderRadius: 20,
-            padding: layout.isPortrait ? "20px 30px" : "16px 28px",
+            padding: layout.isPortrait ? "18px 30px" : "14px 28px",
           }}
         >
-          <span
-            style={{
-              fontFamily: FONTS.mono,
-              fontSize: layout.isPortrait ? 24 : 20,
-              fontWeight: 700,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-            }}
-          >
-            {short.series}
-          </span>
+          <UnprintableLogo
+            fontSize={layout.isPortrait ? 26 : 22}
+            letterSpacing="0.08em"
+            textColor={theme.badgeText}
+            btcColor="#F7931A"
+            btcBgColor={theme.mood === "deep" ? COLORS.ink : undefined}
+          />
           <span
             style={{
               fontFamily: FONTS.display,
-              fontSize: layout.isPortrait ? 26 : 22,
+              fontSize: layout.isPortrait ? 24 : 21,
               fontWeight: 800,
               color: COLORS.highlighterYellow,
               backgroundColor: COLORS.ink,

@@ -2,12 +2,12 @@ import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { CallToActionScene as CallToActionSceneType } from "../../schema/episode";
 import {
-  CHANNEL_BRAND,
   FONTS,
   getLayoutMetrics,
   type CanvasTheme,
 } from "../../lib/theme";
 import { BitcoinLogo } from "../BitcoinLogo";
+import { UnprintableLogo } from "../UnprintableLogo";
 
 interface Props {
   scene: CallToActionSceneType;
@@ -105,23 +105,55 @@ export const CallToActionScene: React.FC<Props> = ({
         />
       </div>
 
-      {/* PLAIN MONEY Tag Pill */}
+      {/* UNPRINTA₿LE Brand Lockup Pill */}
       <div
         style={{
           opacity: logoSpring,
-          fontFamily: FONTS.mono,
-          fontSize: layout.kickerSize,
-          fontWeight: 700,
-          letterSpacing: "0.18em",
-          color: canvasTheme.badgeText,
-          textTransform: "uppercase",
-          padding: "7px 20px",
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 14,
+          padding: layout.isPortrait ? "10px 26px" : "8px 22px",
           borderRadius: 999,
           backgroundColor: canvasTheme.badgeBg,
-          border: `2px solid ${canvasTheme.badgeBorder}`,
+          border: `2.5px solid ${canvasTheme.badgeBorder}`,
+          boxShadow: canvasTheme.isDark
+            ? "0 8px 22px rgba(0,0,0,0.28)"
+            : "0 5px 0 rgba(17,19,24,0.16)",
         }}
       >
-        {thesisTag ?? CHANNEL_BRAND.name}
+        <UnprintableLogo
+          fontSize={layout.isPortrait ? 28 : 24}
+          letterSpacing="0.08em"
+          textColor={canvasTheme.badgeText}
+          btcColor="#F7931A"
+          btcBgColor={canvasTheme.mood !== "light" ? "#111318" : undefined}
+        />
+        {thesisTag &&
+          thesisTag.trim().toUpperCase() !== "UNPRINTABLE" &&
+          thesisTag.trim().toUpperCase() !== "PLAIN MONEY" && (
+            <>
+              <span
+                style={{
+                  width: 2,
+                  height: 20,
+                  backgroundColor: canvasTheme.badgeText,
+                  opacity: 0.3,
+                }}
+              />
+              <span
+                style={{
+                  fontFamily: FONTS.mono,
+                  fontSize: layout.isPortrait ? 18 : 16,
+                  fontWeight: 700,
+                  letterSpacing: "0.14em",
+                  color: canvasTheme.badgeText,
+                  textTransform: "uppercase",
+                }}
+              >
+                {thesisTag}
+              </span>
+            </>
+          )}
       </div>
 
       <h2

@@ -2,63 +2,63 @@
   "id": "02-seven-properties",
   "episode": "02-the-debt-snowball-and-bitcoin",
   "locale": "en",
-  "series": "PLAIN MONEY",
+  "series": "UNPRINTABLE",
   "title": "Beach House vs. Tech Stock vs. Bitcoin",
-  "hook": "A beach house is scarce until a hurricane hits. You can't sell one percent on Sunday.",
+  "hook": "Love beachfront real estate? Good luck selling one bedroom on Sunday night before a hurricane.",
   "bridge": "investor-thesis",
   "cta": {
-    "headline": "Now Hear the 4 Risks",
-    "subline": "Follow Plain Money — Part 3 is completely honest"
+    "headline": "Hear the 4 Real Cons",
+    "subline": "Follow Unprintable — Part 3 holds nothing back"
   },
   "social": {
-    "youtubeTitle": "Beach House vs. Tech Stock vs. Bitcoin (7 Simple Traits)",
-    "description": "You can't sell 1% of a beach house on Sunday night, and tech stocks face rivals or CEO scandals. Plain Money walks through the 7 rare traits that make Bitcoin stand out—with zero hype.",
-    "hashtags": ["#PlainMoney", "#Investing", "#RealEstate", "#Stocks", "#Bitcoin"]
+    "youtubeTitle": "Beachfront Home vs. Tech Stocks vs. Bitcoin (7 Rare Traits)",
+    "description": "Real estate brings property taxes and slow sales, and tech stocks face rivals or CEO scandals. Unprintable breaks down the 7 rare traits that make Bitcoin stand out—from 100% uptime since 2013 to 12 backup words.",
+    "hashtags": ["#Unprintable", "#Bitcoin", "#Investing", "#RealEstate", "#Stocks"]
   },
   "scenes": [
     {
       "id": "hook",
       "type": "punch-beat",
-      "narration": "A beach house is scarce until a hurricane hits. You can't sell one percent on Sunday.",
-      "durationSec": 5.8,
+      "narration": "Love beachfront real estate? Good luck selling one bedroom on Sunday night before a hurricane.",
+      "durationSec": 5.5,
       "canvas": "alert",
       "accent": "ivory",
       "sfx": "pop",
       "visual": {
         "icon": "flame",
-        "kicker": "SCARCE ASSET CATCH",
-        "headline": "Hurricanes & Sunday Nights",
-        "highlightWord": "Hurricanes",
-        "subtext": "Every scarce asset has real limits"
+        "kicker": "REAL-WORLD TRADE-OFFS",
+        "headline": "Try Selling 1% Sunday",
+        "highlightWord": "1% Sunday",
+        "subtext": "Every scarce asset has a catch"
       }
     },
     {
       "id": "property-vs-stocks",
       "type": "split-compare",
-      "narration": "Beach homes bring yearly taxes and slow sales. Tech stocks grow fast, until CEO scandals hit.",
-      "durationSec": 5.8,
+      "narration": "Homes mean property taxes and slow sales. Tech stocks grow fast, until CEO scandals strike.",
+      "durationSec": 5.5,
       "canvas": "light",
       "accent": "crimson",
       "sfx": "whoosh",
       "visual": {
-        "heading": "Traditional Asset Tradeoffs",
+        "heading": "Pros & Cons of Classic Assets",
         "left": {
-          "label": "Beach House",
-          "badge": "HARD TO SELL",
+          "label": "Beachfront Home",
+          "badge": "TANGIBLE",
           "points": [
-            "Hurricanes & repairs",
-            "Yearly property taxes",
-            "Can't sell 1% Sunday"
+            "Scarce & earns rent",
+            "Taxes, storms & upkeep",
+            "Takes months to sell"
           ],
           "tone": "gold"
         },
         "right": {
-          "label": "Tech Stock",
-          "badge": "COMPANY RISK",
+          "label": "Tech Stocks",
+          "badge": "GROWTH",
           "points": [
-            "New rivals appear",
-            "CEO scandals hit hard",
-            "Markets close weekends"
+            "Profits & compounding",
+            "Rivals disrupt leaders",
+            "CEO & company scandals"
           ],
           "tone": "crimson"
         }
@@ -67,8 +67,8 @@
     {
       "id": "asset-matrix",
       "type": "diagram-flow",
-      "narration": "Bitcoin stands apart by combining seven rare traits in one open network.",
-      "durationSec": 4.3,
+      "narration": "Bitcoin doesn't replace homes or businesses. It combines seven rare traits nobody else matches.",
+      "durationSec": 5.2,
       "canvas": "deep",
       "accent": "emerald",
       "sfx": "whoosh",
@@ -80,97 +80,97 @@
       }
     },
     {
-      "id": "traits-1-2",
+      "id": "uptime-access",
       "type": "punch-beat",
-      "narration": "One: you hold it yourself, no bank needed. Two: it trades worldwide, even at 3 AM on Saturday.",
-      "durationSec": 6.4,
+      "narration": "First, you hold it directly without banks. Second, it's run nonstop 24/7 since 2013.",
+      "durationSec": 5.2,
       "canvas": "light",
       "accent": "cobalt",
       "sfx": "tick",
       "visual": {
         "icon": "globe",
         "kicker": "TRAITS #1 & #2",
-        "headline": "Own It. Trade 24/7.",
-        "highlightWord": "24/7.",
-        "subtext": "No bank needed, even 3 AM Saturday"
+        "headline": "Direct Control. 100% Uptime.",
+        "highlightWord": "100% Uptime.",
+        "subtext": "Open 3 AM Saturday for 13+ years"
       }
     },
     {
-      "id": "traits-3-4",
+      "id": "divisible-cap",
       "type": "stat-reveal",
-      "narration": "Three: sell any tiny slice anytime. Four: only 21 million coins will ever be made.",
-      "durationSec": 5.4,
+      "narration": "Third, every coin splits into 100 million pieces. Fourth, supply stops dead at 21 million forever.",
+      "durationSec": 5.9,
       "canvas": "deep",
       "accent": "gold",
       "sfx": "pop",
       "visual": {
         "kicker": "TRAITS #3 & #4",
         "value": "21M",
-        "unit": "HARD LIMIT",
-        "label": "Split into tiny pieces, strictly capped",
-        "sublabel": "Can never be watered down"
+        "unit": "HARD CAP",
+        "label": "20M already mined · 100M pieces per coin",
+        "sublabel": "Buy five dollars or five million"
       }
     },
     {
-      "id": "traits-5-6",
+      "id": "early-no-ceo",
       "type": "punch-beat",
-      "narration": "Five: it's still early. Six: there is no CEO or company to cheat you.",
-      "durationSec": 5.0,
+      "narration": "Fifth, adoption is still young next to gold. Sixth, there's no headquarters or CEO to cheat you.",
+      "durationSec": 6.2,
       "canvas": "light",
       "accent": "emerald",
       "sfx": "tick",
       "visual": {
         "icon": "scale",
         "kicker": "TRAITS #5 & #6",
-        "headline": "Still Early. No CEO.",
-        "highlightWord": "No CEO.",
-        "subtext": "Open math instead of corporate bosses"
+        "headline": "Still Early. Zero CEOs.",
+        "highlightWord": "Zero CEOs.",
+        "subtext": "Open code instead of corporate bosses"
       }
     },
     {
-      "id": "trait-7-bitcoin",
+      "id": "portable-bitcoin",
       "type": "punch-beat",
-      "narration": "Seven: you can carry your Bitcoin anywhere as twelve simple words stored inside your head.",
-      "durationSec": 5.4,
+      "narration": "And seventh: twelve simple words protect your Bitcoin. Memorize them, and your wealth crosses any border.",
+      "durationSec": 5.9,
       "canvas": "pop",
       "accent": "ivory",
       "sfx": "pop",
       "visual": {
         "icon": "bitcoin",
-        "kicker": "TRAIT #7 · PORTABLE",
+        "kicker": "TRAIT #7 · UNSEIZABLE",
         "headline": "12 Words in Your Head",
         "highlightWord": "12 Words",
-        "subtext": "Hardest savings on Earth to take away"
+        "subtext": "Portable savings nobody can confiscate"
       }
     },
     {
       "id": "whats-catch",
       "type": "punch-beat",
-      "narration": "Sounds impressive, right? Yet every big advantage also comes with real risks.",
-      "durationSec": 4.3,
+      "narration": "Those are the pros. Now for the part most crypto channels hide.",
+      "durationSec": 4.5,
       "canvas": "light",
       "accent": "crimson",
       "sfx": "tick",
       "visual": {
         "icon": "shield",
-        "kicker": "WAIT A SECOND",
+        "kicker": "NOW THE OTHER SIDE",
         "headline": "So What's the Catch?",
         "highlightWord": "Catch?",
-        "subtext": "Never skip the honest downsides"
+        "subtext": "Never skip the honest cons"
       }
     },
     {
       "id": "cta",
       "type": "call-to-action",
-      "narration": "In Part 3, we cover Bitcoin's four real risks. Follow Plain Money.",
-      "durationSec": 4.3,
+      "narration": "Part 3 breaks down Bitcoin's four real cons. Follow Unprintable right now.",
+      "durationSec": 4.5,
       "canvas": "deep",
       "accent": "gold",
       "sfx": "chime",
       "visual": {
-        "headline": "Now Hear the 4 Risks",
-        "subline": "Follow Plain Money — Part 3 is completely honest",
-        "thesisTag": "PLAIN MONEY · DEBT PART 2"
+        "headline": "Hear the 4 Real Cons",
+        "subline": "Follow Unprintable — Part 3 holds nothing back",
+        "thesisTag": "21M · OPEN RULES"
       }
     }
   ]

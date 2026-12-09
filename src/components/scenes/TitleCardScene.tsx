@@ -20,26 +20,23 @@ export const TitleCardScene: React.FC<Props> = ({
   const layout = getLayoutMetrics(width, height);
   const { kicker, headline, subtitle } = scene.visual;
 
-  const kickerStart = Math.round(durationFrames * 0.05);
-  const ruleStart = Math.round(durationFrames * 0.08);
-  const wordsStart = Math.round(durationFrames * 0.12);
-  const wordsEnd = Math.round(durationFrames * 0.52);
-  const subtitleStart = Math.round(durationFrames * 0.48);
+  const kickerStart = Math.round(durationFrames * 0.04);
+  const wordsStart = Math.round(durationFrames * 0.08);
+  const brushStart = Math.round(durationFrames * 0.3);
+  const subtitleStart = Math.round(durationFrames * 0.44);
 
   const kickerSpring = spring({
     frame: Math.max(0, frame - kickerStart),
     fps,
-    config: { damping: 14, stiffness: 200 },
+    config: { damping: 15, stiffness: 190 },
   });
 
-  const ruleProgress = spring({
-    frame: Math.max(0, frame - ruleStart),
-    fps,
-    config: { damping: 18, stiffness: 140 },
+  const brushDraw = interpolate(frame, [brushStart, brushStart + 16], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
   });
 
   const words = headline.split(/\s+/).filter(Boolean);
-  const wordSpan = Math.max(2, (wordsEnd - wordsStart) / Math.max(1, words.length));
 
   const subtitleSpring = spring({
     frame: Math.max(0, frame - subtitleStart),
@@ -54,6 +51,8 @@ export const TitleCardScene: React.FC<Props> = ({
         ? layout.headlineSize * 0.96
         : layout.headlineSize * 1.1;
 
+  const brushLen = 360;
+
   return (
     <div
       style={{
@@ -66,7 +65,7 @@ export const TitleCardScene: React.FC<Props> = ({
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "flex-start",
-        gap: layout.isPortrait ? 32 : 24,
+        gap: layout.isPortrait ? 30 : 22,
       }}
     >
       {/* Editorial Kicker Stamp */}
@@ -74,7 +73,7 @@ export const TitleCardScene: React.FC<Props> = ({
         <div
           style={{
             opacity: kickerSpring,
-            transform: `translateY(${interpolate(kickerSpring, [0, 1], [18, 0])}px)`,
+            transform: `translateY(${interpolate(kickerSpring, [0, 1], [16, 0])}px)`,
             display: "inline-flex",
             alignItems: "center",
             gap: 12,
@@ -111,41 +110,31 @@ export const TitleCardScene: React.FC<Props> = ({
         </div>
       )}
 
-      {/* Bold Press-Pop Accent Bar */}
-      <div
-        style={{
-          width: `${interpolate(ruleProgress, [0, 1], [0, layout.isPortrait ? 240 : 210])}px`,
-          height: 8,
-          borderRadius: 99,
-          backgroundColor: canvasTheme.accent,
-        }}
-      />
-
-      {/* Staggered Word-by-Word Bricolage Grotesque Display Headline */}
+      {/* Masked Line-by-Line / Word-by-Word Kinetic Typography Headline */}
       <h1
         style={{
           margin: 0,
           fontFamily: FONTS.display,
           fontSize: headlineFontSize,
           fontWeight: 800,
-          lineHeight: 1.04,
+          lineHeight: 1.06,
           letterSpacing: "-0.03em",
           color: canvasTheme.inkPrimary,
           maxWidth: layout.isPortrait ? "100%" : "86%",
           display: "flex",
           flexWrap: "wrap",
-          columnGap: headlineFontSize * 0.25,
+          columnGap: headlineFontSize * 0.24,
           rowGap: headlineFontSize * 0.08,
         }}
       >
         {words.map((word, idx) => {
-          const delay = Math.round(wordsStart + idx * Math.min(wordSpan, 5));
+          const delay = wordsStart + Math.min(idx, 7) * 5;
           const wordSpring = spring({
             frame: Math.max(0, frame - delay),
             fps,
-            config: { damping: 14, stiffness: 200, mass: 0.7 },
+            config: { damping: 16, stiffness: 190, mass: 0.72 },
           });
-          const y = interpolate(wordSpring, [0, 1], [36, 0]);
+          const maskY = interpolate(wordSpring, [0, 1], [108, 0]);
           const isAccentWord = idx === words.length - 1 && words.length > 2;
 
           return (
@@ -153,23 +142,49 @@ export const TitleCardScene: React.FC<Props> = ({
               key={`${word}-${idx}`}
               style={{
                 display: "inline-block",
-                opacity: wordSpring,
-                transform: `translateY(${y}px)`,
-                ...(isAccentWord
-                  ? {
-                      backgroundColor: canvasTheme.captionPillBg,
-                      color: canvasTheme.captionPillText,
-                      padding: "2px 16px 6px",
-                      borderRadius: 14,
-                    }
-                  : {}),
+                overflow: "hidden",
+                paddingBottom: 6,
+                verticalAlign: "bottom",
               }}
             >
-              {word}
+              <span
+                style={{
+                  display: "inline-block",
+                  transform: `translateY(${maskY}%)`,
+                  ...(isAccentWord
+                    ? {
+                        backgroundColor: canvasTheme.captionPillBg,
+                        color: canvasTheme.captionPillText,
+                        padding: "2px 16px 6px",
+                        borderRadius: 14,
+                      }
+                    : {}),
+                }}
+              >
+                {word}
+              </span>
             </span>
           );
         })}
       </h1>
+
+      {/* Hand-drawn animated Vox-style SVG brush underline */}
+      <svg
+        width={layout.isPortrait ? 340 : 300}
+        height={20}
+        viewBox="0 0 340 20"
+        style={{ overflow: "visible", marginTop: -12 }}
+      >
+        <path
+          d="M 4 13 Q 110 4 210 11 T 334 8"
+          fill="none"
+          stroke={canvasTheme.accent}
+          strokeWidth={8}
+          strokeLinecap="round"
+          strokeDasharray={brushLen}
+          strokeDashoffset={interpolate(brushDraw, [0, 1], [brushLen, 0])}
+        />
+      </svg>
 
       {/* Crisp Editorial Subtitle Card */}
       {subtitle && (

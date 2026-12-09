@@ -2,25 +2,25 @@
   "id": "01-second-enlightenment",
   "episode": "01-separation-of-state-and-money",
   "locale": "en",
-  "series": "PLAIN MONEY",
-  "title": "Church, Books, and Money: The Last Monopoly",
-  "hook": "For most of history, kings controlled three things: your church, your books, and your money.",
+  "series": "UNPRINTABLE",
+  "title": "Church, Books, and Money: The Last Royal Monopoly",
+  "hook": "For centuries, kings controlled three pillars of daily life: your church, your books, and your money.",
   "bridge": "history-philosophy",
   "cta": {
     "headline": "Rules Without Rulers",
-    "subline": "Follow Plain Money — Part 2 is next"
+    "subline": "Follow Unprintable — Part 2 is next"
   },
   "social": {
     "youtubeTitle": "Kings Once Owned Church, Books, and Money. One Never Changed.",
-    "description": "History freed books with the printing press and separated church from state. Yet one monopoly stayed in political hands: money. Plain Money explains how Bitcoin completes that 400-year shift in plain English, with zero hype.",
-    "hashtags": ["#PlainMoney", "#History", "#Economics", "#Bitcoin", "#MoneyExplained"]
+    "description": "Gutenberg freed books in the 1440s and John Locke sparked the separation of church and state in 1689—yet political control of money survived untouched. Unprintable traces how Bitcoin completes that 400-year shift.",
+    "hashtags": ["#Unprintable", "#Bitcoin", "#History", "#Economics", "#MoneyExplained"]
   },
   "scenes": [
     {
       "id": "hook",
       "type": "punch-beat",
-      "narration": "For most of history, kings controlled three things: your church, your books, and your money.",
-      "durationSec": 5.4,
+      "narration": "For centuries, kings controlled three pillars of daily life: your church, your books, and your money.",
+      "durationSec": 5.9,
       "canvas": "alert",
       "accent": "ivory",
       "sfx": "pop",
@@ -29,14 +29,14 @@
         "kicker": "HISTORY'S LAST MONOPOLY",
         "headline": "Church. Books. Money.",
         "highlightWord": "Money.",
-        "subtext": "One throne controlled all three"
+        "subtext": "One crown controlled all three"
       }
     },
     {
       "id": "enlightenment-arc",
       "type": "timeline",
-      "narration": "Humanity slowly broke two of them. The printing press freed books. Later, thinkers separated church and state.",
-      "durationSec": 6.1,
+      "narration": "Gutenberg freed books in the 1440s. In 1689, John Locke sparked the separation of church and state.",
+      "durationSec": 6.2,
       "canvas": "light",
       "accent": "cobalt",
       "sfx": "tick",
@@ -44,19 +44,19 @@
         "heading": "Breaking Three Monopolies",
         "items": [
           {
-            "year": "1450",
+            "year": "1440s",
             "title": "Printing Press",
             "detail": "Books freed from kings"
           },
           {
             "year": "1689",
-            "title": "Church & State",
-            "detail": "Belief freed from rulers"
+            "title": "John Locke",
+            "detail": "Church separated from state"
           },
           {
             "year": "2009",
             "title": "Bitcoin",
-            "detail": "Money freed from politics",
+            "detail": "Money separated from politics",
             "highlight": true
           }
         ]
@@ -65,22 +65,22 @@
     {
       "id": "one-left",
       "type": "title-card",
-      "narration": "Yet the third monopoly stayed untouched. Even in modern democracies, politicians still control our money.",
-      "durationSec": 5.4,
+      "narration": "We broke two royal monopolies, yet kept the third. Even today, politicians still control our money.",
+      "durationSec": 5.9,
       "canvas": "deep",
       "accent": "gold",
       "sfx": "whoosh",
       "visual": {
-        "kicker": "THE UNFINISHED STORY",
+        "kicker": "THE UNFINISHED SHIFT",
         "headline": "Politicians Kept Money",
-        "subtitle": "One royal power never got a limit"
+        "subtitle": "One old monopoly never got a check"
       }
     },
     {
       "id": "hayek-quote",
       "type": "quote-moment",
-      "narration": "Nobel winner Friedrich Hayek warned us in 1984. We won't have good money under political control.",
-      "durationSec": 5.8,
+      "narration": "Nobel economist Friedrich Hayek saw it coming in 1984. Good money can't survive under political control.",
+      "durationSec": 5.9,
       "canvas": "light",
       "accent": "cobalt",
       "sfx": "chime",
@@ -88,57 +88,57 @@
         "quote": "We shall never have good money again until we take it out of the hands of government.",
         "author": "Friedrich Hayek",
         "year": "1984",
-        "context": "Nobel Prize Economist"
+        "context": "Nobel Prize in Economics"
       }
     },
     {
       "id": "architecture-shift",
       "type": "diagram-flow",
-      "narration": "Politicians face endless pressure to print more cash. An open network replaces trust with math.",
-      "durationSec": 5.4,
+      "narration": "Politicians always face pressure to spend and print. Open code replaces human promises with public math.",
+      "durationSec": 5.9,
       "canvas": "deep",
       "accent": "emerald",
       "sfx": "whoosh",
       "visual": {
         "heading": "Rulers vs. Open Rules",
         "mode": "centralized-vs-p2p",
-        "caption": "No gatekeeper in the middle",
+        "caption": "No single gatekeeper controls the supply",
         "nodes": ["Closed Control", "Open Network"]
       }
     },
     {
       "id": "bitcoin-payoff",
       "type": "punch-beat",
-      "narration": "That is why Bitcoin launched in 2009. Only 21 million will ever exist, under open rules.",
-      "durationSec": 5.8,
+      "narration": "In 2009, Bitcoin finally separated state and money. Twenty million of 21 million exist, strictly unprintable forever.",
+      "durationSec": 6.2,
       "canvas": "pop",
       "accent": "ivory",
       "sfx": "pop",
       "visual": {
         "icon": "bitcoin",
-        "kicker": "LAUNCHED IN 2009",
+        "kicker": "SEPARATION OF STATE & MONEY",
         "headline": "Rules, Not Rulers",
         "highlightWord": "Rules,",
-        "subtext": "21 million cap nobody can change"
+        "subtext": "20M of 21M mined · strictly unprintable"
       }
     },
     {
       "id": "two-eras",
       "type": "split-compare",
-      "narration": "Separating state and money doesn't erase government. It draws healthy boundaries, just like free speech.",
-      "durationSec": 5.4,
+      "narration": "Healthy boundaries never erased democracy. Limiting power made faith and speech stronger. Now it's money's turn.",
+      "durationSec": 5.9,
       "canvas": "light",
       "accent": "emerald",
       "sfx": "whoosh",
       "visual": {
         "heading": "Healthy Boundaries",
         "left": {
-          "label": "Government Money",
-          "badge": "TRUST RULERS",
+          "label": "State Money",
+          "badge": "TRUST POLITICIANS",
           "points": [
-            "Politicians can print more",
-            "Banks can freeze accounts",
-            "Rules shift every election"
+            "Supply grows every crisis",
+            "Accounts can be frozen",
+            "Rules shift with elections"
           ],
           "tone": "crimson"
         },
@@ -146,8 +146,8 @@
           "label": "Bitcoin",
           "badge": "OPEN RULES",
           "points": [
-            "Fixed 21 million limit",
-            "No permission needed",
+            "Fixed 21 million cap",
+            "Open to anyone 24/7",
             "Same rules for everyone"
           ],
           "tone": "emerald"
@@ -157,15 +157,15 @@
     {
       "id": "cta",
       "type": "call-to-action",
-      "narration": "Next, see how Bitcoin mirrors the 1450 printing press. Follow Plain Money for more.",
-      "durationSec": 5.0,
+      "narration": "Next: why Bitcoin mirrors Gutenberg's printing press. Follow Unprintable for Part 2.",
+      "durationSec": 4.5,
       "canvas": "deep",
       "accent": "gold",
       "sfx": "chime",
       "visual": {
         "headline": "Rules Without Rulers",
-        "subline": "Follow Plain Money — Part 2 is next",
-        "thesisTag": "PLAIN MONEY · PART 1"
+        "subline": "Follow Unprintable — Part 2 is next",
+        "thesisTag": "21M · OPEN RULES"
       }
     }
   ]

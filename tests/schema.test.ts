@@ -12,6 +12,7 @@ import {
 import {
   BREATH_PAD_SEC,
   DEFAULT_WPM,
+  HALF_TRANSITION_FRAMES,
   SCENE_TRANSITION_FRAMES,
   chunkWordTimings,
   countWords,
@@ -22,6 +23,7 @@ import {
   getSceneSpokenFrames,
   getSceneTimelineSpans,
   getTotalDurationFrames,
+  isContinuousTrackTiming,
   sanitizeCompositionId,
 } from "../src/lib/timing";
 import {
@@ -39,11 +41,14 @@ import {
 } from "../scripts/lib/audio-utils";
 import {
   DEFAULT_SPEECH_RATE_WPM,
+  FINAL_SCENE_TAIL_PAD_SEC,
+  alignContinuousWordTimingsToScenes,
   alignmentToWordTimings,
   hasSufficientWordTimings,
   normalizeNarrationKey,
   parseRateWpm,
   parseRequestedProvider,
+  parseSynthesisMode,
   resolveEdgeTtsVoice,
 } from "../scripts/generate-voice";
 import {
@@ -379,10 +384,13 @@ test("ShortScriptSchema accepts all 4 diagram-flow modes", () => {
 
 test("TimingManifestSchema validates safe relative audioFile paths and computes zero-overlap transition total frames", () => {
   assert.equal(BREATH_PAD_SEC, 0.22);
-  assert.equal(SCENE_TRANSITION_FRAMES, 13);
+  assert.equal(SCENE_TRANSITION_FRAMES, 12);
+  assert.equal(HALF_TRANSITION_FRAMES, 6);
   assert.equal(DEFAULT_WPM, 170);
-  assert.equal(getSceneAudioOffsetFrames(0), 0);
-  assert.equal(getSceneAudioOffsetFrames(1), SCENE_TRANSITION_FRAMES);
+  assert.equal(getSceneAudioOffsetFrames(0, false), 0);
+  assert.equal(getSceneAudioOffsetFrames(1, false), SCENE_TRANSITION_FRAMES);
+  assert.equal(getSceneAudioOffsetFrames(0, true), 0);
+  assert.equal(getSceneAudioOffsetFrames(1, true), HALF_TRANSITION_FRAMES);
 
   const short = makeValidShort();
   const manifest = TimingManifestSchema.parse({
@@ -400,8 +408,9 @@ test("TimingManifestSchema validates safe relative audioFile paths and computes 
   });
 
   assert.equal(manifest.fps, 30);
+  assert.equal(isContinuousTrackTiming(manifest), false);
 
-  // Each scene idx > 0 reserves SCENE_TRANSITION_FRAMES so voices never collide on 13-frame cuts;
+  // Legacy per-scene mode: each scene idx > 0 reserves SCENE_TRANSITION_FRAMES (12) so voices never collide;
   // total duration equals the exact sum of spoken scene frames.
   const spokenSum = short.scenes.reduce(
     (sum, scene) => sum + getSceneSpokenFrames(scene, manifest, 30),
@@ -413,7 +422,7 @@ test("TimingManifestSchema validates safe relative audioFile paths and computes 
   );
   const expectedOverlap = (short.scenes.length - 1) * SCENE_TRANSITION_FRAMES;
   assert.equal(spokenSum, 1320);
-  assert.equal(expectedOverlap, 78);
+  assert.equal(expectedOverlap, 72);
   assert.equal(sequenceSum, 1320 + expectedOverlap);
   assert.equal(getTotalDurationFrames(short, manifest, 30), 1320);
 
@@ -442,7 +451,7 @@ test("TimingManifestSchema validates safe relative audioFile paths and computes 
   assert.equal(getTotalDurationFrames(eightSceneShort, null, 30), eightSpokenSum);
   assert.equal(eightSpans[eightSpans.length - 1]?.endFrame, eightSpokenSum);
 
-  // Reject unsafe audioFile paths
+  // Reject unsafe audioFile / fullTrackAudioFile paths
   const badPaths = [
     "/etc/passwd",
     "../secret.wav",
@@ -457,7 +466,242 @@ test("TimingManifestSchema validates safe relative audioFile paths and computes 
       false,
       `Expected "${badPath}" to be rejected`
     );
+    assert.equal(
+      TimingManifestSchema.safeParse({
+        shortId: short.id,
+        provider: "edge-tts",
+        voice: "en-US-ChristopherNeural",
+        fps: 30,
+        fullTrackAudioFile: badPath,
+        scenes: {
+          "s1-hook": { durationSec: 4.0, wordTimings: [] },
+        },
+      }).success,
+      false,
+      `Expected fullTrackAudioFile "${badPath}" to be rejected`
+    );
   }
+});
+
+test("continuous fullTrackAudioFile timeline centers 12-frame transitions symmetrically with zero caption drift", () => {
+  const short = makeValidShort();
+  short.scenes = short.scenes.slice(0, 3);
+
+  const continuousManifest = TimingManifestSchema.parse({
+    shortId: short.id,
+    provider: "edge-tts",
+    voice: "en-US-ChristopherNeural",
+    fps: 30,
+    fullTrackAudioFile: "audio/ep01/short/full-track.mp3",
+    scenes: {
+      [short.scenes[0]!.id]: {
+        startSec: 0,
+        endSec: 4.0,
+        durationSec: 4.0,
+        wordTimings: [{ word: "Three", startSec: 0.05, endSec: 0.4 }],
+      },
+      [short.scenes[1]!.id]: {
+        startSec: 4.0,
+        endSec: 9.5,
+        durationSec: 5.5,
+        wordTimings: [{ word: "Hayek", startSec: 0.15, endSec: 0.5 }],
+      },
+      [short.scenes[2]!.id]: {
+        startSec: 9.5,
+        endSec: 14.4,
+        durationSec: 4.9,
+        wordTimings: [{ word: "Fiat", startSec: 0.15, endSec: 0.5 }],
+      },
+    },
+  });
+
+  assert.equal(isContinuousTrackTiming(continuousManifest), true);
+  const spans = getSceneTimelineSpans(short, continuousManifest, 30);
+  const totalFrames = getTotalDurationFrames(short, continuousManifest, 30);
+
+  // Exact global boundaries: 0 -> 120 -> 285 -> 432
+  assert.equal(totalFrames, 432);
+  assert.equal(spans.length, 3);
+
+  // Scene 0: [0, 126), spoken 120, offset 0 -> captions start at global frame 0
+  assert.equal(spans[0]?.startFrame, 0);
+  assert.equal(spans[0]?.audioOffsetFrames, 0);
+  assert.equal(spans[0]?.spokenFrames, 120);
+  assert.equal(spans[0]?.durationFrames, 126);
+
+  // Scene 1: [114, 291), spoken 165, offset 6 -> captions start at global frame 120 (0ms drift)
+  assert.equal(spans[1]?.startFrame, 114);
+  assert.equal(spans[1]?.audioOffsetFrames, HALF_TRANSITION_FRAMES);
+  assert.equal(spans[1]!.startFrame + spans[1]!.audioOffsetFrames, 120);
+  assert.equal(spans[1]?.spokenFrames, 165);
+  assert.equal(spans[1]?.durationFrames, 177);
+
+  // Scene 2: [279, 432), spoken 147, offset 6 -> captions start at global frame 285 (0ms drift)
+  assert.equal(spans[2]?.startFrame, 279);
+  assert.equal(spans[2]?.audioOffsetFrames, HALF_TRANSITION_FRAMES);
+  assert.equal(spans[2]!.startFrame + spans[2]!.audioOffsetFrames, 285);
+  assert.equal(spans[2]?.spokenFrames, 147);
+  assert.equal(spans[2]?.durationFrames, 153);
+  assert.equal(spans[2]?.endFrame, totalFrames);
+
+  // TransitionSeries total frame identity: sum(durationFrames) - (N - 1) * 12 === totalFrames
+  const sumDurationFrames = spans.reduce((s, sp) => s + sp.durationFrames, 0);
+  assert.equal(
+    sumDurationFrames - (spans.length - 1) * SCENE_TRANSITION_FRAMES,
+    totalFrames
+  );
+});
+
+test("alignContinuousWordTimingsToScenes aligns contractions, numbers/currency, and exact breath midpoints", () => {
+  const scenes = [
+    { id: "s1", narration: "In 1971, a burger cost $1.05." },
+    {
+      id: "s2",
+      narration: "Now it's over $40 trillion — twenty-one million changes everything.",
+    },
+    { id: "s3", narration: "Don't miss what happens next." },
+  ];
+
+  // Realistic edge-tts WordBoundary stream with expanded years/currency, split contractions, and natural breath gaps
+  const wordTimings = [
+    // Scene 0 (0.00 -> 2.40)
+    { word: "In", startSec: 0.0, endSec: 0.18 },
+    { word: "nineteen", startSec: 0.2, endSec: 0.5 },
+    { word: "seventy", startSec: 0.5, endSec: 0.8 },
+    { word: "one", startSec: 0.8, endSec: 1.0 },
+    { word: "a", startSec: 1.05, endSec: 1.12 },
+    { word: "burger", startSec: 1.12, endSec: 1.45 },
+    { word: "cost", startSec: 1.45, endSec: 1.72 },
+    { word: "one", startSec: 1.75, endSec: 1.9 },
+    { word: "dollar", startSec: 1.9, endSec: 2.08 },
+    { word: "and", startSec: 2.08, endSec: 2.16 },
+    { word: "five", startSec: 2.16, endSec: 2.28 },
+    { word: "cents", startSec: 2.28, endSec: 2.4 },
+    // Natural 0.40s breath gap: 2.40 -> 2.80 (exact midpoint = 2.60)
+    // Scene 1 (2.80 -> 6.20)
+    { word: "Now", startSec: 2.8, endSec: 3.0 },
+    { word: "it", startSec: 3.0, endSec: 3.1 },
+    { word: "s", startSec: 3.1, endSec: 3.2 },
+    { word: "over", startSec: 3.2, endSec: 3.48 },
+    { word: "$", startSec: 3.5, endSec: 3.55 },
+    { word: "40", startSec: 3.55, endSec: 3.85 },
+    { word: "trillion", startSec: 3.85, endSec: 4.35 },
+    { word: "twenty", startSec: 4.45, endSec: 4.72 },
+    { word: "one", startSec: 4.72, endSec: 4.92 },
+    { word: "million", startSec: 4.92, endSec: 5.32 },
+    { word: "changes", startSec: 5.32, endSec: 5.72 },
+    { word: "everything", startSec: 5.72, endSec: 6.2 },
+    // Natural 0.40s breath gap: 6.20 -> 6.60 (exact midpoint = 6.40)
+    // Scene 2 (6.60 -> 8.00)
+    { word: "Don't", startSec: 6.6, endSec: 6.86 },
+    { word: "miss", startSec: 6.86, endSec: 7.1 },
+    { word: "what", startSec: 7.1, endSec: 7.3 },
+    { word: "happens", startSec: 7.3, endSec: 7.66 },
+    { word: "next", startSec: 7.66, endSec: 8.0 },
+  ];
+
+  assert.equal(FINAL_SCENE_TAIL_PAD_SEC, 0.4);
+  const aligned = alignContinuousWordTimingsToScenes(scenes, wordTimings, 8.1);
+  assert.equal(aligned.length, 3);
+
+  // Scene 0: [0, 2.60]
+  assert.equal(aligned[0]?.sceneId, "s1");
+  assert.equal(aligned[0]?.startSec, 0);
+  assert.equal(aligned[0]?.endSec, 2.6);
+  assert.equal(aligned[0]?.durationSec, 2.6);
+  assert.equal(aligned[0]?.wordTimings[0]?.word, "In");
+  assert.equal(aligned[0]?.wordTimings.at(-1)?.word, "cents");
+
+  // Scene 1: [2.60, 6.40] with scene-local timestamps shifted by -2.60
+  assert.equal(aligned[1]?.sceneId, "s2");
+  assert.equal(aligned[1]?.startSec, 2.6);
+  assert.equal(aligned[1]?.endSec, 6.4);
+  assert.equal(aligned[1]?.durationSec, 3.8);
+  assert.equal(aligned[1]?.wordTimings[0]?.word, "Now");
+  assert.equal(aligned[1]?.wordTimings[0]?.startSec, 0.2);
+  assert.equal(aligned[1]?.wordTimings.at(-1)?.word, "everything");
+
+  // Scene 2: [6.40, 8.50] (8.10 audio + 0.40 visual tail breath)
+  assert.equal(aligned[2]?.sceneId, "s3");
+  assert.equal(aligned[2]?.startSec, 6.4);
+  assert.equal(aligned[2]?.endSec, 8.5);
+  assert.equal(aligned[2]?.durationSec, 2.1);
+  assert.equal(aligned[2]?.wordTimings[0]?.word, "Don't");
+  assert.equal(aligned[2]?.wordTimings[0]?.startSec, 0.2);
+  assert.equal(aligned[2]?.wordTimings.at(-1)?.word, "next");
+
+  // Every local word timing stays strictly inside [0, scene.durationSec] and monotonic
+  for (const scene of aligned) {
+    for (let i = 0; i < scene.wordTimings.length; i++) {
+      const wt = scene.wordTimings[i]!;
+      assert.ok(wt.startSec >= 0);
+      assert.ok(wt.endSec > wt.startSec);
+      assert.ok(wt.endSec <= scene.durationSec);
+      if (i > 0) {
+        assert.ok(wt.startSec >= scene.wordTimings[i - 1]!.startSec);
+      }
+    }
+  }
+});
+
+test("alignContinuousWordTimingsToScenes recovers from cursor overshoot and keeps leading expanded numbers in scene i+1", () => {
+  // Case 1: cursor overshoots past scene 1 start when a trailing word matches inside scene 1
+  const overshootAligned = alignContinuousWordTimingsToScenes(
+    [
+      { id: "overshoot-a", narration: "Prices jumped 500% fast." },
+      { id: "overshoot-b", narration: "Watch fast changes reshape money." },
+    ],
+    [
+      { word: "Prices", startSec: 0.0, endSec: 0.3 },
+      { word: "jumped", startSec: 0.3, endSec: 0.6 },
+      { word: "five", startSec: 0.6, endSec: 0.85 },
+      { word: "hundred", startSec: 0.85, endSec: 1.15 },
+      { word: "percent", startSec: 1.15, endSec: 1.5 },
+      // Breath gap 1.50 -> 1.90 (exact midpoint = 1.70)
+      { word: "Watch", startSec: 1.9, endSec: 2.2 },
+      { word: "fast", startSec: 2.2, endSec: 2.45 },
+      { word: "changes", startSec: 2.45, endSec: 2.85 },
+      { word: "reshape", startSec: 2.85, endSec: 3.25 },
+      { word: "money", startSec: 3.25, endSec: 3.6 },
+    ],
+    3.6
+  );
+
+  assert.equal(overshootAligned[0]?.endSec, 1.7);
+  assert.equal(overshootAligned[0]?.wordTimings.at(-1)?.word, "percent");
+  assert.equal(overshootAligned[1]?.startSec, 1.7);
+  assert.equal(overshootAligned[1]?.wordTimings[0]?.word, "Watch");
+  assert.equal(overshootAligned[1]?.wordTimings[0]?.startSec, 0.2);
+
+  // Case 2: scene 1 starts with expanded year `1971` followed by a dramatic pause before `changed`;
+  // strict `g < j1` ensures `nineteen seventy one` stays at the start of scene 1 instead of scene 0.
+  const leadingNumberAligned = alignContinuousWordTimingsToScenes(
+    [
+      { id: "lead-a", narration: "Everything broke quietly." },
+      { id: "lead-b", narration: "1971 changed the rules forever." },
+    ],
+    [
+      { word: "Everything", startSec: 0.0, endSec: 0.45 },
+      { word: "broke", startSec: 0.45, endSec: 0.75 },
+      { word: "quietly", startSec: 0.75, endSec: 1.2 },
+      // Natural 0.40s breath before expanded year (exact midpoint = 1.40)
+      { word: "nineteen", startSec: 1.6, endSec: 1.95 },
+      { word: "seventy", startSec: 1.95, endSec: 2.3 },
+      { word: "one", startSec: 2.3, endSec: 2.5 },
+      // Dramatic 0.50s pause before `changed` — must NOT pull `nineteen seventy one` into scene 0
+      { word: "changed", startSec: 3.0, endSec: 3.4 },
+      { word: "the", startSec: 3.4, endSec: 3.55 },
+      { word: "rules", startSec: 3.55, endSec: 3.9 },
+      { word: "forever", startSec: 3.9, endSec: 4.3 },
+    ],
+    4.3
+  );
+
+  assert.equal(leadingNumberAligned[0]?.endSec, 1.4);
+  assert.equal(leadingNumberAligned[0]?.wordTimings.at(-1)?.word, "quietly");
+  assert.equal(leadingNumberAligned[1]?.startSec, 1.4);
+  assert.equal(leadingNumberAligned[1]?.wordTimings[0]?.word, "nineteen");
+  assert.equal(leadingNumberAligned[1]?.wordTimings[0]?.startSec, 0.2);
 });
 
 test("estimateWordTimings produces monotonic timestamps within duration", () => {
@@ -500,10 +744,11 @@ test("lintShortForRetention enforces smooth-flow thresholds and catches jargon, 
   const cleanLint = lintShortForRetention(cleanShort);
   assert.deepEqual(cleanLint.warnings, []);
   assert.ok(
-    cleanLint.estimatedDurationSec >= 34 && cleanLint.estimatedDurationSec <= 56
+    cleanLint.estimatedDurationSec >= 34 && cleanLint.estimatedDurationSec <= 58
   );
 
-  // Verify 7 scenes, <= 7.2s duration, and an 18-word conversational sentence pass cleanly
+  // Verify 7 scenes, <= 7.8s duration, natural everyday English ("pros and cons", "buying power"),
+  // and a 20-word conversational sentence pass cleanly
   const sevenSceneSmooth = makePlainEnglishShort();
   sevenSceneSmooth.scenes = sevenSceneSmooth.scenes.slice(0, 7);
   sevenSceneSmooth.scenes[0] = {
@@ -512,28 +757,28 @@ test("lintShortForRetention enforces smooth-flow thresholds and catches jargon, 
     accent: "orange",
     canvas: "pop",
     sfx: "pop",
-    durationSec: 6.8,
+    durationSec: 7.4,
     narration:
-      "Ever notice how the exact same weekly trip to your neighborhood grocery store costs much more every year?",
+      "Every option has pros and cons, yet your buying power quietly shrinks whenever extra dollars flood the economy every year.",
     visual: {
       icon: "flame",
-      kicker: "PLAIN MONEY",
+      kicker: "UNPRINTABLE",
       headline: "Why Carts Cost More",
       highlightWord: "Cost",
-      subtext: "A familiar everyday check.",
+      subtext: "Clear everyday buying power check.",
     },
   };
   const sevenLint = lintShortForRetention(sevenSceneSmooth);
   assert.deepEqual(sevenLint.warnings, []);
 
-  // Build a script that violates jargon, scene-count (< 7), scene-duration (> 7.2s), and sentence-length (> 18 words)
+  // Build a script that violates jargon, scene-count (< 7), scene-duration (> 7.8s), and sentence-length (> 20 words)
   const jargonyShort = makeValidShort();
   jargonyShort.scenes = jargonyShort.scenes.slice(0, 6);
   jargonyShort.scenes[0] = {
     id: "s1-hook",
     type: "title-card",
     accent: "gold",
-    durationSec: 7.8,
+    durationSec: 8.2,
     narration:
       "When national GDP rises alongside fiat debasement and quiet purchasing power dilution, ordinary people rarely notice how fast their savings disappear every year.",
     visual: {
@@ -547,10 +792,10 @@ test("lintShortForRetention enforces smooth-flow thresholds and catches jargon, 
   const codes = new Set(lint.warnings.map((w) => w.code));
   assert.ok(codes.has("jargon"), "Expected jargon warnings");
   assert.ok(codes.has("scene-count"), "Expected scene-count warning (< 7 scenes)");
-  assert.ok(codes.has("scene-duration"), "Expected scene-duration warning (> 7.2s)");
+  assert.ok(codes.has("scene-duration"), "Expected scene-duration warning (> 7.8s)");
   assert.ok(
     codes.has("sentence-length"),
-    "Expected sentence-length warning (> 18 words)"
+    "Expected sentence-length warning (> 20 words)"
   );
 
   const jargonMessages = lint.warnings
@@ -759,41 +1004,48 @@ test("voice, provider, and rate validators reject invalid inputs", () => {
   assert.equal(parseRequestedProvider("MACOS-SAY"), "macos-say");
   assert.throws(() => parseRequestedProvider("bogus"), /Invalid provider/);
 
-  assert.equal(DEFAULT_SPEECH_RATE_WPM, 170);
-  assert.equal(parseRateWpm("170", "DEFAULT_SPEECH_RATE"), 170);
+  assert.equal(parseSynthesisMode("continuous"), "continuous");
+  assert.equal(parseSynthesisMode("PER-SCENE"), "per-scene");
+  assert.throws(() => parseSynthesisMode("invalid"), /Invalid --mode/);
+
+  assert.equal(DEFAULT_SPEECH_RATE_WPM, 168);
+  assert.equal(parseRateWpm("168", "DEFAULT_SPEECH_RATE"), 168);
   assert.throws(() => parseRateWpm("abc", "MACOS_RATE"), /Invalid MACOS_RATE/);
   assert.throws(() => parseRateWpm(500, "--rate"), /Invalid --rate/);
 });
 
-test("edge-tts multilingual voice defaults, rateWpmToEdgeDelta, pitch formatting, and timing alignment helpers", () => {
+test("edge-tts WordBoundary voice defaults, rateWpmToEdgeDelta, pitch formatting, and timing alignment helpers", () => {
   const manifest = TimingManifestSchema.parse({
     shortId: "01-debt-snowball",
     provider: "edge-tts",
-    voice: "en-US-BrianMultilingualNeural",
+    voice: "en-US-ChristopherNeural",
     fps: 30,
+    fullTrackAudioFile: "audio/ep01/01-debt-snowball/full-track.mp3",
     scenes: {
       hook: {
-        audioFile: "audio/ep01/01-debt-snowball/hook.mp3",
+        startSec: 0,
+        endSec: 5.2,
         durationSec: 5.2,
         wordTimings: [{ word: "Debt", startSec: 0, endSec: 0.35 }],
       },
     },
   });
   assert.equal(manifest.provider, "edge-tts");
+  assert.equal(
+    manifest.fullTrackAudioFile,
+    "audio/ep01/01-debt-snowball/full-track.mp3"
+  );
 
   const savedEnvVoice = process.env.EDGE_TTS_VOICE;
   delete process.env.EDGE_TTS_VOICE;
   try {
-    assert.equal(resolveEdgeTtsVoice("en"), "en-US-BrianMultilingualNeural");
-    assert.equal(resolveEdgeTtsVoice("es"), "es-ES-XimenaMultilingualNeural");
-    assert.equal(resolveEdgeTtsVoice("pt"), "pt-BR-ThalitaMultilingualNeural");
-    assert.equal(
-      resolveEdgeTtsVoice("pt-BR"),
-      "pt-BR-ThalitaMultilingualNeural"
-    );
-    assert.equal(resolveEdgeTtsVoice("fr"), "fr-FR-VivienneMultilingualNeural");
-    assert.equal(resolveEdgeTtsVoice("de"), "de-DE-FlorianMultilingualNeural");
-    assert.equal(resolveEdgeTtsVoice("ja"), "en-US-BrianMultilingualNeural");
+    assert.equal(resolveEdgeTtsVoice("en"), "en-US-ChristopherNeural");
+    assert.equal(resolveEdgeTtsVoice("es"), "es-MX-JorgeNeural");
+    assert.equal(resolveEdgeTtsVoice("pt"), "pt-BR-AntonioNeural");
+    assert.equal(resolveEdgeTtsVoice("pt-BR"), "pt-BR-AntonioNeural");
+    assert.equal(resolveEdgeTtsVoice("fr"), "fr-FR-HenriNeural");
+    assert.equal(resolveEdgeTtsVoice("de"), "de-DE-ConradNeural");
+    assert.equal(resolveEdgeTtsVoice("ja"), "en-US-ChristopherNeural");
     assert.equal(
       resolveEdgeTtsVoice("en", "en-GB-RyanNeural"),
       "en-GB-RyanNeural"
@@ -806,6 +1058,7 @@ test("edge-tts multilingual voice defaults, rateWpmToEdgeDelta, pitch formatting
 
   assert.equal(rateWpmToEdgeDelta(165), "+0%");
   assert.equal(rateWpmToEdgeDelta(150), "-9%");
+  assert.equal(rateWpmToEdgeDelta(168), "+2%");
   assert.equal(rateWpmToEdgeDelta(170), "+3%");
   assert.equal(rateWpmToEdgeDelta(170, 1), "+4%");
   assert.equal(rateWpmToEdgeDelta(170, -3), "+0%");

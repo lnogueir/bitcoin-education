@@ -272,6 +272,8 @@ export const SafeRelativeAudioPathSchema = z
 
 export const SceneTimingSchema = z.object({
   audioFile: SafeRelativeAudioPathSchema.optional(),
+  startSec: z.number().nonnegative().optional(),
+  endSec: z.number().positive().optional(),
   durationSec: z.number().positive(),
   wordTimings: z.array(WordTimingSchema),
 });
@@ -281,6 +283,7 @@ export const TimingManifestSchema = z.object({
   provider: TimingProviderSchema,
   voice: z.string().min(1),
   fps: z.number().int().positive().default(30),
+  fullTrackAudioFile: SafeRelativeAudioPathSchema.optional(),
   scenes: z.record(z.string(), SceneTimingSchema),
 });
 

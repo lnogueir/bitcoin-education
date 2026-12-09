@@ -1,26 +1,26 @@
 import type { ShortScript } from "../schema/episode";
 
 /**
- * Built-in fallback demo short showcasing PLAIN MONEY's v3 Smooth Flow pacing,
+ * Built-in fallback demo short showcasing UNPRINTABLE's v4 studio motion graphics,
  * Modern Press Pop canvases, and the official tilted Bitcoin (₿) SVG emblem.
  */
 export const DEMO_SHORT: ShortScript = {
-  id: "demo-plain-money-rules",
+  id: "demo-unprintable-rules",
   episode: "ep00-preview",
   locale: "en",
-  series: "PLAIN MONEY",
+  series: "UNPRINTABLE",
   title: "Why Your Groceries Cost Double",
   hook: "Your paycheck didn't shrink. The ruler did.",
   bridge: "everyday-economics",
   cta: {
     headline: "See How Open Rules Work",
-    subline: "Follow PLAIN MONEY for Part 2.",
+    subline: "Follow UNPRINTABLE for Part 2.",
   },
   social: {
-    youtubeTitle: "Why Your Groceries Cost Double | PLAIN MONEY",
+    youtubeTitle: "Why Your Groceries Cost Double | UNPRINTABLE",
     description:
       "When the money supply grows faster than real goods, everyday prices quietly climb. Here is how fixed-rule money like Bitcoin changes the math.",
-    hashtags: ["#PlainMoney", "#Bitcoin", "#Inflation", "#Economics"],
+    hashtags: ["#Unprintable", "#Bitcoin", "#Inflation", "#Economics"],
   },
   scenes: [
     {
@@ -33,7 +33,7 @@ export const DEMO_SHORT: ShortScript = {
       narration:
         "Ever notice groceries doubled even though the food on the shelf stayed the exact same?",
       visual: {
-        kicker: "PLAIN MONEY",
+        kicker: "UNPRINTABLE",
         headline: "Why Groceries Cost Double",
         subtitle: "Your paycheck didn't shrink. The ruler did.",
       },
@@ -77,20 +77,19 @@ export const DEMO_SHORT: ShortScript = {
       accent: "orange",
       canvas: "light",
       sfx: "tick",
-      durationSec: 5.0,
+      durationSec: 5.2,
       narration:
-        "When extra units keep pouring into an open pool, every single dollar you saved buys a little bit less.",
+        "Imagine one hundred rare water bottles worth a fortune. Now flood the desert with one hundred billion bottles — suddenly each bottle is worth pennies.",
       visual: {
-        heading: "GROWING POOL VS. FIXED POOL",
+        heading: "SCARCITY VS. FLOOD",
         mode: "scarcity-bottles",
         nodes: [
-          "Expanding Pool",
-          "Fixed Pool",
-          "Each dollar buys less",
-          "Each coin holds weight",
-          "FIXED",
+          "100 Rare Bottles",
+          "100 Billion Bottles",
+          "$$$ · HIGH VALUE",
+          "¢ · WORTH PENNIES",
         ],
-        caption: "When supply keeps growing, each dollar buys less.",
+        caption: "When supply floods, each unit loses weight.",
       },
     },
     {
@@ -168,8 +167,8 @@ export const DEMO_SHORT: ShortScript = {
         "Next up: how an open ledger enforces a fixed cap without a single bank in charge.",
       visual: {
         headline: "How Can Money Have No Boss?",
-        subline: "Follow PLAIN MONEY for Part 2.",
-        thesisTag: "PLAIN MONEY",
+        subline: "Follow UNPRINTABLE for Part 2.",
+        thesisTag: "UNPRINTABLE",
       },
     },
   ],

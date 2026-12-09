@@ -46,6 +46,7 @@ async def synthesize(
         os.makedirs(words_parent, exist_ok=True)
 
     words: list[dict[str, Any]] = []
+    sentence_boundaries = 0
     audio_bytes_written = 0
 
     with open(out_audio, "wb") as audio_file:
@@ -73,9 +74,18 @@ async def synthesize(
                         "endSec": end_sec,
                     }
                 )
+            elif chunk_type == "SentenceBoundary":
+                sentence_boundaries += 1
 
     if audio_bytes_written == 0:
         raise RuntimeError(f"edge-tts produced empty audio for voice '{voice}'")
+
+    if len(words) == 0:
+        print(
+            f"edge_tts_synth note: voice '{voice}' emitted 0 WordBoundary events "
+            f"({sentence_boundaries} SentenceBoundary); falling back cleanly.",
+            file=sys.stderr,
+        )
 
     with open(out_words_json, "w", encoding="utf-8") as words_file:
         json.dump(words, words_file, ensure_ascii=False)

@@ -96,6 +96,16 @@ function resolveBrowserConfig(
 
 function hasAllReferencedAudio(target: DiscoveredShort): boolean {
   if (!target.timing) return false;
+  if (target.timing.fullTrackAudioFile) {
+    const absFull = assertPathInside(
+      PUBLIC_DIR,
+      path.join(PUBLIC_DIR, target.timing.fullTrackAudioFile)
+    );
+    if (!fs.existsSync(absFull)) return false;
+    return target.short.scenes.every(
+      (scene) => target.timing?.scenes[scene.id] !== undefined
+    );
+  }
   for (const scene of target.short.scenes) {
     const timingScene = target.timing.scenes[scene.id];
     if (!timingScene) return false;
@@ -111,11 +121,11 @@ function hasAllReferencedAudio(target: DiscoveredShort): boolean {
 }
 
 /**
- * Validates every `audioFile` path stays strictly inside `PUBLIC_DIR`.
+ * Validates every referenced audio path (`fullTrackAudioFile` and per-scene `audioFile`)
+ * stays strictly inside `PUBLIC_DIR`.
  * If any referenced audio files are missing on disk (e.g., timing manifest exists
  * without generated audio and `--with-voice` was omitted), logs a clear warning
- * and strips the missing `audioFile` references so Remotion renders cleanly
- * instead of crashing on a missing static asset.
+ * and strips the missing references so Remotion renders cleanly instead of crashing.
  */
 function sanitizeTimingForRender(
   target: DiscoveredShort
@@ -123,6 +133,19 @@ function sanitizeTimingForRender(
   if (!target.timing) return null;
 
   const missingFiles: string[] = [];
+  let sanitizedFullTrack: string | undefined = target.timing.fullTrackAudioFile;
+
+  if (sanitizedFullTrack) {
+    const absFull = assertPathInside(
+      PUBLIC_DIR,
+      path.join(PUBLIC_DIR, sanitizedFullTrack)
+    );
+    if (!fs.existsSync(absFull)) {
+      missingFiles.push(sanitizedFullTrack);
+      sanitizedFullTrack = undefined;
+    }
+  }
+
   const sanitizedScenes: TimingManifest["scenes"] = {};
 
   for (const [sceneId, sceneTiming] of Object.entries(target.timing.scenes)) {
@@ -150,12 +173,14 @@ function sanitizeTimingForRender(
       `  ⚠ Warning: ${missingFiles.length} audio file(s) referenced in ${path.relative(PROJECT_ROOT, target.timingPath)} are missing on disk.`
     );
     console.warn(
-      `    Rendering silently for missing scenes. Run with --with-voice (or \`npm run voice -- --short ${target.short.id}\`) to generate audio.`
+      `    Rendering silently for missing audio. Run with --with-voice (or \`npm run voice -- --short ${target.short.id}\`) to generate audio.`
     );
   }
 
+  const { fullTrackAudioFile: _prevFull, ...restManifest } = target.timing;
   return {
-    ...target.timing,
+    ...restManifest,
+    ...(sanitizedFullTrack ? { fullTrackAudioFile: sanitizedFullTrack } : {}),
     scenes: sanitizedScenes,
   };
 }
