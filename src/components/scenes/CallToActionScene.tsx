@@ -64,44 +64,35 @@ export const CallToActionScene: React.FC<Props> = ({
         gap: layout.isPortrait ? 26 : 20,
       }}
     >
-      {/* Prominent Animated Bitcoin Coin Emblem */}
+      {/* Prominent Animated Bitcoin Coin Emblem (pure luminous radial halo — zero black circle blob!) */}
       <div
         style={{
           position: "relative",
           opacity: logoSpring,
           transform: `translateY(${logoFloat}px) scale(${logoSpring})`,
-          width: layout.isPortrait ? 136 : 114,
-          height: layout.isPortrait ? 136 : 114,
+          width: layout.isPortrait ? 148 : 124,
+          height: layout.isPortrait ? 148 : 124,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
         }}
       >
         <div
-          style={
-            canvasTheme.mood === "pop"
-              ? {
-                  position: "absolute",
-                  inset: 4,
-                  borderRadius: 999,
-                  backgroundColor: "#111318",
-                  border: "4px solid #FAF6EE",
-                  boxShadow: "0 14px 36px rgba(17, 19, 24, 0.35)",
-                }
-              : {
-                  position: "absolute",
-                  inset: 0,
-                  borderRadius: 999,
-                  backgroundColor: "rgba(247, 147, 26, 0.16)",
-                  border: "2.5px solid rgba(247, 147, 26, 0.48)",
-                  transform: `scale(${haloScale})`,
-                }
-          }
+          style={{
+            position: "absolute",
+            inset: -10,
+            borderRadius: 999,
+            background:
+              canvasTheme.mood === "pop"
+                ? "radial-gradient(circle, rgba(250, 246, 238, 0.42) 0%, rgba(250, 246, 238, 0.12) 48%, transparent 72%)"
+                : "radial-gradient(circle, rgba(247, 147, 26, 0.36) 0%, rgba(247, 147, 26, 0.12) 48%, transparent 72%)",
+            transform: `scale(${haloScale})`,
+          }}
         />
         <BitcoinLogo
-          size={layout.isPortrait ? 104 : 88}
-          variant="coin"
-          glow={canvasTheme.mood !== "pop"}
+          size={layout.isPortrait ? 108 : 92}
+          variant={canvasTheme.mood === "pop" ? "light" : "coin"}
+          glow
         />
       </div>
 

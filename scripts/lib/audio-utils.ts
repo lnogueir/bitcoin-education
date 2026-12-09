@@ -22,8 +22,15 @@ export interface EdgeTtsSynthesisOptions {
   extraRatePct?: number;
 }
 
+export interface SentenceTiming {
+  text: string;
+  startSec: number;
+  endSec: number;
+}
+
 export interface EdgeTtsSynthesisResult {
   wordTimings?: WordTiming[];
+  sentenceTimings?: SentenceTiming[];
 }
 
 export interface MasterVocalResult {
@@ -162,7 +169,7 @@ export function synthesizeMacOsWav(params: {
 /**
  * Converts a target speaking rate (WPM) relative to 165 WPM into the signed
  * percentage format expected by `edge-tts --rate`, clamped to `-30%..+40%`.
- * At the default conversational Shorts rate of 168 WPM this yields `+2%`.
+ * At the default lively documentary Shorts rate of 176 WPM this yields `+7%`.
  */
 export function rateWpmToEdgeDelta(
   rateWpm: number,
@@ -328,9 +335,113 @@ function sanitizeWordTimings(raw: unknown): WordTiming[] {
   return valid;
 }
 
+function sanitizeSentenceTimings(raw: unknown): SentenceTiming[] {
+  if (!Array.isArray(raw)) return [];
+  const valid: SentenceTiming[] = [];
+  let prevStart = 0;
+
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue;
+    const rec = item as Record<string, unknown>;
+    const text = typeof rec.text === "string" ? rec.text.trim() : "";
+    const startRaw = typeof rec.startSec === "number" ? rec.startSec : NaN;
+    const endRaw = typeof rec.endSec === "number" ? rec.endSec : NaN;
+    if (!text || !Number.isFinite(startRaw) || !Number.isFinite(endRaw)) {
+      continue;
+    }
+    const startSec = Number(Math.max(prevStart, startRaw).toFixed(3));
+    const endSec = Number(Math.max(startSec + 0.05, endRaw).toFixed(3));
+    valid.push({ text, startSec, endSec });
+    prevStart = startSec;
+  }
+
+  return valid;
+}
+
+function estimateTokenWeight(word: string): number {
+  const cleanLen = word.replace(/[^a-zA-Z0-9\u00C0-\u024F]/g, "").length;
+  let weight = Math.max(2, cleanLen) + 1.2;
+  if (/[.!?]["'”’]?$/.test(word)) {
+    weight += 3.5;
+  } else if (/[,;:—–-]["'”’]?$/.test(word)) {
+    weight += 1.8;
+  }
+  return weight;
+}
+
+export function deriveWordTimingsFromSentences(
+  sentences: ReadonlyArray<SentenceTiming>
+): WordTiming[] {
+  const words: WordTiming[] = [];
+  let prevStart = 0;
+
+  for (const sent of sentences) {
+    const tokens = sent.text
+      .trim()
+      .split(/\s+/)
+      .filter((t) => t.length > 0);
+    if (tokens.length === 0) continue;
+
+    const spanSec = Math.max(0.05 * tokens.length, sent.endSec - sent.startSec);
+    const weights = tokens.map(estimateTokenWeight);
+    const totalWeight = weights.reduce((sum, w) => sum + w, 0) || tokens.length;
+
+    let cursor = Math.max(prevStart, sent.startSec);
+    for (let i = 0; i < tokens.length; i++) {
+      const tok = tokens[i]!;
+      const dur = ((weights[i] ?? 1) / totalWeight) * spanSec;
+      const startSec = Number(Math.max(prevStart, cursor).toFixed(3));
+      const endSec = Number(
+        Math.min(
+          Math.max(sent.endSec, startSec + 0.015),
+          Math.max(startSec + 0.015, cursor + dur)
+        ).toFixed(3)
+      );
+      words.push({ word: tok, startSec, endSec });
+      cursor += dur;
+      prevStart = startSec;
+    }
+  }
+
+  return words;
+}
+
+function formatExecErrorDetails(err: unknown): string {
+  if (!err || typeof err !== "object") {
+    return String(err);
+  }
+  const rec = err as {
+    message?: unknown;
+    stderr?: unknown;
+    stdout?: unknown;
+    status?: unknown;
+  };
+  const stderrText = Buffer.isBuffer(rec.stderr)
+    ? rec.stderr.toString("utf-8").trim()
+    : typeof rec.stderr === "string"
+      ? rec.stderr.trim()
+      : "";
+  const stdoutText = Buffer.isBuffer(rec.stdout)
+    ? rec.stdout.toString("utf-8").trim()
+    : typeof rec.stdout === "string"
+      ? rec.stdout.trim()
+      : "";
+  const baseMsg =
+    typeof rec.message === "string"
+      ? (rec.message.split("\n")[0] ?? rec.message)
+      : String(err);
+  const detail = stderrText || stdoutText;
+  if (detail) {
+    const clipped = detail.length > 800 ? detail.slice(-800) : detail;
+    return `${baseMsg}\n    stderr: ${clipped.replace(/\r?\n/g, "\n    ")}`;
+  }
+  return baseMsg;
+}
+
 /**
  * Synthesizes expressive neural speech to an MP3 file via `edge_tts_synth.py`
- * (capturing real WordBoundary timestamps) with automatic fallback to `edge-tts` CLI.
+ * (capturing real WordBoundary & SentenceBoundary timestamps) with automatic
+ * fallback to `edge-tts` CLI.
  * Always passes narration through a temporary UTF-8 text file and equals-joined
  * `--voice=` / `--rate=` / `--pitch=` flags so negative values are never parsed as options.
  */
@@ -338,7 +449,7 @@ export function synthesizeEdgeTts(
   text: string,
   outMp3Path: string,
   voice: string,
-  rateWpm = 168,
+  rateWpm = 176,
   options: EdgeTtsSynthesisOptions = {}
 ): EdgeTtsSynthesisResult {
   const safeVoice = assertValidVoiceName(voice);
@@ -378,20 +489,32 @@ export function synthesizeEdgeTts(
             const parsed: unknown = JSON.parse(
               fs.readFileSync(tmpWordsPath, "utf-8")
             );
-            const wordTimings = sanitizeWordTimings(parsed);
-            if (wordTimings.length > 0) {
-              return { wordTimings };
+            let wordTimings: WordTiming[] = [];
+            let sentenceTimings: SentenceTiming[] = [];
+
+            if (Array.isArray(parsed)) {
+              wordTimings = sanitizeWordTimings(parsed);
+            } else if (parsed && typeof parsed === "object") {
+              const obj = parsed as Record<string, unknown>;
+              wordTimings = sanitizeWordTimings(obj.words);
+              sentenceTimings = sanitizeSentenceTimings(obj.sentences);
+              if (wordTimings.length === 0 && sentenceTimings.length > 0) {
+                wordTimings = deriveWordTimingsFromSentences(sentenceTimings);
+              }
             }
+
+            return {
+              ...(wordTimings.length > 0 ? { wordTimings } : {}),
+              ...(sentenceTimings.length > 0 ? { sentenceTimings } : {}),
+            };
           } catch {
             // Fall back cleanly to proportional estimates in caller
           }
         }
         return {};
       } catch (err) {
-        const reason =
-          err instanceof Error ? (err.message.split("\n")[0] ?? err.message) : String(err);
         console.warn(
-          `  ⚠ edge_tts_synth.py helper failed (${reason}); falling back to edge-tts CLI.`
+          `  ⚠ edge_tts_synth.py helper failed (${formatExecErrorDetails(err)}); falling back to edge-tts CLI.`
         );
       }
     }
@@ -607,10 +730,8 @@ export function masterVocalAudioWithFfmpeg(
       wordTimings: shiftedTimings,
     };
   } catch (err) {
-    const reason =
-      err instanceof Error ? (err.message.split("\n")[0] ?? err.message) : String(err);
     console.warn(
-      `  ⚠ ffmpeg vocal mastering skipped for ${path.basename(inputPath)}: ${reason}`
+      `  ⚠ ffmpeg vocal mastering skipped for ${path.basename(inputPath)}: ${formatExecErrorDetails(err)}`
     );
     if (fs.existsSync(tmpOutPath)) {
       fs.unlinkSync(tmpOutPath);

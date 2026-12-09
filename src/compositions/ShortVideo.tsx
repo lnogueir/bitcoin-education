@@ -2,15 +2,13 @@ import React, { useMemo } from "react";
 import {
   AbsoluteFill,
   Audio,
+  Easing,
   Sequence,
   interpolate,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { TransitionSeries, springTiming } from "@remotion/transitions";
-import { fade } from "@remotion/transitions/fade";
-import { slide } from "@remotion/transitions/slide";
 import type {
   Scene,
   ShortScript,
@@ -18,14 +16,15 @@ import type {
   WordTiming,
 } from "../schema/episode";
 import {
-  HALF_TRANSITION_FRAMES,
-  SCENE_TRANSITION_FRAMES,
   getSceneTimelineSpans,
   getTotalDurationFrames,
   isContinuousTrackTiming,
 } from "../lib/timing";
 import { resolveCanvasTheme, type CanvasTheme } from "../lib/theme";
-import { EditorialBackdrop } from "../components/EditorialBackdrop";
+import {
+  EditorialBackdrop,
+  type BackdropBeatKeyframe,
+} from "../components/EditorialBackdrop";
 import { TopChrome } from "../components/TopChrome";
 import { KineticCaptions } from "../components/KineticCaptions";
 import { SceneRenderer } from "../components/scenes/SceneRenderer";
@@ -43,34 +42,34 @@ export interface ShortVideoProps {
   audioFx?: AudioFxConfig;
 }
 
-type ResolvedSfxFile = "pop" | "whoosh" | "tick" | "chime" | null;
-
-function resolveSceneSfxCue(scene: Scene): ResolvedSfxFile {
-  const cue = scene.sfx ?? "auto";
-  if (cue === "none") return null;
-  if (cue !== "auto") return cue;
-
-  switch (scene.type) {
-    case "punch-beat":
-    case "title-card":
-    case "split-compare":
-      return "pop";
-    case "stat-reveal":
-    case "timeline":
-    case "diagram-flow":
-      return "tick";
-    case "quote-moment":
-    case "call-to-action":
-      return "chime";
+/**
+ * Sparse, tasteful accent SFX: ONLY fires on explicit `"pop"` / `"chime"` cues
+ * (plus gentle closing chime on CTA) — never on every cut, zero repetitive whooshes.
+ */
+function resolveSparseAccentSfx(
+  scene: Scene
+): { file: "pop" | "chime"; volume: number } | null {
+  if (scene.sfx === "none" || scene.sfx === "whoosh" || scene.sfx === "tick") {
+    return null;
   }
+  if (scene.sfx === "pop") {
+    return { file: "pop", volume: 0.13 };
+  }
+  if (scene.sfx === "chime") {
+    return { file: "chime", volume: 0.15 };
+  }
+  if (scene.type === "call-to-action") {
+    return { file: "chime", volume: 0.15 };
+  }
+  return null;
 }
 
-const SceneStageSlide: React.FC<{
+const BeatStageOverlay: React.FC<{
   scene: Scene;
   sceneIndex: number;
   durationFrames: number;
-  spokenFrames: number;
-  audioOffsetFrames: number;
+  isFirst: boolean;
+  isLast: boolean;
   canvasTheme: CanvasTheme;
   wordTimings: WordTiming[];
   perSceneAudioFile?: string;
@@ -78,19 +77,55 @@ const SceneStageSlide: React.FC<{
   scene,
   sceneIndex,
   durationFrames,
-  spokenFrames,
-  audioOffsetFrames,
+  isFirst,
+  isLast,
   canvasTheme,
   wordTimings,
   perSceneAudioFile,
 }) => {
   const frame = useCurrentFrame();
 
-  // Silky editorial camera push-in (1.0 -> 1.03) with no jumpy entry jolt
+  // Smooth element cross-dissolve + gentle vertical glide (zero full-screen slide wipes!)
+  const enterOpacity = isFirst
+    ? 1
+    : interpolate(frame, [0, 12], [0, 1], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+        easing: Easing.out(Easing.cubic),
+      });
+  const enterY = isFirst
+    ? 0
+    : interpolate(frame, [0, 12], [26, 0], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+        easing: Easing.out(Easing.cubic),
+      });
+
+  const exitStart = Math.max(12, durationFrames - 10);
+  const skipExit = isLast || durationFrames <= 12;
+  const exitOpacity = skipExit
+    ? 1
+    : interpolate(frame, [exitStart, durationFrames], [1, 0], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+        easing: Easing.in(Easing.cubic),
+      });
+  const exitY = skipExit
+    ? 0
+    : interpolate(frame, [exitStart, durationFrames], [0, -20], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+        easing: Easing.in(Easing.cubic),
+      });
+
+  const stageOpacity = Math.min(enterOpacity, exitOpacity);
+  const stageTranslateY = enterY + exitY;
+
+  // Silky living editorial push-in across the beat
   const pushScale = interpolate(
     frame,
     [0, Math.max(1, durationFrames)],
-    [1.0, 1.03],
+    [1.0, 1.028],
     {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
@@ -99,27 +134,16 @@ const SceneStageSlide: React.FC<{
 
   return (
     <AbsoluteFill>
-      <EditorialBackdrop
-        canvasTheme={canvasTheme}
-        accent={scene.accent}
-        sceneIndex={sceneIndex}
-      />
-
       {/* Legacy per-scene voiceover (skipped automatically in continuous single-track mode) */}
       {perSceneAudioFile && (
-        <Sequence
-          from={audioOffsetFrames}
-          durationInFrames={spokenFrames}
-          name={`voice-${scene.id}`}
-        >
-          <Audio src={staticFile(perSceneAudioFile)} volume={1.0} />
-        </Sequence>
+        <Audio src={staticFile(perSceneAudioFile)} volume={1.0} />
       )}
 
-      {/* Smooth living camera stage wrapper */}
+      {/* Visual beat gliding smoothly over the single continuous canvas */}
       <AbsoluteFill
         style={{
-          transform: `scale(${pushScale})`,
+          opacity: stageOpacity,
+          transform: `translateY(${stageTranslateY}px) scale(${pushScale})`,
           transformOrigin: "50% 45%",
         }}
       >
@@ -131,14 +155,12 @@ const SceneStageSlide: React.FC<{
         />
       </AbsoluteFill>
 
-      {/* Frameless pop captions frame-locked to exact spoken start */}
-      <Sequence
-        from={audioOffsetFrames}
-        durationInFrames={spokenFrames}
-        name={`captions-${scene.id}`}
-      >
-        <KineticCaptions wordTimings={wordTimings} canvasTheme={canvasTheme} />
-      </Sequence>
+      {/* Smoothly anchored frameless pop captions */}
+      <KineticCaptions
+        wordTimings={wordTimings}
+        canvasTheme={canvasTheme}
+        durationFrames={isLast ? undefined : durationFrames}
+      />
     </AbsoluteFill>
   );
 };
@@ -170,35 +192,32 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
     [short, timing, fps]
   );
 
-  const themes = useMemo(
+  const backdropBeats: BackdropBeatKeyframe[] = useMemo(
     () =>
-      spans.map((span) =>
-        resolveCanvasTheme(span.scene.canvas, span.scene.accent, span.index)
-      ),
+      spans.map((span) => ({
+        startFrame: span.startFrame,
+        endFrame: span.endFrame,
+        theme: resolveCanvasTheme(
+          span.scene.canvas,
+          span.scene.accent,
+          span.index
+        ),
+      })),
     [spans]
   );
 
-  // Active scene theme for TopChrome switches cleanly at the 50% transition midpoint
   let activeIdx = 0;
   for (let i = 0; i < spans.length; i++) {
     const s = spans[i];
-    if (s && frame >= s.startFrame + (i > 0 ? HALF_TRANSITION_FRAMES : 0)) {
+    if (s && frame >= s.startFrame) {
       activeIdx = i;
     }
   }
   const activeTheme =
-    themes[Math.max(0, activeIdx)] ?? resolveCanvasTheme("light", "orange", 0);
+    backdropBeats[Math.max(0, activeIdx)]?.theme ??
+    resolveCanvasTheme("light", "orange", 0);
 
-  const transitionTiming = useMemo(
-    () =>
-      springTiming({
-        config: { damping: 200 },
-        durationInFrames: SCENE_TRANSITION_FRAMES,
-      }),
-    []
-  );
-
-  // Warm ambient bed: ducked to 0.09 during speech, gently swelling to 0.14 on transitions, 30f fade-out
+  // Warm ducked ambient bed (0.09 during speech, smooth 1.0s fade-out at end)
   const bedVolume = (f: number): number => {
     const fadeOutStart = Math.max(0, totalFrames - 30);
     const fadeMultiplier =
@@ -208,128 +227,83 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
             extrapolateRight: "clamp",
           })
         : 1;
-
-    const inTransition = spans.some(
-      (s, idx) =>
-        idx > 0 &&
-        f >= s.startFrame &&
-        f < s.startFrame + SCENE_TRANSITION_FRAMES + 4
-    );
-
-    const baseVol = inTransition ? 0.14 : 0.09;
-    return baseVol * fadeMultiplier;
+    return 0.09 * fadeMultiplier;
   };
 
   return (
     <AbsoluteFill>
-      {/* Layer 1 (Continuous Mode): Single uninterrupted voiceover track from frame 0 to end */}
+      {/* ONE continuous living backdrop morphing smoothly across the entire video */}
+      <EditorialBackdrop
+        canvasTheme={activeTheme}
+        beats={backdropBeats}
+      />
+
+      {/* Layer 1 (Continuous Mode): Single uninterrupted voiceover track */}
       {continuousMode && fullTrackAudioFile && (
         <Audio src={staticFile(fullTrackAudioFile)} volume={1.0} />
       )}
 
-      {/* Layer 2: Warm ambient pulse music bed */}
+      {/* Layer 2: Warm ducked ambient music bed */}
       {musicEnabled && (
         <Audio src={staticFile(musicBedFile)} loop volume={bedVolume} />
       )}
 
-      {/* Layer 3: Subtle transition air + gentle beat SFX cues (clamped to totalFrames) */}
+      {/* Layer 3: Sparse, tasteful accent SFX ONLY on explicit pop/chime cues (zero whoosh spam) */}
       {sfxEnabled &&
-        spans.map((span, idx) => {
-          const beatCue = resolveSceneSfxCue(span.scene);
-          const whooshFrom = span.startFrame;
-          const whooshDur = Math.max(1, Math.min(24, totalFrames - whooshFrom));
-          const beatFrom = Math.min(
-            Math.max(0, totalFrames - 1),
-            span.startFrame + span.audioOffsetFrames
-          );
-          const beatDur = Math.max(1, Math.min(30, totalFrames - beatFrom));
-
+        spans.map((span) => {
+          const sfx = resolveSparseAccentSfx(span.scene);
+          if (!sfx || span.startFrame >= totalFrames) return null;
+          const dur = Math.max(1, Math.min(30, totalFrames - span.startFrame));
           return (
-            <React.Fragment key={`sfx-${span.id}`}>
-              {idx > 0 && whooshFrom < totalFrames && (
-                <Sequence
-                  from={whooshFrom}
-                  durationInFrames={whooshDur}
-                  name={`sfx-whoosh-${span.id}`}
-                >
-                  <Audio src={staticFile("audio-fx/whoosh.wav")} volume={0.11} />
-                </Sequence>
-              )}
-              {beatCue &&
-                !(idx > 0 && beatCue === "whoosh") &&
-                beatFrom < totalFrames && (
-                  <Sequence
-                    from={beatFrom}
-                    durationInFrames={beatDur}
-                    name={`sfx-${beatCue}-${span.id}`}
-                  >
-                    <Audio
-                      src={staticFile(`audio-fx/${beatCue}.wav`)}
-                      volume={0.16}
-                    />
-                  </Sequence>
-                )}
-            </React.Fragment>
+            <Sequence
+              key={`sfx-${span.id}`}
+              from={span.startFrame}
+              durationInFrames={dur}
+              name={`sfx-${sfx.file}-${span.id}`}
+            >
+              <Audio
+                src={staticFile(`audio-fx/${sfx.file}.wav`)}
+                volume={sfx.volume}
+              />
+            </Sequence>
           );
         })}
 
-      {/* Smooth TransitionSeries: alternating gentle fade() and smooth slide(from-right) */}
-      <TransitionSeries>
-        {spans.map((span, idx) => {
-          const theme =
-            themes[idx] ??
-            resolveCanvasTheme(span.scene.canvas, span.scene.accent, idx);
-          const perSceneAudioFile = continuousMode
-            ? undefined
-            : timing?.scenes?.[span.scene.id]?.audioFile;
-          const isLast = idx === spans.length - 1;
-          const useFade = idx % 2 === 0;
+      {/* Continuous visual beats gliding seamlessly over the unified backdrop */}
+      {spans.map((span, idx) => {
+        const theme =
+          backdropBeats[idx]?.theme ??
+          resolveCanvasTheme(span.scene.canvas, span.scene.accent, idx);
+        const perSceneAudioFile = continuousMode
+          ? undefined
+          : timing?.scenes?.[span.scene.id]?.audioFile;
 
-          return (
-            <React.Fragment key={span.id}>
-              <TransitionSeries.Sequence
-                durationInFrames={span.durationFrames}
-                name={`${idx + 1}. ${span.scene.type} (${span.id})`}
-              >
-                <SceneStageSlide
-                  scene={span.scene}
-                  sceneIndex={idx}
-                  durationFrames={span.durationFrames}
-                  spokenFrames={span.spokenFrames}
-                  audioOffsetFrames={span.audioOffsetFrames}
-                  canvasTheme={theme}
-                  wordTimings={span.words}
-                  perSceneAudioFile={perSceneAudioFile}
-                />
-              </TransitionSeries.Sequence>
+        return (
+          <Sequence
+            key={span.id}
+            from={span.startFrame}
+            durationInFrames={span.durationFrames}
+            name={`${idx + 1}. ${span.scene.type} (${span.id})`}
+          >
+            <BeatStageOverlay
+              scene={span.scene}
+              sceneIndex={idx}
+              durationFrames={span.durationFrames}
+              isFirst={idx === 0}
+              isLast={idx === spans.length - 1}
+              canvasTheme={theme}
+              wordTimings={span.words}
+              perSceneAudioFile={perSceneAudioFile}
+            />
+          </Sequence>
+        );
+      })}
 
-              {!isLast && useFade && (
-                <TransitionSeries.Transition
-                  presentation={fade()}
-                  timing={transitionTiming}
-                />
-              )}
-              {!isLast && !useFade && (
-                <TransitionSeries.Transition
-                  presentation={slide({ direction: "from-right" })}
-                  timing={transitionTiming}
-                />
-              )}
-            </React.Fragment>
-          );
-        })}
-      </TransitionSeries>
-
-      {/* Top segmented progress chrome */}
+      {/* Sleek single continuous progress hairline + floating UNPRINTA₿LE pill */}
       <TopChrome
-        series={short.series}
         bridge={short.bridge}
+        totalFrames={totalFrames}
         canvasTheme={activeTheme}
-        scenes={spans.map(({ id, startFrame, durationFrames }) => ({
-          id,
-          startFrame,
-          durationFrames,
-        }))}
       />
     </AbsoluteFill>
   );

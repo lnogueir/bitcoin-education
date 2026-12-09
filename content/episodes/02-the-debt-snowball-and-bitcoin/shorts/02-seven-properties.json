@@ -132,8 +132,8 @@
       "type": "punch-beat",
       "narration": "And seventh: twelve simple words protect your Bitcoin. Memorize them, and your wealth crosses any border.",
       "durationSec": 5.9,
-      "canvas": "pop",
-      "accent": "ivory",
+      "canvas": "deep",
+      "accent": "orange",
       "sfx": "pop",
       "visual": {
         "icon": "bitcoin",

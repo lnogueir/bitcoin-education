@@ -37,7 +37,7 @@
       "type": "diagram-flow",
       "narration": "Nearly twenty cents of every tax dollar pays interest. Once debt snowballs like this, borrowing feeds itself.",
       "durationSec": 6.2,
-      "canvas": "light",
+      "canvas": "deep",
       "accent": "crimson",
       "sfx": "whoosh",
       "visual": {
@@ -52,8 +52,8 @@
       "type": "punch-beat",
       "narration": "Slashing Medicare or Social Security loses elections overnight. So when revenue falls short, Washington creates more dollars.",
       "durationSec": 6.2,
-      "canvas": "deep",
-      "accent": "gold",
+      "canvas": "light",
+      "accent": "crimson",
       "sfx": "tick",
       "visual": {
         "icon": "lock",
@@ -68,8 +68,8 @@
       "type": "diagram-flow",
       "narration": "Imagine 100 water bottles on Earth. Each is priceless. Now add 100 billion, and each costs pennies.",
       "durationSec": 6.2,
-      "canvas": "light",
-      "accent": "cobalt",
+      "canvas": "deep",
+      "accent": "gold",
       "sfx": "whoosh",
       "visual": {
         "heading": "The Water Bottle Rule",
@@ -83,7 +83,7 @@
       "type": "split-compare",
       "narration": "Every fresh wave of cash shrinks what your dollars buy. That's why savers own scarce assets instead.",
       "durationSec": 6.2,
-      "canvas": "deep",
+      "canvas": "light",
       "accent": "emerald",
       "sfx": "whoosh",
       "visual": {
@@ -115,8 +115,8 @@
       "type": "punch-beat",
       "narration": "Bitcoin makes scarcity unbreakable. Twenty million of 21 million already exist. The final million takes 114 years.",
       "durationSec": 6.2,
-      "canvas": "pop",
-      "accent": "ivory",
+      "canvas": "deep",
+      "accent": "orange",
       "sfx": "pop",
       "visual": {
         "icon": "bitcoin",

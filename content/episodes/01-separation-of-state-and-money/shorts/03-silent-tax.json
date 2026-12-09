@@ -37,7 +37,7 @@
       "type": "stat-reveal",
       "narration": "You're not imagining it. Since 1971, the dollar lost 88 percent. Today, $8.29 equals one 1971 dollar.",
       "durationSec": 6.2,
-      "canvas": "light",
+      "canvas": "deep",
       "accent": "crimson",
       "sfx": "tick",
       "visual": {
@@ -60,8 +60,8 @@
       "type": "quote-moment",
       "narration": "Economist John Keynes explained why back in 1919. Persistent inflation quietly taxes citizens without a single vote.",
       "durationSec": 6.2,
-      "canvas": "deep",
-      "accent": "gold",
+      "canvas": "light",
+      "accent": "cobalt",
       "sfx": "chime",
       "visual": {
         "quote": "Through inflation, governments can confiscate, secretly and unobserved, the wealth of their citizens.",
@@ -75,8 +75,8 @@
       "type": "split-compare",
       "narration": "Worse, fresh cash never hits everyone equally. Asset owners climb first. Paycheck savers absorb the bill last.",
       "durationSec": 6.2,
-      "canvas": "light",
-      "accent": "crimson",
+      "canvas": "deep",
+      "accent": "gold",
       "sfx": "whoosh",
       "visual": {
         "heading": "Who Pays the Silent Tax?",
@@ -107,8 +107,8 @@
       "type": "punch-beat",
       "narration": "Imagine building a bridge if an inch shrank every year. That's what broken money does.",
       "durationSec": 5.5,
-      "canvas": "deep",
-      "accent": "gold",
+      "canvas": "light",
+      "accent": "crimson",
       "sfx": "tick",
       "visual": {
         "icon": "scale",
@@ -123,8 +123,8 @@
       "type": "punch-beat",
       "narration": "Bitcoin restores a fixed measuring stick. Only 21 million can ever exist, strictly unprintable forever.",
       "durationSec": 5.5,
-      "canvas": "pop",
-      "accent": "ivory",
+      "canvas": "deep",
+      "accent": "orange",
       "sfx": "pop",
       "visual": {
         "icon": "bitcoin",

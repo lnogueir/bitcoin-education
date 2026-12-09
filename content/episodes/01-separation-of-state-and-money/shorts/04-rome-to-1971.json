@@ -37,8 +37,8 @@
       "type": "stat-reveal",
       "narration": "Rome wrote this playbook. Augustus minted 95 percent silver coins. Later emperors shaved them under 5 percent.",
       "durationSec": 6.2,
-      "canvas": "light",
-      "accent": "crimson",
+      "canvas": "deep",
+      "accent": "gold",
       "sfx": "tick",
       "visual": {
         "kicker": "ROMAN SILVER DENARIUS",
@@ -60,8 +60,8 @@
       "type": "timeline",
       "narration": "Raising taxes sparks riots. Quietly watering down money doesn't. Every empire eventually reached for that shortcut.",
       "durationSec": 5.9,
-      "canvas": "deep",
-      "accent": "gold",
+      "canvas": "light",
+      "accent": "cobalt",
       "sfx": "tick",
       "visual": {
         "heading": "2,000 Years, Same Shortcut",
@@ -95,7 +95,7 @@
       "type": "split-compare",
       "narration": "After 1971, no major currency had a physical ceiling. Debt and living costs took off together.",
       "durationSec": 5.9,
-      "canvas": "light",
+      "canvas": "deep",
       "accent": "crimson",
       "sfx": "whoosh",
       "visual": {
@@ -127,7 +127,7 @@
       "type": "quote-moment",
       "narration": "On January 3, 2009, Bitcoin's very first block etched a bank bailout headline into code.",
       "durationSec": 5.5,
-      "canvas": "deep",
+      "canvas": "light",
       "accent": "emerald",
       "sfx": "chime",
       "visual": {
@@ -142,8 +142,8 @@
       "type": "punch-beat",
       "narration": "Bitcoin broke that 2,000-year cycle. Math locked supply at 21 million coins no emperor can ever shave.",
       "durationSec": 6.2,
-      "canvas": "pop",
-      "accent": "ivory",
+      "canvas": "deep",
+      "accent": "orange",
       "sfx": "pop",
       "visual": {
         "icon": "bitcoin",

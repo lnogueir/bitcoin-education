@@ -7,101 +7,66 @@ import {
   getLayoutMetrics,
   type CanvasTheme,
 } from "../lib/theme";
-import { SCENE_TRANSITION_FRAMES } from "../lib/timing";
 import { UnprintableLogo } from "./UnprintableLogo";
 
-interface SceneSpan {
-  id: string;
-  startFrame: number;
-  durationFrames: number;
-}
-
 interface TopChromeProps {
-  series: string;
   bridge: Bridge;
-  scenes: SceneSpan[];
+  totalFrames: number;
   canvasTheme: CanvasTheme;
 }
 
 export const TopChrome: React.FC<TopChromeProps> = ({
   bridge,
-  scenes,
+  totalFrames,
   canvasTheme,
 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const layout = getLayoutMetrics(width, height);
 
-  // Switch active beat cleanly at the 50% transition midpoint
-  const midpointOffset = Math.floor(SCENE_TRANSITION_FRAMES / 2);
-  let activeIdx = 0;
-  for (let i = 0; i < scenes.length; i++) {
-    const s = scenes[i];
-    if (s && frame >= s.startFrame + (i > 0 ? midpointOffset : 0)) {
-      activeIdx = i;
-    }
-  }
-  const currentSceneNumber = scenes.length === 0 ? 0 : activeIdx + 1;
+  const progressPct = Math.max(
+    0,
+    Math.min(100, (frame / Math.max(1, totalFrames - 1)) * 100)
+  );
 
   return (
-    <div
-      style={{
-        position: "absolute",
-        top: layout.topBarTop,
-        left: layout.padX,
-        right: layout.padX,
-        display: "flex",
-        flexDirection: "column",
-        gap: layout.isPortrait ? 16 : 12,
-        pointerEvents: "none",
-        zIndex: 40,
-      }}
-    >
-      {/* Instagram / Shorts segmented progress bar across all scenes */}
+    <>
+      {/* ONE continuous sleek 4px progress hairline across the very top edge */}
       <div
         style={{
-          display: "flex",
-          gap: scenes.length > 10 ? 5 : 7,
-          width: "100%",
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 4,
+          backgroundColor: canvasTheme.progressTrack,
+          pointerEvents: "none",
+          zIndex: 50,
         }}
       >
-        {scenes.map((span, idx) => {
-          const isCompleted = idx < currentSceneNumber - 1;
-          const rawProgress = isCompleted
-            ? 1
-            : (frame - span.startFrame) / Math.max(1, span.durationFrames);
-          const clamped = Math.max(0, Math.min(1, rawProgress));
-          return (
-            <div
-              key={span.id}
-              style={{
-                flex: span.durationFrames,
-                height: layout.isPortrait ? 6 : 5,
-                borderRadius: 99,
-                backgroundColor: canvasTheme.progressTrack,
-                overflow: "hidden",
-              }}
-            >
-              <div
-                style={{
-                  width: `${clamped * 100}%`,
-                  height: "100%",
-                  borderRadius: 99,
-                  backgroundColor: canvasTheme.progressFill,
-                }}
-              />
-            </div>
-          );
-        })}
+        <div
+          style={{
+            width: `${progressPct}%`,
+            height: "100%",
+            backgroundColor: canvasTheme.progressFill,
+            boxShadow: `0 0 12px ${canvasTheme.progressFill}`,
+          }}
+        />
       </div>
 
-      {/* UNPRINTA₿LE editorial brand pill + beat indicator */}
+      {/* Clean floating UNPRINTA₿LE pill top-left + subtle topic pill top-right (zero slide counter!) */}
       <div
         style={{
+          position: "absolute",
+          top: layout.topBarTop,
+          left: layout.padX,
+          right: layout.padX,
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
           gap: 14,
+          pointerEvents: "none",
+          zIndex: 40,
         }}
       >
         <div
@@ -127,48 +92,23 @@ export const TopChrome: React.FC<TopChromeProps> = ({
           />
         </div>
 
-        <div
+        <span
           style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 12,
+            fontFamily: FONTS.mono,
+            fontSize: layout.isPortrait ? 16 : 15,
+            fontWeight: 700,
+            letterSpacing: "0.14em",
+            color: canvasTheme.inkPrimary,
+            border: `2px solid ${canvasTheme.cardBorder}`,
+            borderRadius: 999,
+            padding: layout.isPortrait ? "7px 16px" : "6px 14px",
+            backgroundColor: canvasTheme.cardBg,
+            textTransform: "uppercase",
           }}
         >
-          {!layout.isPortrait && (
-            <span
-              style={{
-                fontFamily: FONTS.mono,
-                fontSize: 14,
-                fontWeight: 700,
-                letterSpacing: "0.12em",
-                color: canvasTheme.inkPrimary,
-                border: `2px solid ${canvasTheme.cardBorder}`,
-                borderRadius: 999,
-                padding: "5px 14px",
-                backgroundColor: canvasTheme.cardBg,
-              }}
-            >
-              {BRIDGE_LABELS[bridge]}
-            </span>
-          )}
-          <span
-            style={{
-              fontFamily: FONTS.mono,
-              fontSize: layout.isPortrait ? 19 : 16,
-              fontWeight: 700,
-              letterSpacing: "0.08em",
-              color: canvasTheme.inkPrimary,
-              backgroundColor: canvasTheme.cardBg,
-              border: `2px solid ${canvasTheme.cardBorder}`,
-              borderRadius: 999,
-              padding: layout.isPortrait ? "6px 14px" : "5px 12px",
-            }}
-          >
-            {String(currentSceneNumber).padStart(2, "0")} /{" "}
-            {String(scenes.length).padStart(2, "0")}
-          </span>
-        </div>
+          {BRIDGE_LABELS[bridge]}
+        </span>
       </div>
-    </div>
+    </>
   );
 };

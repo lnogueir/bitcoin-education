@@ -22,11 +22,11 @@ export interface SceneTimelineSpan {
   id: string;
   index: number;
   startFrame: number;
-  /** Total `<TransitionSeries.Sequence>` duration */
+  /** Beat duration in frames on the continuous canvas */
   durationFrames: number;
-  /** Pure spoken scene duration in frames (voiceover + captions length) */
+  /** Pure spoken beat duration in frames (matches durationFrames on continuous canvas) */
   spokenFrames: number;
-  /** Local frame offset before voiceover/captions start inside this sequence */
+  /** Local frame offset before voiceover/captions start (0 on continuous canvas) */
   audioOffsetFrames: number;
   endFrame: number;
   words: WordTiming[];
@@ -177,18 +177,14 @@ export function getSceneDurationSec(
 }
 
 /**
- * Returns local frame offset before a scene's captions/audio start:
- * - Legacy per-scene mode (`isContinuousTrack = false`): `SCENE_TRANSITION_FRAMES` for `sceneIndex > 0`
- *   so per-scene audio tracks never overlap across transitions.
- * - Continuous single-track mode (`isContinuousTrack = true`): `HALF_TRANSITION_FRAMES` for `sceneIndex > 0`
- *   so transitions center symmetrically across each spoken boundary with 0ms caption drift!
+ * On the continuous cinema canvas (no slide-wipe overlap compression), every beat
+ * starts speaking immediately at local frame `0` with zero overlap against adjacent beats.
  */
 export function getSceneAudioOffsetFrames(
-  sceneIndex: number,
-  isContinuousTrack = false
+  _sceneIndex = 0,
+  _isContinuousTrack = false
 ): number {
-  if (sceneIndex <= 0) return 0;
-  return isContinuousTrack ? HALF_TRANSITION_FRAMES : SCENE_TRANSITION_FRAMES;
+  return 0;
 }
 
 export function getSceneSpokenFrames(
@@ -197,10 +193,7 @@ export function getSceneSpokenFrames(
   fps = DEFAULT_FPS
 ): number {
   const sec = getSceneDurationSec(scene, timing);
-  const minFrames = Math.max(
-    Math.round(fps * 1.0),
-    SCENE_TRANSITION_FRAMES * 2 + 4
-  );
+  const minFrames = Math.max(Math.round(fps * 1.0), SCENE_TRANSITION_FRAMES * 2);
   return Math.max(minFrames, Math.round(sec * fps));
 }
 
@@ -208,20 +201,10 @@ export function getSceneDurationFrames(
   scene: Scene,
   timing?: TimingManifest | null,
   fps = DEFAULT_FPS,
-  sceneIndex = 0,
-  totalScenes = 2
+  _sceneIndex = 0,
+  _totalScenes = 1
 ): number {
-  const spoken = getSceneSpokenFrames(scene, timing, fps);
-  if (isContinuousTrackTiming(timing)) {
-    if (totalScenes <= 1) return spoken;
-    const isFirst = sceneIndex === 0;
-    const isLast = sceneIndex === totalScenes - 1;
-    return (
-      spoken +
-      (isFirst || isLast ? HALF_TRANSITION_FRAMES : SCENE_TRANSITION_FRAMES)
-    );
-  }
-  return spoken + getSceneAudioOffsetFrames(sceneIndex, false);
+  return getSceneSpokenFrames(scene, timing, fps);
 }
 
 export function getSceneWordTimings(
@@ -239,14 +222,9 @@ export function getSceneWordTimings(
 }
 
 /**
- * Computes frame-accurate `<TransitionSeries>` timeline spans for both:
- * 1. **Continuous single-track mode** (`timing.fullTrackAudioFile` present):
- *    Visual crossfades (`SCENE_TRANSITION_FRAMES = 12`) center symmetrically across
- *    exact continuous audio slice boundaries (`[F_i - 6, F_i + 6]`) so ONE uninterrupted
- *    audio track plays end-to-end with 0ms caption drift.
- * 2. **Legacy per-scene audio mode**:
- *    Non-first scenes reserve `SCENE_TRANSITION_FRAMES` before speaking so per-scene
- *    audio clips never overlap.
+ * Computes frame-accurate sequential beat spans `[F_i, F_{i+1})` on ONE continuous
+ * living canvas for both continuous single-track narration and legacy per-scene audio.
+ * Uses boundary rounding in continuous mode so captions lock with 0ms cumulative drift.
  */
 export function getSceneTimelineSpans(
   short: ShortScript,
@@ -257,7 +235,6 @@ export function getSceneTimelineSpans(
   if (count === 0) return [];
 
   if (isContinuousTrackTiming(timing)) {
-    // Compute exact global frame boundaries [F_0, F_1, ..., F_N] from slice start/end (no cumulative rounding drift)
     const boundaries: number[] = [0];
     let accumSec = 0;
 
@@ -267,7 +244,10 @@ export function getSceneTimelineSpans(
       const nextScene = short.scenes[i + 1];
       const nextManifest = nextScene ? timing?.scenes?.[nextScene.id] : undefined;
 
-      if (nextManifest?.startSec !== undefined && nextManifest.startSec > accumSec) {
+      if (
+        nextManifest?.startSec !== undefined &&
+        nextManifest.startSec > accumSec
+      ) {
         accumSec = nextManifest.startSec;
       } else if (
         manifestScene?.endSec !== undefined &&
@@ -284,35 +264,9 @@ export function getSceneTimelineSpans(
     }
 
     return short.scenes.map((scene, index) => {
-      const globalStart = boundaries[index] ?? 0;
-      const globalEnd = boundaries[index + 1] ?? globalStart + fps;
-      const spokenFrames = Math.max(
-        SCENE_TRANSITION_FRAMES + 4,
-        globalEnd - globalStart
-      );
-
-      if (count === 1) {
-        return {
-          scene,
-          id: scene.id,
-          index,
-          startFrame: 0,
-          durationFrames: spokenFrames,
-          spokenFrames,
-          audioOffsetFrames: 0,
-          endFrame: spokenFrames,
-          words: getSceneWordTimings(scene, timing),
-        };
-      }
-
-      const isFirst = index === 0;
-      const isLast = index === count - 1;
-      const audioOffsetFrames = isFirst ? 0 : HALF_TRANSITION_FRAMES;
-      const durationFrames =
-        spokenFrames +
-        (isFirst || isLast ? HALF_TRANSITION_FRAMES : SCENE_TRANSITION_FRAMES);
-      const startFrame = isFirst ? 0 : globalStart - HALF_TRANSITION_FRAMES;
-      const endFrame = startFrame + durationFrames;
+      const startFrame = boundaries[index] ?? 0;
+      const endFrame = boundaries[index + 1] ?? startFrame + fps;
+      const durationFrames = Math.max(1, endFrame - startFrame);
 
       return {
         scene,
@@ -320,28 +274,21 @@ export function getSceneTimelineSpans(
         index,
         startFrame,
         durationFrames,
-        spokenFrames,
-        audioOffsetFrames,
+        spokenFrames: durationFrames,
+        audioOffsetFrames: 0,
         endFrame,
         words: getSceneWordTimings(scene, timing),
       };
     });
   }
 
-  // Legacy per-scene audio mode
+  // Legacy per-scene audio mode: clean sequential beats, zero overlap
   let cursor = 0;
   return short.scenes.map((scene, index) => {
-    const spokenFrames = getSceneSpokenFrames(scene, timing, fps);
-    const audioOffsetFrames = getSceneAudioOffsetFrames(index, false);
-    const durationFrames = spokenFrames + audioOffsetFrames;
+    const durationFrames = getSceneSpokenFrames(scene, timing, fps);
     const startFrame = cursor;
     const endFrame = startFrame + durationFrames;
-    const words = getSceneWordTimings(scene, timing);
-
-    const isLast = index === count - 1;
-    cursor = isLast
-      ? endFrame
-      : Math.max(startFrame + 1, endFrame - SCENE_TRANSITION_FRAMES);
+    cursor = endFrame;
 
     return {
       scene,
@@ -349,10 +296,10 @@ export function getSceneTimelineSpans(
       index,
       startFrame,
       durationFrames,
-      spokenFrames,
-      audioOffsetFrames,
+      spokenFrames: durationFrames,
+      audioOffsetFrames: 0,
       endFrame,
-      words,
+      words: getSceneWordTimings(scene, timing),
     };
   });
 }
@@ -363,13 +310,8 @@ export function getTotalDurationFrames(
   fps = DEFAULT_FPS
 ): number {
   const spans = getSceneTimelineSpans(short, timing, fps);
-  if (spans.length === 0) return 1;
-  const sumSequenceFrames = spans.reduce(
-    (sum, span) => sum + span.durationFrames,
-    0
-  );
-  const totalOverlap = Math.max(0, spans.length - 1) * SCENE_TRANSITION_FRAMES;
-  return Math.max(1, sumSequenceFrames - totalOverlap);
+  const last = spans[spans.length - 1];
+  return Math.max(1, last?.endFrame ?? 1);
 }
 
 export function sanitizeCompositionId(raw: string): string {

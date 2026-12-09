@@ -34,6 +34,7 @@ import {
 } from "../scripts/lib/content-loader";
 import {
   assertValidVoiceName,
+  deriveWordTimingsFromSentences,
   formatEdgePitchHz,
   parseWavDurationSec,
   rateWpmToEdgeDelta,
@@ -382,15 +383,15 @@ test("ShortScriptSchema accepts all 4 diagram-flow modes", () => {
   }
 });
 
-test("TimingManifestSchema validates safe relative audioFile paths and computes zero-overlap transition total frames", () => {
+test("TimingManifestSchema validates safe relative audioFile paths and computes continuous canvas total frames", () => {
   assert.equal(BREATH_PAD_SEC, 0.22);
   assert.equal(SCENE_TRANSITION_FRAMES, 12);
   assert.equal(HALF_TRANSITION_FRAMES, 6);
   assert.equal(DEFAULT_WPM, 170);
   assert.equal(getSceneAudioOffsetFrames(0, false), 0);
-  assert.equal(getSceneAudioOffsetFrames(1, false), SCENE_TRANSITION_FRAMES);
+  assert.equal(getSceneAudioOffsetFrames(1, false), 0);
   assert.equal(getSceneAudioOffsetFrames(0, true), 0);
-  assert.equal(getSceneAudioOffsetFrames(1, true), HALF_TRANSITION_FRAMES);
+  assert.equal(getSceneAudioOffsetFrames(1, true), 0);
 
   const short = makeValidShort();
   const manifest = TimingManifestSchema.parse({
@@ -410,8 +411,8 @@ test("TimingManifestSchema validates safe relative audioFile paths and computes 
   assert.equal(manifest.fps, 30);
   assert.equal(isContinuousTrackTiming(manifest), false);
 
-  // Legacy per-scene mode: each scene idx > 0 reserves SCENE_TRANSITION_FRAMES (12) so voices never collide;
-  // total duration equals the exact sum of spoken scene frames.
+  // Continuous living canvas: clean sequential [startFrame, endFrame) spans, audioOffsetFrames = 0,
+  // total duration equals exact sum of spoken scene frames.
   const spokenSum = short.scenes.reduce(
     (sum, scene) => sum + getSceneSpokenFrames(scene, manifest, 30),
     0
@@ -420,24 +421,24 @@ test("TimingManifestSchema validates safe relative audioFile paths and computes 
     (sum, scene, idx) => sum + getSceneDurationFrames(scene, manifest, 30, idx),
     0
   );
-  const expectedOverlap = (short.scenes.length - 1) * SCENE_TRANSITION_FRAMES;
   assert.equal(spokenSum, 1320);
-  assert.equal(expectedOverlap, 72);
-  assert.equal(sequenceSum, 1320 + expectedOverlap);
+  assert.equal(sequenceSum, 1320);
   assert.equal(getTotalDurationFrames(short, manifest, 30), 1320);
 
   const spans = getSceneTimelineSpans(short, manifest, 30);
   assert.equal(spans.length, short.scenes.length);
+  assert.equal(spans[0]?.startFrame, 0);
   assert.equal(spans[0]?.audioOffsetFrames, 0);
   assert.equal(spans[spans.length - 1]?.endFrame, 1320);
   for (let i = 1; i < spans.length; i++) {
     const prev = spans[i - 1]!;
     const cur = spans[i]!;
-    assert.equal(cur.audioOffsetFrames, SCENE_TRANSITION_FRAMES);
+    assert.equal(cur.audioOffsetFrames, 0);
+    assert.equal(cur.durationFrames, cur.spokenFrames);
     assert.equal(
-      cur.startFrame + cur.audioOffsetFrames,
+      cur.startFrame,
       prev.endFrame,
-      `Scene ${cur.id} voiceover should begin on the exact frame ${prev.id} ends`
+      `Scene ${cur.id} should start seamlessly on the exact frame ${prev.id} ends`
     );
   }
 
@@ -483,7 +484,7 @@ test("TimingManifestSchema validates safe relative audioFile paths and computes 
   }
 });
 
-test("continuous fullTrackAudioFile timeline centers 12-frame transitions symmetrically with zero caption drift", () => {
+test("continuous fullTrackAudioFile timeline produces contiguous [F_i, F_{i+1}) spans with zero caption drift", () => {
   const short = makeValidShort();
   short.scenes = short.scenes.slice(0, 3);
 
@@ -523,33 +524,33 @@ test("continuous fullTrackAudioFile timeline centers 12-frame transitions symmet
   assert.equal(totalFrames, 432);
   assert.equal(spans.length, 3);
 
-  // Scene 0: [0, 126), spoken 120, offset 0 -> captions start at global frame 0
+  // Scene 0: [0, 120)
   assert.equal(spans[0]?.startFrame, 0);
+  assert.equal(spans[0]?.endFrame, 120);
   assert.equal(spans[0]?.audioOffsetFrames, 0);
   assert.equal(spans[0]?.spokenFrames, 120);
-  assert.equal(spans[0]?.durationFrames, 126);
+  assert.equal(spans[0]?.durationFrames, 120);
 
-  // Scene 1: [114, 291), spoken 165, offset 6 -> captions start at global frame 120 (0ms drift)
-  assert.equal(spans[1]?.startFrame, 114);
-  assert.equal(spans[1]?.audioOffsetFrames, HALF_TRANSITION_FRAMES);
-  assert.equal(spans[1]!.startFrame + spans[1]!.audioOffsetFrames, 120);
+  // Scene 1: [120, 285)
+  assert.equal(spans[1]?.startFrame, 120);
+  assert.equal(spans[1]?.endFrame, 285);
+  assert.equal(spans[1]?.audioOffsetFrames, 0);
   assert.equal(spans[1]?.spokenFrames, 165);
-  assert.equal(spans[1]?.durationFrames, 177);
+  assert.equal(spans[1]?.durationFrames, 165);
 
-  // Scene 2: [279, 432), spoken 147, offset 6 -> captions start at global frame 285 (0ms drift)
-  assert.equal(spans[2]?.startFrame, 279);
-  assert.equal(spans[2]?.audioOffsetFrames, HALF_TRANSITION_FRAMES);
-  assert.equal(spans[2]!.startFrame + spans[2]!.audioOffsetFrames, 285);
+  // Scene 2: [285, 432)
+  assert.equal(spans[2]?.startFrame, 285);
+  assert.equal(spans[2]?.endFrame, 432);
+  assert.equal(spans[2]?.audioOffsetFrames, 0);
   assert.equal(spans[2]?.spokenFrames, 147);
-  assert.equal(spans[2]?.durationFrames, 153);
-  assert.equal(spans[2]?.endFrame, totalFrames);
+  assert.equal(spans[2]?.durationFrames, 147);
 
-  // TransitionSeries total frame identity: sum(durationFrames) - (N - 1) * 12 === totalFrames
+  // Continuous canvas identity: contiguous non-overlapping beats sum directly to totalFrames
   const sumDurationFrames = spans.reduce((s, sp) => s + sp.durationFrames, 0);
-  assert.equal(
-    sumDurationFrames - (spans.length - 1) * SCENE_TRANSITION_FRAMES,
-    totalFrames
-  );
+  assert.equal(sumDurationFrames, totalFrames);
+  for (let i = 1; i < spans.length; i++) {
+    assert.equal(spans[i]!.startFrame, spans[i - 1]!.endFrame);
+  }
 });
 
 test("alignContinuousWordTimingsToScenes aligns contractions, numbers/currency, and exact breath midpoints", () => {
@@ -1008,8 +1009,8 @@ test("voice, provider, and rate validators reject invalid inputs", () => {
   assert.equal(parseSynthesisMode("PER-SCENE"), "per-scene");
   assert.throws(() => parseSynthesisMode("invalid"), /Invalid --mode/);
 
-  assert.equal(DEFAULT_SPEECH_RATE_WPM, 168);
-  assert.equal(parseRateWpm("168", "DEFAULT_SPEECH_RATE"), 168);
+  assert.equal(DEFAULT_SPEECH_RATE_WPM, 176);
+  assert.equal(parseRateWpm("176", "DEFAULT_SPEECH_RATE"), 176);
   assert.throws(() => parseRateWpm("abc", "MACOS_RATE"), /Invalid MACOS_RATE/);
   assert.throws(() => parseRateWpm(500, "--rate"), /Invalid --rate/);
 });
@@ -1060,12 +1061,27 @@ test("edge-tts WordBoundary voice defaults, rateWpmToEdgeDelta, pitch formatting
   assert.equal(rateWpmToEdgeDelta(150), "-9%");
   assert.equal(rateWpmToEdgeDelta(168), "+2%");
   assert.equal(rateWpmToEdgeDelta(170), "+3%");
-  assert.equal(rateWpmToEdgeDelta(170, 1), "+4%");
-  assert.equal(rateWpmToEdgeDelta(170, -3), "+0%");
-  assert.equal(rateWpmToEdgeDelta(170, -1), "+2%");
+  assert.equal(rateWpmToEdgeDelta(176), "+7%");
+  assert.equal(rateWpmToEdgeDelta(176, 1), "+8%");
+  assert.equal(rateWpmToEdgeDelta(176, -3), "+4%");
   assert.equal(rateWpmToEdgeDelta(182), "+10%");
   assert.equal(rateWpmToEdgeDelta(80), "-30%");
   assert.equal(rateWpmToEdgeDelta(300), "+40%");
+
+  // deriveWordTimingsFromSentences distributes words cleanly inside real SentenceBoundary spans
+  const derivedFromSentences = deriveWordTimingsFromSentences([
+    { text: "Prices climbed fast.", startSec: 0.1, endSec: 1.3 },
+    { text: "Twenty-one million stays fixed.", startSec: 1.7, endSec: 3.5 },
+  ]);
+  assert.equal(derivedFromSentences.length, 7);
+  assert.equal(derivedFromSentences[0]?.word, "Prices");
+  assert.equal(derivedFromSentences[0]?.startSec, 0.1);
+  assert.equal(derivedFromSentences[2]?.word, "fast.");
+  assert.ok((derivedFromSentences[2]?.endSec ?? 0) <= 1.3);
+  assert.equal(derivedFromSentences[3]?.word, "Twenty-one");
+  assert.equal(derivedFromSentences[3]?.startSec, 1.7);
+  assert.equal(derivedFromSentences[6]?.word, "fixed.");
+  assert.ok((derivedFromSentences[6]?.endSec ?? 0) <= 3.5);
 
   assert.equal(formatEdgePitchHz(0), "+0Hz");
   assert.equal(formatEdgePitchHz(1), "+1Hz");

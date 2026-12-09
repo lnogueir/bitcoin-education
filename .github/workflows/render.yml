@@ -81,6 +81,7 @@ jobs:
           echo "$RUNNER_TEMP/venv-tts/bin" >> "$GITHUB_PATH"
           echo "EDGE_TTS_PYTHON=$RUNNER_TEMP/venv-tts/bin/python" >> "$GITHUB_ENV"
           "$RUNNER_TEMP/venv-tts/bin/edge-tts" --version
+          "$RUNNER_TEMP/venv-tts/bin/python" scripts/lib/edge_tts_synth.py --help >/dev/null
           ffprobe -version | head -n 1
 
       - name: Sync registry, validate content, typecheck, and run tests

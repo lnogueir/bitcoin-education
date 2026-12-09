@@ -21,8 +21,8 @@
       "type": "punch-beat",
       "narration": "In stable countries, you tap your card and forget it. For most of Earth, banking isn't safe.",
       "durationSec": 6.2,
-      "canvas": "deep",
-      "accent": "gold",
+      "canvas": "alert",
+      "accent": "ivory",
       "sfx": "pop",
       "visual": {
         "icon": "money",
@@ -37,8 +37,8 @@
       "type": "stat-reveal",
       "narration": "Over 4.5 billion people live outside full democracies. More than one billion face runaway inflation every year.",
       "durationSec": 6.2,
-      "canvas": "alert",
-      "accent": "ivory",
+      "canvas": "deep",
+      "accent": "gold",
       "sfx": "pop",
       "visual": {
         "kicker": "GLOBAL REALITY",
@@ -116,8 +116,8 @@
       "type": "punch-beat",
       "narration": "Bitcoin isn't a violent rebellion. It's a peaceful exit, giving anyone unprintable savings across any border.",
       "durationSec": 5.9,
-      "canvas": "pop",
-      "accent": "ivory",
+      "canvas": "deep",
+      "accent": "orange",
       "sfx": "pop",
       "visual": {
         "icon": "bitcoin",

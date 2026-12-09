@@ -39,7 +39,7 @@ import {
 } from "./lib/audio-utils";
 import { syncShortsRegistry } from "./sync-registry";
 
-export const DEFAULT_SPEECH_RATE_WPM = 168;
+export const DEFAULT_SPEECH_RATE_WPM = 176;
 export const FINAL_SCENE_TAIL_PAD_SEC = 0.4;
 
 export type RequestedProvider =

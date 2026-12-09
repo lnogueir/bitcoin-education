@@ -1,6 +1,6 @@
 # UNPRINTABLE — Channel Style Guide
 
-> **21M · OPEN RULES (v4 Modern Press Pop)** — Original, deeply researched, plain-English mini-documentaries on money, history, national debt, and Bitcoin for everyday viewers on YouTube Shorts, TikTok, and Reels.
+> **21M · OPEN RULES (v5 Continuous Living Canvas)** — Original, deeply researched, plain-English mini-documentaries on money, history, national debt, and Bitcoin for everyday viewers on YouTube Shorts, TikTok, and Reels.
 
 Think **Johnny Harris × Vox × Kurzgesagt**: verified real-world data, vivid concrete hooks, idiomatic spoken storytelling flowing in one continuous breath, unmistakable Bitcoin design, zero crypto-bro hype, zero price targets, and zero lecturing.
 
@@ -22,41 +22,48 @@ Think **Johnny Harris × Vox × Kurzgesagt**: verified real-world data, vivid co
 
 ---
 
-## 2. Modern Press Pop: Calm, Cohesive Canvas Arc
+## 2. Continuous Living Canvas: Seamless Cream ↔ Cobalt Rhythm (v5)
 
-Every `UNPRINTABLE` Short follows a calm, cohesive editorial color arc across its 8–9 scenes—eliminating frantic color whiplash:
+Instead of jarring slide-deck wipes, segmented slide bars, slide counters, or full-screen orange flashes, every `UNPRINTABLE` Short flows on a **single continuous living canvas** that smoothly color-morphs between beats like *Vox* and *Kurzgesagt*:
 
 ### Canvas Moods (`canvas`)
 
 | Canvas | Visual Feel | Role in the Editorial Arc | Recommended Accents |
 | --- | --- | --- | --- |
 | **`light`** | Warm Editorial Cream | Primary story canvas — comparisons, timelines, diagrams, calm takeaways | `cobalt`, `crimson`, `emerald`, `orange` |
-| **`deep`** | Electric Cobalt / Deep Ink | Authority & depth — historical context, quotes, diagrams, and every closing CTA | `gold`, `emerald`, `crimson`, `ivory` |
-| **`alert`** | Press Crimson Impact | **Use AT MOST ONCE per Short** for the single sharpest shock stat or opening hook | `ivory`, `gold` |
-| **`pop`** | Vibrant Bitcoin Orange | **Reserved ONLY for the signature `"icon": "bitcoin"` payoff scene** | `ivory`, `gold` |
+| **`deep`** | Deep Electric Cobalt (`#0E1A38`) | Authority, depth, **signature `"icon": "bitcoin"` spotlight**, and every closing CTA | `orange`, `gold`, `emerald`, `crimson`, `ivory` |
+| **`alert`** | Press Crimson Impact | **Use strictly on Scene 1 Hook (at most once per Short)** for the single sharpest shock stat | `ivory`, `gold` |
+| **`pop`** | Legacy Signal Orange | **Avoid in v5** — use `deep` Electric Cobalt with `accent: "orange"` so the pure `#F7931A` Bitcoin coin glows cleanly with zero dark medallion behind it | — |
 | **`auto`** | Engine default fallback | Only when letting the renderer infer a default | Any valid accent |
 
 ### Valid Accents (`accent`)
 `gold` · `crimson` · `emerald` · `ivory` · `orange` · `cobalt`
 
-### Canonical 8-Scene Editorial Arc
+### Canonical 8-Scene & 9-Scene Editorial Arcs
 ```text
-alert (Hook / Shock Stat) → light (Data / Diagram) → deep (Context / Trap)
-→ light (Analogy / Contrast) → deep (Comparison / History)
-→ pop (Bitcoin Spotlight + icon: "bitcoin") → light (Honest Context / Takeaway)
-→ deep (Call to Action · "21M · OPEN RULES")
+8-Scene Arc (with Scene 1 shock hook):
+alert (1: Hook) → deep (2: Data/Diagram) → light (3: Context/Trap)
+→ deep (4: Analogy/Contrast) → light (5: Comparison/Quote)
+→ deep (6: Bitcoin Spotlight + icon: "bitcoin", accent: "orange")
+→ light (7: Honest Takeaway) → deep (8: CTA · "21M · OPEN RULES")
+
+9-Scene Arc (e.g., 02-seven-properties):
+alert (1) → light (2) → deep (3) → light (4) → deep (5) → light (6)
+→ deep (7: Bitcoin Spotlight + icon: "bitcoin", accent: "orange")
+→ light (8) → deep (9: CTA)
 ```
 
 - **Never** repeat the same `canvas` across two consecutive scenes.
-- **Never** use `alert` more than once per Short.
-- **Reserve `pop`** strictly for the Bitcoin payoff beat (`icon: "bitcoin"`).
+- **Never** use `alert` after Scene 1 (at most once per Short).
+- **Never** use slide counters or segmented progress bars—let the continuous backdrop color-morph carry pacing smoothly.
 
 ---
 
 ## 3. Bitcoin Spotlight & Official Logo (`icon: "bitcoin"`)
 
-- Every Short MUST feature a dedicated `punch-beat` scene with **`"icon": "bitcoin"`** on the **`pop` (Orange)** canvas right when Bitcoin enters as the clear payoff.
-- Pair `"icon": "bitcoin"` with `accent: "ivory"`, crisp kickers (`MARCH 2026 MILESTONE`, `13+ YEARS · 100% UPTIME`, `TRAIT #7 · UNSEIZABLE`), and specific punchlines (`"20M Mined. 21M Max."`, `"Rules, Not Rulers"`, `"The Printing Press of Money"`, `"Unprintable. Not Risk-Free."`).
+- Every Short MUST feature a dedicated `punch-beat` scene with **`"icon": "bitcoin"`** on **`"canvas": "deep"`** (Deep Electric Cobalt `#0E1A38`) paired with **`"accent": "orange"`**.
+- On `deep` Cobalt, the pure vibrant Bitcoin Orange (`#F7931A`) coin glows with a soft ambient amber halo and **zero dark/black medallion circle** behind it, while the highlighted punchline word pops cleanly in matching Bitcoin Orange.
+- Pair `"icon": "bitcoin"` with crisp kickers (`MARCH 2026 MILESTONE`, `13+ YEARS · 100% UPTIME`, `TRAIT #7 · UNSEIZABLE`) and specific punchlines (`"20M Mined. 21M Max."`, `"Rules, Not Rulers"`, `"The Printing Press of Money"`, `"Unprintable. Not Risk-Free."`).
 
 ---
 
@@ -129,16 +136,16 @@ Each `diagram-flow` mode animates in lockstep with spoken narration:
 
 ---
 
-## 7. Smooth-Flow Pacing & Quality Guardrails (v4)
+## 7. Smooth-Flow Pacing & Quality Guardrails (v5)
 
-| Metric | v4 Target | Linter Hard Guardrail (`validate --strict`) |
+| Metric | v5 Target | Linter Hard Guardrail (`validate --strict`) |
 | --- | --- | --- |
 | **Scenes per Short** | **8 – 9 scenes** | `>= 7` scenes (schema max 18) |
 | **Duration per Scene** | **4.5s – 6.2s** | `durationSec <= 7.2s` & est. speech `<= 7.4s` |
 | **Total Runtime** | **42s – 50s** (sweet spot: 45–48s) | `34s – 56s` at 170 WPM + 0.22s pad |
 | **Total Spoken Words** | **115 – 135 words** (sweet spot: 124–131) | Smooth single-breath documentary pace |
 | **Max Sentence Length** | **<= 16 words** | Hard ceiling: `<= 18 words` per sentence |
-| **Bitcoin Payoff Beat** | **1 `punch-beat` with `icon: "bitcoin"`** | Signature `pop` Orange spotlight scene |
+| **Bitcoin Payoff Beat** | **1 `punch-beat` with `icon: "bitcoin"`** | Glowing Bitcoin coin on `deep` Electric Cobalt (`accent: "orange"`) |
 
 ---
 
@@ -146,7 +153,7 @@ Each `diagram-flow` mode animates in lockstep with spoken narration:
 
 Run `npm run generate-sfx` to synthesize the subtle editorial transition pack into `public/sfx/`:
 
-- **`pop`**: Opening hook, Bitcoin `pop` spotlight, `21M` stat reveal.
+- **`pop`**: Opening hook, Bitcoin spotlight (`deep` + `orange`), `21M` stat reveal.
 - **`tick`**: Data reveals, timelines, factual beats, clear-eyed takeaways.
 - **`whoosh`**: `title-card` pivots, `split-compare` reveals, `diagram-flow` transitions.
 - **`chime`**: `quote-moment` historical anchors and `call-to-action` closes.

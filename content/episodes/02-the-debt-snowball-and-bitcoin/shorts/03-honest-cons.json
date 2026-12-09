@@ -37,7 +37,7 @@
       "type": "stat-reveal",
       "narration": "Con one: brutal price swings. Because supply can't budge, waves of panic regularly trigger 50 percent crashes.",
       "durationSec": 6.2,
-      "canvas": "light",
+      "canvas": "deep",
       "accent": "crimson",
       "sfx": "tick",
       "visual": {
@@ -53,8 +53,8 @@
       "type": "timeline",
       "narration": "Con two: it's still young. Gold has survived five thousand years. Bitcoin is only seventeen years old.",
       "durationSec": 6.2,
-      "canvas": "deep",
-      "accent": "gold",
+      "canvas": "light",
+      "accent": "cobalt",
       "sfx": "tick",
       "visual": {
         "heading": "CON #2 · Short Track Record",
@@ -83,8 +83,8 @@
       "type": "punch-beat",
       "narration": "Con three: government policy. Countries can't shut Bitcoin down, but they can hike taxes and restrict banks.",
       "durationSec": 6.2,
-      "canvas": "light",
-      "accent": "crimson",
+      "canvas": "deep",
+      "accent": "gold",
       "sfx": "pop",
       "visual": {
         "icon": "lock",
@@ -99,7 +99,7 @@
       "type": "split-compare",
       "narration": "Con four: zero cash flow. Unlike rental homes or businesses, Bitcoin pays no rent and no dividends.",
       "durationSec": 6.2,
-      "canvas": "deep",
+      "canvas": "light",
       "accent": "crimson",
       "sfx": "whoosh",
       "visual": {
@@ -131,8 +131,8 @@
       "type": "punch-beat",
       "narration": "Bitcoin isn't magic, and it isn't a get-rich-quick ticket. It's unprintable money with real pros and cons.",
       "durationSec": 6.2,
-      "canvas": "pop",
-      "accent": "ivory",
+      "canvas": "deep",
+      "accent": "orange",
       "sfx": "pop",
       "visual": {
         "icon": "bitcoin",

@@ -37,8 +37,8 @@
       "type": "timeline",
       "narration": "Gutenberg freed books in the 1440s. In 1689, John Locke sparked the separation of church and state.",
       "durationSec": 6.2,
-      "canvas": "light",
-      "accent": "cobalt",
+      "canvas": "deep",
+      "accent": "gold",
       "sfx": "tick",
       "visual": {
         "heading": "Breaking Three Monopolies",
@@ -67,8 +67,8 @@
       "type": "title-card",
       "narration": "We broke two royal monopolies, yet kept the third. Even today, politicians still control our money.",
       "durationSec": 5.9,
-      "canvas": "deep",
-      "accent": "gold",
+      "canvas": "light",
+      "accent": "crimson",
       "sfx": "whoosh",
       "visual": {
         "kicker": "THE UNFINISHED SHIFT",
@@ -81,8 +81,8 @@
       "type": "quote-moment",
       "narration": "Nobel economist Friedrich Hayek saw it coming in 1984. Good money can't survive under political control.",
       "durationSec": 5.9,
-      "canvas": "light",
-      "accent": "cobalt",
+      "canvas": "deep",
+      "accent": "gold",
       "sfx": "chime",
       "visual": {
         "quote": "We shall never have good money again until we take it out of the hands of government.",
@@ -96,7 +96,7 @@
       "type": "diagram-flow",
       "narration": "Politicians always face pressure to spend and print. Open code replaces human promises with public math.",
       "durationSec": 5.9,
-      "canvas": "deep",
+      "canvas": "light",
       "accent": "emerald",
       "sfx": "whoosh",
       "visual": {
@@ -111,8 +111,8 @@
       "type": "punch-beat",
       "narration": "In 2009, Bitcoin finally separated state and money. Twenty million of 21 million exist, strictly unprintable forever.",
       "durationSec": 6.2,
-      "canvas": "pop",
-      "accent": "ivory",
+      "canvas": "deep",
+      "accent": "orange",
       "sfx": "pop",
       "visual": {
         "icon": "bitcoin",

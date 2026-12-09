@@ -7,11 +7,14 @@ import { FONTS, getLayoutMetrics, type CanvasTheme } from "../lib/theme";
 interface KineticCaptionsProps {
   wordTimings: WordTiming[];
   canvasTheme: CanvasTheme;
+  /** Optional scene duration in frames so final chunk fades gently without abrupt snap */
+  durationFrames?: number;
 }
 
 export const KineticCaptions: React.FC<KineticCaptionsProps> = ({
   wordTimings,
   canvasTheme,
+  durationFrames,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
@@ -55,13 +58,23 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({
   const chunkEntrance = spring({
     frame: Math.max(0, frame - chunkStartFrame),
     fps,
-    config: { damping: 14, stiffness: 280, mass: 0.55 },
+    config: { damping: 16, stiffness: 240, mass: 0.55 },
   });
 
-  const translateY = interpolate(chunkEntrance, [0, 1], [16, 0]);
-  const opacity = interpolate(chunkEntrance, [0, 1], [0.2, 1]);
+  const translateY = interpolate(chunkEntrance, [0, 1], [10, 0]);
+  const enterOpacity = interpolate(chunkEntrance, [0, 1], [0.35, 1]);
+  const tailFade =
+    durationFrames !== undefined && durationFrames > 12
+      ? interpolate(
+          frame,
+          [durationFrames - 6, durationFrames],
+          [1, 0],
+          { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
+        )
+      : 1;
+  const opacity = enterOpacity * tailFade;
 
-  // Crisp 8-direction outline + drop shadow for frameless high-contrast readability
+  // Crisp 8-direction outline + soft shadow for frameless readability on any morphed canvas
   const s = canvasTheme.captionStroke;
   const strokeShadow = [
     `-3px -3px 0 ${s}`,
@@ -113,12 +126,12 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({
             ? spring({
                 frame: Math.max(0, frame - wordStartFrame),
                 fps,
-                config: { damping: 11, stiffness: 320, mass: 0.45 },
+                config: { damping: 12, stiffness: 300, mass: 0.45 },
               })
             : 0;
 
-          const scale = isActive ? interpolate(pop, [0, 1], [1.0, 1.14]) : 1.0;
-          const liftY = isActive ? interpolate(pop, [0, 1], [0, -4]) : 0;
+          const scale = isActive ? interpolate(pop, [0, 1], [1.0, 1.12]) : 1.0;
+          const liftY = isActive ? interpolate(pop, [0, 1], [0, -3]) : 0;
 
           return (
             <span
@@ -140,7 +153,7 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({
                   : canvasTheme.captionText,
                 transform: `translateY(${liftY}px) scale(${scale})`,
                 boxShadow: isActive
-                  ? "0 8px 22px rgba(0, 0, 0, 0.28)"
+                  ? "0 8px 22px rgba(0, 0, 0, 0.24)"
                   : "none",
                 textShadow: isActive ? "none" : strokeShadow,
               }}
