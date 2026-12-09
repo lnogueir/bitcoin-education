@@ -13,7 +13,7 @@
   "social": {
     "youtubeTitle": "Beachfront Home vs. Tech Stocks vs. Bitcoin (7 Rare Traits)",
     "description": "Real estate brings property taxes and slow sales, and tech stocks face rivals or CEO scandals. Unprintable breaks down the 7 rare traits that make Bitcoin stand out—from 100% uptime since 2013 to 12 backup words.",
-    "hashtags": ["#Unprintable", "#Bitcoin", "#Investing", "#RealEstate", "#Stocks"]
+    "hashtags": ["#Investing", "#RealEstate", "#Stocks", "#PersonalFinance", "#MoneyExplained"]
   },
   "scenes": [
     {
@@ -27,8 +27,8 @@
       "visual": {
         "icon": "flame",
         "kicker": "REAL-WORLD TRADE-OFFS",
-        "headline": "Try Selling 1% Sunday",
-        "highlightWord": "1% Sunday",
+        "headline": "Try Selling 1% on Sunday",
+        "highlightWord": "1% on Sunday",
         "subtext": "Every scarce asset has a catch"
       }
     },
