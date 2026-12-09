@@ -4,7 +4,7 @@
   "locale": "en",
   "series": "PLAIN MONEY",
   "title": "The Silent Tax on Your Paycheck",
-  "hook": "One paycheck bought a house fifty years ago. Today, two full paychecks barely cover rent and groceries.",
+  "hook": "Fifty years ago, one paycheck bought a house. Today, two full incomes barely cover rent and groceries.",
   "bridge": "everyday-economics",
   "cta": {
     "headline": "Keep What You Earn",
@@ -12,69 +12,39 @@
   },
   "social": {
     "youtubeTitle": "Why Working Harder Feels Like Falling Behind (The Silent Tax)",
-    "description": "Since 1971, a single US dollar has lost 85% of what it buys—and newly printed money never reaches everyone equally. Plain Money explains the silent tax hiding inside everyday prices.",
+    "description": "Since 1971, a single US dollar has lost 85% of what it buys—and newly printed money never reaches everyone equally. Plain Money explains why Bitcoin offers a measuring stick that never shrinks.",
     "hashtags": ["#PlainMoney", "#Inflation", "#Money", "#PersonalFinance", "#Bitcoin"]
   },
   "scenes": [
     {
       "id": "hook",
       "type": "punch-beat",
-      "narration": "One paycheck bought a house fifty years ago.",
-      "durationSec": 2.8,
+      "narration": "Fifty years ago, one paycheck bought a house. Today, two full incomes barely cover rent and groceries.",
+      "durationSec": 6.1,
       "canvas": "alert",
       "accent": "ivory",
       "sfx": "pop",
       "visual": {
         "icon": "money",
-        "kicker": "EVERYDAY REALITY",
-        "headline": "One Paycheck Bought a Home",
-        "highlightWord": "One",
-        "subtext": "Back in the 1970s"
-      }
-    },
-    {
-      "id": "today-stretch",
-      "type": "punch-beat",
-      "narration": "Today, two full paychecks barely cover rent and groceries.",
-      "durationSec": 3.1,
-      "canvas": "light",
-      "accent": "crimson",
-      "sfx": "tick",
-      "visual": {
-        "icon": "flame",
-        "kicker": "TODAY",
-        "headline": "Two Incomes Feel Stretched",
-        "highlightWord": "Stretched",
-        "subtext": "Groceries and homes keep climbing"
-      }
-    },
-    {
-      "id": "not-lazy",
-      "type": "title-card",
-      "narration": "You are not lazy. Your money is quietly shrinking.",
-      "durationSec": 3.1,
-      "canvas": "deep",
-      "accent": "gold",
-      "sfx": "whoosh",
-      "visual": {
         "kicker": "THE SILENT TAX",
-        "headline": "Your Money Is Shrinking",
-        "subtitle": "And nobody voted for it"
+        "headline": "One Paycheck vs. Two",
+        "highlightWord": "Two",
+        "subtext": "Why working harder still feels behind"
       }
     },
     {
       "id": "dollar-drop",
       "type": "stat-reveal",
-      "narration": "Since 1971, the US dollar lost 85 percent of its strength.",
-      "durationSec": 3.8,
-      "canvas": "alert",
-      "accent": "gold",
+      "narration": "You are not lazy. Since 1971, the US dollar lost 85 percent of what it buys.",
+      "durationSec": 5.8,
+      "canvas": "light",
+      "accent": "crimson",
       "sfx": "tick",
       "visual": {
         "kicker": "WHAT A DOLLAR BUYS",
         "value": "-85%",
         "unit": "SINCE 1971",
-        "label": "Lost from every saved dollar",
+        "label": "A dollar now buys just 13¢ of 1971 groceries",
         "sublabel": "Even in the world's strongest currency",
         "comparison": {
           "fromLabel": "1971 Dollar",
@@ -86,26 +56,10 @@
       }
     },
     {
-      "id": "thirteen-cents",
-      "type": "punch-beat",
-      "narration": "A dollar now buys thirteen cents of 1971 groceries.",
-      "durationSec": 3.1,
-      "canvas": "light",
-      "accent": "crimson",
-      "sfx": "pop",
-      "visual": {
-        "icon": "scale",
-        "kicker": "THE MELTING BUCK",
-        "headline": "$1 Now Buys 13¢",
-        "highlightWord": "13¢",
-        "subtext": "Compared to a 1971 dollar"
-      }
-    },
-    {
       "id": "keynes-quote",
       "type": "quote-moment",
-      "narration": "Famous economist John Keynes admitted rising prices quietly take your saved wealth.",
-      "durationSec": 4.1,
+      "narration": "Even economist John Keynes warned about this in 1919. Rising prices quietly tax your savings.",
+      "durationSec": 5.4,
       "canvas": "deep",
       "accent": "gold",
       "sfx": "chime",
@@ -117,26 +71,10 @@
       }
     },
     {
-      "id": "unfair-line",
-      "type": "punch-beat",
-      "narration": "Worse, newly printed cash never reaches everyone at once.",
-      "durationSec": 3.1,
-      "canvas": "pop",
-      "accent": "ivory",
-      "sfx": "pop",
-      "visual": {
-        "icon": "bolt",
-        "kicker": "HIDDEN CATCH",
-        "headline": "New Cash Isn't Fair",
-        "highlightWord": "Fair",
-        "subtext": "Some get it early. You get higher bills."
-      }
-    },
-    {
       "id": "first-vs-last",
       "type": "split-compare",
-      "narration": "Owners of homes and stocks rise first. Paycheck savers pay last.",
-      "durationSec": 3.8,
+      "narration": "Worse, new cash never reaches everyone equally. Home and stock owners rise first. Paycheck savers pay last.",
+      "durationSec": 6.1,
       "canvas": "light",
       "accent": "crimson",
       "sfx": "whoosh",
@@ -147,7 +85,7 @@
           "badge": "FIRST IN LINE",
           "points": [
             "Own homes and stocks",
-            "Prices jump early",
+            "Prices rise early",
             "Savings stay ahead"
           ],
           "tone": "gold"
@@ -156,8 +94,8 @@
           "label": "Paycheck Savers",
           "badge": "LAST IN LINE",
           "points": [
-            "Keep savings in cash",
-            "Pay more for rent",
+            "Save in cash",
+            "Pay higher rent",
             "Groceries climb faster"
           ],
           "tone": "crimson"
@@ -167,46 +105,46 @@
     {
       "id": "shrinking-ruler",
       "type": "punch-beat",
-      "narration": "Try building a bridge if an inch shrank every year.",
-      "durationSec": 3.5,
+      "narration": "Imagine building a bridge if an inch shrank every year. That is our money today.",
+      "durationSec": 5.4,
       "canvas": "deep",
-      "accent": "orange",
+      "accent": "gold",
       "sfx": "tick",
       "visual": {
         "icon": "scale",
         "kicker": "BROKEN RULER",
         "headline": "Imagine a Shrinking Inch",
         "highlightWord": "Shrinking",
-        "subtext": "Money is our measuring stick"
+        "subtext": "Money is how we measure our time"
       }
     },
     {
-      "id": "fixed-measuring-stick",
-      "type": "stat-reveal",
-      "narration": "Bitcoin offers a ruler that never shrinks: 21 million max.",
-      "durationSec": 3.5,
+      "id": "bitcoin-ruler",
+      "type": "punch-beat",
+      "narration": "Bitcoin fixes the ruler with hard math. Only 21 million will ever exist, never watered down.",
+      "durationSec": 5.8,
       "canvas": "pop",
       "accent": "ivory",
       "sfx": "pop",
       "visual": {
+        "icon": "bitcoin",
         "kicker": "FIXED MEASURING STICK",
-        "value": "21M",
-        "unit": "NEVER MORE",
-        "label": "Total bitcoin that can ever exist",
-        "sublabel": "Open math anyone can check"
+        "headline": "21 Million. Never Shrunk.",
+        "highlightWord": "21 Million.",
+        "subtext": "Open math anyone can verify"
       }
     },
     {
-      "id": "store-time",
+      "id": "protect-time",
       "type": "punch-beat",
-      "narration": "Money should protect your time, not melt it.",
-      "durationSec": 2.8,
+      "narration": "Your paycheck is stored hours of your life. Money should protect that time.",
+      "durationSec": 4.7,
       "canvas": "light",
       "accent": "emerald",
       "sfx": "tick",
       "visual": {
         "icon": "shield",
-        "kicker": "SIMPLE IDEA",
+        "kicker": "SIMPLE PRINCIPLE",
         "headline": "Protect Your Hard Work",
         "highlightWord": "Protect",
         "subtext": "Your hours shouldn't melt away"
@@ -215,8 +153,8 @@
     {
       "id": "cta",
       "type": "call-to-action",
-      "narration": "Next: how Roman emperors started this exact trick in silver.",
-      "durationSec": 3.5,
+      "narration": "Next: how Roman emperors started this exact trick in silver. Follow Plain Money.",
+      "durationSec": 4.7,
       "canvas": "deep",
       "accent": "gold",
       "sfx": "chime",

@@ -8,6 +8,8 @@ import {
   getLayoutMetrics,
   type CanvasTheme,
 } from "../lib/theme";
+import { SCENE_TRANSITION_FRAMES } from "../lib/timing";
+import { BitcoinLogo } from "./BitcoinLogo";
 
 interface SceneSpan {
   id: string;
@@ -31,15 +33,16 @@ export const TopChrome: React.FC<TopChromeProps> = ({
   const { width, height } = useVideoConfig();
   const layout = getLayoutMetrics(width, height);
 
-  // Pick the latest scene that has started (handles transition overlap cleanly)
-  let rawIndex = -1;
+  // Switch active beat cleanly at the 50% transition midpoint
+  const midpointOffset = Math.floor(SCENE_TRANSITION_FRAMES / 2);
+  let activeIdx = 0;
   for (let i = 0; i < scenes.length; i++) {
     const s = scenes[i];
-    if (s && frame >= s.startFrame && frame < s.startFrame + s.durationFrames) {
-      rawIndex = i;
+    if (s && frame >= s.startFrame + (i > 0 ? midpointOffset : 0)) {
+      activeIdx = i;
     }
   }
-  const currentSceneNumber = rawIndex === -1 ? scenes.length : rawIndex + 1;
+  const currentSceneNumber = scenes.length === 0 ? 0 : activeIdx + 1;
 
   return (
     <div
@@ -111,26 +114,19 @@ export const TopChrome: React.FC<TopChromeProps> = ({
             color: canvasTheme.badgeText,
             border: `2px solid ${canvasTheme.badgeBorder}`,
             borderRadius: 999,
-            padding: layout.isPortrait ? "8px 18px" : "6px 16px",
+            padding: layout.isPortrait ? "7px 18px 7px 10px" : "5px 16px 5px 8px",
             boxShadow: canvasTheme.isDark
               ? "0 6px 18px rgba(0,0,0,0.28)"
               : "0 4px 0 rgba(17,19,24,0.16)",
           }}
         >
-          <span
-            style={{
-              width: 9,
-              height: 9,
-              borderRadius: 999,
-              backgroundColor:
-                canvasTheme.mood === "pop"
-                  ? "#FF6B00"
-                  : canvasTheme.mood === "alert"
-                    ? "#B81D38"
-                    : canvasTheme.accent,
-              display: "inline-block",
-              flexShrink: 0,
-            }}
+          <BitcoinLogo
+            size={layout.isPortrait ? 26 : 22}
+            variant={
+              canvasTheme.mood === "pop" || canvasTheme.mood === "alert"
+                ? "ink"
+                : "coin"
+            }
           />
           <span
             style={{

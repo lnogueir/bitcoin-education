@@ -4,7 +4,7 @@
   "locale": "en",
   "series": "PLAIN MONEY",
   "title": "Why Bitcoin Works Like the Printing Press",
-  "hook": "In 1440, copying one book took months by hand. Whoever controlled the scribes controlled what everyone read.",
+  "hook": "Before 1450, copying one book took months by hand. Whoever owned the scribes owned truth.",
   "bridge": "history-philosophy",
   "cta": {
     "headline": "New Tools Change History",
@@ -12,47 +12,31 @@
   },
   "social": {
     "youtubeTitle": "Why Bitcoin Works Like the 1450 Printing Press",
-    "description": "Gutenberg didn't ask kings for permission to print books—he built a machine that made blocking them impossible. Plain Money breaks down why Bitcoin applies that exact same shift to money.",
+    "description": "Gutenberg didn't beg kings for free speech—he built a machine that made bans impossible. Plain Money explains why Bitcoin is the printing press for money.",
     "hashtags": ["#PlainMoney", "#History", "#PrintingPress", "#Bitcoin", "#MoneyExplained"]
   },
   "scenes": [
     {
       "id": "hook",
       "type": "punch-beat",
-      "narration": "In 1440, copying one book took months.",
-      "durationSec": 2.6,
+      "narration": "Before 1450, copying one book took months by hand. Whoever owned the scribes owned truth.",
+      "durationSec": 5.4,
       "canvas": "deep",
       "accent": "gold",
       "sfx": "pop",
       "visual": {
         "icon": "clock",
         "kicker": "BEFORE 1450",
-        "headline": "One Book Took Months",
-        "highlightWord": "Months",
-        "subtext": "Copied slowly by royal scribes"
-      }
-    },
-    {
-      "id": "royal-filter",
-      "type": "punch-beat",
-      "narration": "Whoever controlled the scribes controlled what everyone read.",
-      "durationSec": 2.8,
-      "canvas": "alert",
-      "accent": "ivory",
-      "sfx": "tick",
-      "visual": {
-        "icon": "lock",
-        "kicker": "TOTAL FILTER",
         "headline": "Gatekeepers Owned Truth",
         "highlightWord": "Gatekeepers",
-        "subtext": "One stamp could erase ideas"
+        "subtext": "One book took months to copy"
       }
     },
     {
       "id": "gutenberg",
       "type": "title-card",
-      "narration": "Gutenberg didn't beg kings for permission to print books.",
-      "durationSec": 3.1,
+      "narration": "Johannes Gutenberg didn't beg kings for free speech. He built a machine that made bans impossible.",
+      "durationSec": 5.8,
       "canvas": "light",
       "accent": "cobalt",
       "sfx": "whoosh",
@@ -63,26 +47,10 @@
       }
     },
     {
-      "id": "new-tool",
-      "type": "punch-beat",
-      "narration": "He built a machine that made blocking books impossible.",
-      "durationSec": 3.1,
-      "canvas": "pop",
-      "accent": "ivory",
-      "sfx": "pop",
-      "visual": {
-        "icon": "bolt",
-        "kicker": "DESIGN OVER POLITICS",
-        "headline": "Too Fast to Block",
-        "highlightWord": "Block",
-        "subtext": "Books spread faster than bans"
-      }
-    },
-    {
       "id": "gutenberg-to-bitcoin",
       "type": "timeline",
-      "narration": "First the press freed books. Later the internet freed global speech.",
-      "durationSec": 3.8,
+      "narration": "First the press freed books. Then the internet freed global speech. Gatekeepers simply faded.",
+      "durationSec": 5.0,
       "canvas": "deep",
       "accent": "gold",
       "sfx": "tick",
@@ -109,28 +77,12 @@
       }
     },
     {
-      "id": "money-stuck",
-      "type": "punch-beat",
-      "narration": "Yet money stayed stuck back in the 1440s.",
-      "durationSec": 2.8,
-      "canvas": "alert",
-      "accent": "gold",
-      "sfx": "pop",
-      "visual": {
-        "icon": "money",
-        "kicker": "STILL GATEKEPT",
-        "headline": "Money Never Upgraded",
-        "highlightWord": "Never",
-        "subtext": "Still controlled from the top"
-      }
-    },
-    {
       "id": "books-vs-money",
       "type": "split-compare",
-      "narration": "Every digital payment passes through banks that can block or reverse it.",
-      "durationSec": 4.1,
-      "canvas": "light",
-      "accent": "crimson",
+      "narration": "Yet money stayed stuck in 1440. Every digital payment runs through banks that can block or reverse it.",
+      "durationSec": 6.1,
+      "canvas": "alert",
+      "accent": "ivory",
       "sfx": "whoosh",
       "visual": {
         "heading": "Same Old Bottleneck",
@@ -159,10 +111,10 @@
     {
       "id": "trust-quote",
       "type": "quote-moment",
-      "narration": "Bitcoin's creator nailed the problem: old money needs too much trust.",
-      "durationSec": 3.8,
-      "canvas": "deep",
-      "accent": "gold",
+      "narration": "In 2009, Bitcoin's creator spotted the real flaw. Old money requires way too much trust.",
+      "durationSec": 5.4,
+      "canvas": "light",
+      "accent": "cobalt",
       "sfx": "chime",
       "visual": {
         "quote": "The root problem with old money is all the trust required to make it work.",
@@ -172,59 +124,43 @@
       }
     },
     {
+      "id": "bitcoin-press",
+      "type": "punch-beat",
+      "narration": "Bitcoin is the printing press for money. Anyone with a laptop can check the 21 million cap.",
+      "durationSec": 6.1,
+      "canvas": "pop",
+      "accent": "ivory",
+      "sfx": "pop",
+      "visual": {
+        "icon": "bitcoin",
+        "kicker": "OPEN VERIFICATION",
+        "headline": "The Printing Press of Money",
+        "highlightWord": "Money",
+        "subtext": "Check the 21M cap on any laptop"
+      }
+    },
+    {
       "id": "open-verification",
       "type": "diagram-flow",
-      "narration": "Bitcoin swapped private bank ledgers for one public list anyone checks.",
-      "durationSec": 3.8,
+      "narration": "It swaps private bank ledgers for one public list. The press freed books. Bitcoin frees savings.",
+      "durationSec": 5.8,
       "canvas": "light",
       "accent": "emerald",
       "sfx": "whoosh",
       "visual": {
         "heading": "No Middleman Required",
         "mode": "centralized-vs-p2p",
-        "caption": "Anyone with a laptop can verify every coin",
+        "caption": "One open ledger verified by everyday people",
         "nodes": ["Private Banks", "Open Public List"]
-      }
-    },
-    {
-      "id": "cap-check",
-      "type": "stat-reveal",
-      "narration": "In minutes, any laptop can verify the 21 million limit.",
-      "durationSec": 3.5,
-      "canvas": "pop",
-      "accent": "ivory",
-      "sfx": "pop",
-      "visual": {
-        "kicker": "CHECK IT YOURSELF",
-        "value": "21M",
-        "unit": "HARD LIMIT",
-        "label": "Verified by everyday people worldwide",
-        "sublabel": "Zero secret printing allowed"
-      }
-    },
-    {
-      "id": "mirror",
-      "type": "punch-beat",
-      "narration": "The press freed knowledge. Bitcoin frees your hard work.",
-      "durationSec": 3.1,
-      "canvas": "deep",
-      "accent": "emerald",
-      "sfx": "tick",
-      "visual": {
-        "icon": "scale",
-        "kicker": "THE BIG SHIFT",
-        "headline": "Press Freed Ideas. Code Freed Cash.",
-        "highlightWord": "Code",
-        "subtext": "No permission needed to save"
       }
     },
     {
       "id": "cta",
       "type": "call-to-action",
-      "narration": "Next: why working harder still feels like falling behind.",
-      "durationSec": 3.2,
-      "canvas": "light",
-      "accent": "cobalt",
+      "narration": "Next: the silent tax making paychecks feel smaller every year. Follow Plain Money.",
+      "durationSec": 4.7,
+      "canvas": "deep",
+      "accent": "gold",
       "sfx": "chime",
       "visual": {
         "headline": "New Tools Change History",

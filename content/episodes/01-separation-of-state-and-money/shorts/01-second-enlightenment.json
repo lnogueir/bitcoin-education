@@ -4,7 +4,7 @@
   "locale": "en",
   "series": "PLAIN MONEY",
   "title": "Church, Books, and Money: The Last Monopoly",
-  "hook": "Kings once owned your church, your books, and your money. We freed two and forgot the third.",
+  "hook": "For most of history, kings controlled three things: your church, your books, and your money.",
   "bridge": "history-philosophy",
   "cta": {
     "headline": "Rules Without Rulers",
@@ -12,15 +12,15 @@
   },
   "social": {
     "youtubeTitle": "Kings Once Owned Church, Books, and Money. One Never Changed.",
-    "description": "History freed books with the printing press and separated church from state. Yet one monopoly stayed in political hands: money. Plain Money explains how Bitcoin fits into that 400-year story in plain English, with zero hype.",
+    "description": "History freed books with the printing press and separated church from state. Yet one monopoly stayed in political hands: money. Plain Money explains how Bitcoin completes that 400-year shift in plain English, with zero hype.",
     "hashtags": ["#PlainMoney", "#History", "#Economics", "#Bitcoin", "#MoneyExplained"]
   },
   "scenes": [
     {
       "id": "hook",
       "type": "punch-beat",
-      "narration": "Kings once owned your church, books, and money.",
-      "durationSec": 2.8,
+      "narration": "For most of history, kings controlled three things: your church, your books, and your money.",
+      "durationSec": 5.4,
       "canvas": "alert",
       "accent": "ivory",
       "sfx": "pop",
@@ -33,56 +33,10 @@
       }
     },
     {
-      "id": "two-freed",
-      "type": "punch-beat",
-      "narration": "We freed two. We forgot the third.",
-      "durationSec": 2.5,
-      "canvas": "light",
-      "accent": "crimson",
-      "sfx": "tick",
-      "visual": {
-        "icon": "lock",
-        "kicker": "400 YEARS LATER",
-        "headline": "Two Freed. One Left.",
-        "highlightWord": "One",
-        "subtext": "Guess which one stayed locked"
-      }
-    },
-    {
-      "id": "old-world",
-      "type": "title-card",
-      "narration": "For centuries, questioning any of the three meant jail.",
-      "durationSec": 3.1,
-      "canvas": "deep",
-      "accent": "gold",
-      "sfx": "whoosh",
-      "visual": {
-        "kicker": "BEFORE THE 1400S",
-        "headline": "Total Royal Control",
-        "subtitle": "Faith, speech, and cash under one roof"
-      }
-    },
-    {
-      "id": "books-freed",
-      "type": "punch-beat",
-      "narration": "In 1450, the printing press took books away from kings.",
-      "durationSec": 3.5,
-      "canvas": "pop",
-      "accent": "ivory",
-      "sfx": "pop",
-      "visual": {
-        "icon": "bolt",
-        "kicker": "1450",
-        "headline": "Books Broke Free",
-        "highlightWord": "Free",
-        "subtext": "The printing press changed everything"
-      }
-    },
-    {
       "id": "enlightenment-arc",
       "type": "timeline",
-      "narration": "By 1689, thinkers separated church and state. Power finally had limits.",
-      "durationSec": 3.8,
+      "narration": "Humanity slowly broke two of them. The printing press freed books. Later, thinkers separated church and state.",
+      "durationSec": 6.1,
       "canvas": "light",
       "accent": "cobalt",
       "sfx": "tick",
@@ -110,27 +64,25 @@
     },
     {
       "id": "one-left",
-      "type": "punch-beat",
-      "narration": "Yet one huge power stayed tied to politicians: money.",
-      "durationSec": 3.1,
-      "canvas": "alert",
+      "type": "title-card",
+      "narration": "Yet the third monopoly stayed untouched. Even in modern democracies, politicians still control our money.",
+      "durationSec": 5.4,
+      "canvas": "deep",
       "accent": "gold",
-      "sfx": "pop",
+      "sfx": "whoosh",
       "visual": {
-        "icon": "money",
-        "kicker": "THE MISSING PIECE",
-        "headline": "Politics Kept Money",
-        "highlightWord": "Money",
-        "subtext": "The last royal monopoly"
+        "kicker": "THE UNFINISHED STORY",
+        "headline": "Politicians Kept Money",
+        "subtitle": "One royal power never got a limit"
       }
     },
     {
       "id": "hayek-quote",
       "type": "quote-moment",
-      "narration": "Nobel winner Friedrich Hayek gave a stark warning in 1984 about governments.",
-      "durationSec": 4.1,
-      "canvas": "deep",
-      "accent": "gold",
+      "narration": "Nobel winner Friedrich Hayek warned us in 1984. We won't have good money under political control.",
+      "durationSec": 5.8,
+      "canvas": "light",
+      "accent": "cobalt",
       "sfx": "chime",
       "visual": {
         "quote": "We shall never have good money again until we take it out of the hands of government.",
@@ -140,27 +92,11 @@
       }
     },
     {
-      "id": "bitcoin-limit",
-      "type": "stat-reveal",
-      "narration": "Then in 2009, Bitcoin launched with one clear math limit.",
-      "durationSec": 3.5,
-      "canvas": "pop",
-      "accent": "ivory",
-      "sfx": "pop",
-      "visual": {
-        "kicker": "LAUNCHED IN 2009",
-        "value": "21M",
-        "unit": "MAX COINS",
-        "label": "Hard math limit built into code",
-        "sublabel": "No leader can ever print extra"
-      }
-    },
-    {
       "id": "architecture-shift",
       "type": "diagram-flow",
-      "narration": "Instead of trusting politicians, anyone can check the open network themselves.",
-      "durationSec": 3.8,
-      "canvas": "light",
+      "narration": "Politicians face endless pressure to print more cash. An open network replaces trust with math.",
+      "durationSec": 5.4,
+      "canvas": "deep",
       "accent": "emerald",
       "sfx": "whoosh",
       "visual": {
@@ -171,15 +107,31 @@
       }
     },
     {
-      "id": "two-eras",
-      "type": "split-compare",
-      "narration": "Good rules don't erase government. They simply draw fair, healthy boundaries.",
-      "durationSec": 3.8,
-      "canvas": "deep",
-      "accent": "emerald",
+      "id": "bitcoin-payoff",
+      "type": "punch-beat",
+      "narration": "That is why Bitcoin launched in 2009. Only 21 million will ever exist, under open rules.",
+      "durationSec": 5.8,
+      "canvas": "pop",
+      "accent": "ivory",
       "sfx": "pop",
       "visual": {
-        "heading": "Two Ways to Run Money",
+        "icon": "bitcoin",
+        "kicker": "LAUNCHED IN 2009",
+        "headline": "Rules, Not Rulers",
+        "highlightWord": "Rules,",
+        "subtext": "21 million cap nobody can change"
+      }
+    },
+    {
+      "id": "two-eras",
+      "type": "split-compare",
+      "narration": "Separating state and money doesn't erase government. It draws healthy boundaries, just like free speech.",
+      "durationSec": 5.4,
+      "canvas": "light",
+      "accent": "emerald",
+      "sfx": "whoosh",
+      "visual": {
+        "heading": "Healthy Boundaries",
         "left": {
           "label": "Government Money",
           "badge": "TRUST RULERS",
@@ -203,26 +155,10 @@
       }
     },
     {
-      "id": "three-freedoms",
-      "type": "punch-beat",
-      "narration": "First came free belief. Next came free speech. Now money.",
-      "durationSec": 3.5,
-      "canvas": "light",
-      "accent": "orange",
-      "sfx": "tick",
-      "visual": {
-        "icon": "globe",
-        "kicker": "THE BIG PATTERN",
-        "headline": "Rules, Not Rulers",
-        "highlightWord": "Rules,",
-        "subtext": "Belief, speech, and now savings"
-      }
-    },
-    {
       "id": "cta",
       "type": "call-to-action",
-      "narration": "Next up: how Bitcoin mirrors the 1450 printing press.",
-      "durationSec": 3.2,
+      "narration": "Next, see how Bitcoin mirrors the 1450 printing press. Follow Plain Money for more.",
+      "durationSec": 5.0,
       "canvas": "deep",
       "accent": "gold",
       "sfx": "chime",

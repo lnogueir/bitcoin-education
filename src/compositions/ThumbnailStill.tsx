@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, useVideoConfig } from "remotion";
 import type { ShortScript } from "../schema/episode";
 import { EditorialBackdrop } from "../components/EditorialBackdrop";
+import { BitcoinLogo } from "../components/BitcoinLogo";
 import {
   BRIDGE_LABELS,
   CHANNEL_BRAND,
@@ -69,22 +70,18 @@ export const ThumbnailStill: React.FC<ThumbnailStillProps> = ({ short }) => {
             style={{
               display: "inline-flex",
               alignItems: "center",
-              gap: 14,
+              gap: 12,
               backgroundColor: COLORS.orange,
               color: COLORS.ink,
               border: `3px solid ${COLORS.ink}`,
               borderRadius: 18,
-              padding: layout.isPortrait ? "14px 26px" : "10px 22px",
+              padding: layout.isPortrait ? "12px 26px 12px 18px" : "9px 22px 9px 14px",
               boxShadow: "0 8px 0 rgba(17, 19, 24, 0.2)",
             }}
           >
-            <span
-              style={{
-                width: 14,
-                height: 14,
-                borderRadius: 999,
-                backgroundColor: COLORS.ink,
-              }}
+            <BitcoinLogo
+              size={layout.isPortrait ? 30 : 24}
+              variant="ink"
             />
             <span
               style={{

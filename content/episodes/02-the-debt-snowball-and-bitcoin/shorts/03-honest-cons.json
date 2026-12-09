@@ -4,7 +4,7 @@
   "locale": "en",
   "series": "PLAIN MONEY",
   "title": "4 Real Risks of Bitcoin",
-  "hook": "Before you ever buy Bitcoin, hear the four real risks. Anyone calling it risk-free is selling you something.",
+  "hook": "Before you buy Bitcoin, hear the four real risks. Anyone promising zero risk is selling something.",
   "bridge": "investor-thesis",
   "cta": {
     "headline": "Think For Yourself",
@@ -19,8 +19,8 @@
     {
       "id": "hook",
       "type": "punch-beat",
-      "narration": "Before you buy Bitcoin, hear the 4 real risks.",
-      "durationSec": 3.0,
+      "narration": "Before you buy Bitcoin, hear the four real risks. Anyone promising zero risk is selling something.",
+      "durationSec": 5.8,
       "canvas": "alert",
       "accent": "ivory",
       "sfx": "pop",
@@ -33,60 +33,28 @@
       }
     },
     {
-      "id": "sales-warning",
-      "type": "punch-beat",
-      "narration": "Anyone calling it risk-free is selling you something.",
-      "durationSec": 2.8,
+      "id": "con-volatility",
+      "type": "stat-reveal",
+      "narration": "Risk one: wild price swings. Because supply is fixed, fear can drop the price 50 percent fast.",
+      "durationSec": 6.1,
       "canvas": "light",
       "accent": "crimson",
       "sfx": "tick",
       "visual": {
-        "icon": "scale",
-        "kicker": "RED FLAG",
-        "headline": "Nothing Is Risk-Free",
-        "highlightWord": "Risk-Free",
-        "subtext": "Know the downsides first"
-      }
-    },
-    {
-      "id": "con-volatility",
-      "type": "stat-reveal",
-      "narration": "Risk one: wild price swings. Drops of 50 percent happen.",
-      "durationSec": 3.5,
-      "canvas": "deep",
-      "accent": "crimson",
-      "sfx": "pop",
-      "visual": {
         "kicker": "RISK #1 · WILD SWINGS",
         "value": "±50%",
         "unit": "PRICE DROPS",
-        "label": "Huge ups and downs every few years",
-        "sublabel": "Bad fit for next month's rent money"
-      }
-    },
-    {
-      "id": "why-swings",
-      "type": "punch-beat",
-      "narration": "With fixed supply, every wave of fear hits the price.",
-      "durationSec": 3.5,
-      "canvas": "alert",
-      "accent": "gold",
-      "sfx": "tick",
-      "visual": {
-        "icon": "bolt",
-        "kicker": "WHY IT JUMPS",
-        "headline": "Fixed Supply = Big Waves",
-        "highlightWord": "Waves",
-        "subtext": "Don't put short-term cash here"
+        "label": "Fixed supply turns fear into big waves",
+        "sublabel": "Never put next month's rent here"
       }
     },
     {
       "id": "con-track-record",
       "type": "timeline",
-      "narration": "Risk two: short track record. Bitcoin is only eighteen years old.",
-      "durationSec": 3.8,
-      "canvas": "light",
-      "accent": "cobalt",
+      "narration": "Risk two: a short track record. Gold survived 5,000 years. Bitcoin is only eighteen years old.",
+      "durationSec": 5.8,
+      "canvas": "deep",
+      "accent": "gold",
       "sfx": "tick",
       "visual": {
         "heading": "RISK #2 · Short Track Record",
@@ -111,58 +79,26 @@
       }
     },
     {
-      "id": "age-gap",
-      "type": "punch-beat",
-      "narration": "Gold survived five thousand years. Bitcoin is still young.",
-      "durationSec": 3.1,
-      "canvas": "deep",
-      "accent": "gold",
-      "sfx": "pop",
-      "visual": {
-        "icon": "clock",
-        "kicker": "TIME TEST",
-        "headline": "18 Years vs. 5,000",
-        "highlightWord": "18 Years",
-        "subtext": "Still proving it lasts for decades"
-      }
-    },
-    {
       "id": "risk-3-rules",
       "type": "punch-beat",
-      "narration": "Risk three: governments can raise taxes or tighten bank rules.",
-      "durationSec": 3.5,
-      "canvas": "pop",
-      "accent": "ivory",
+      "narration": "Risk three: changing laws. Governments can raise taxes or make buying through banks much harder.",
+      "durationSec": 5.4,
+      "canvas": "light",
+      "accent": "crimson",
       "sfx": "pop",
       "visual": {
         "icon": "lock",
         "kicker": "RISK #3 · NEW LAWS",
         "headline": "Rules & Taxes Change",
         "highlightWord": "Change",
-        "subtext": "Countries can make buying harder"
-      }
-    },
-    {
-      "id": "risk-4-income",
-      "type": "punch-beat",
-      "narration": "Risk four: Bitcoin pays no rent and no company dividends.",
-      "durationSec": 3.5,
-      "canvas": "light",
-      "accent": "crimson",
-      "sfx": "tick",
-      "visual": {
-        "icon": "money",
-        "kicker": "RISK #4 · NO INCOME",
-        "headline": "Zero Rent or Dividends",
-        "highlightWord": "Zero",
-        "subtext": "It just sits there like gold"
+        "subtext": "Countries can tighten bank links"
       }
     },
     {
       "id": "cons-3-and-4",
       "type": "split-compare",
-      "narration": "Businesses earn profits. Lending Bitcoin out adds extra bank risk.",
-      "durationSec": 3.5,
+      "narration": "Risk four: zero income. Unlike rentals or businesses, Bitcoin pays no rent, no profits, and no dividends.",
+      "durationSec": 6.1,
       "canvas": "deep",
       "accent": "crimson",
       "sfx": "whoosh",
@@ -184,49 +120,49 @@
           "points": [
             "No rent checks",
             "No stock dividends",
-            "Lending adds real risk"
+            "Lending adds bank risk"
           ],
           "tone": "muted"
         }
       }
     },
     {
-      "id": "not-magic",
+      "id": "bitcoin-balanced",
       "type": "punch-beat",
-      "narration": "Bitcoin isn't magic. It's one tool with real tradeoffs.",
-      "durationSec": 3.1,
-      "canvas": "light",
-      "accent": "emerald",
+      "narration": "Bitcoin isn't magic, and it isn't a scam. It is scarce digital money with real tradeoffs.",
+      "durationSec": 5.8,
+      "canvas": "pop",
+      "accent": "ivory",
       "sfx": "pop",
       "visual": {
-        "icon": "scale",
-        "kicker": "KEEP IT CALM",
-        "headline": "Not Magic. Just a Tool.",
-        "highlightWord": "Tool.",
+        "icon": "bitcoin",
+        "kicker": "THE HONEST VIEW",
+        "headline": "Scarce Tool. Real Risks.",
+        "highlightWord": "Scarce Tool.",
         "subtext": "Weigh it calmly beside homes and stocks"
       }
     },
     {
       "id": "clear-eyes",
       "type": "punch-beat",
-      "narration": "Learn both sides first, then decide for yourself.",
-      "durationSec": 2.8,
-      "canvas": "pop",
-      "accent": "ivory",
+      "narration": "Understand both sides before putting a dollar in. Clear eyes always beat hype.",
+      "durationSec": 4.7,
+      "canvas": "light",
+      "accent": "emerald",
       "sfx": "tick",
       "visual": {
-        "icon": "shield",
+        "icon": "scale",
         "kicker": "PLAIN MONEY RULE",
         "headline": "Clear Eyes Beat Hype",
-        "highlightWord": "Clear",
-        "subtext": "Never rush into anything"
+        "highlightWord": "Clear Eyes",
+        "subtext": "Never rush into any investment"
       }
     },
     {
       "id": "cta",
       "type": "call-to-action",
-      "narration": "Follow Plain Money for calm, honest lessons every week.",
-      "durationSec": 3.2,
+      "narration": "Follow Plain Money for calm, honest lessons on money and Bitcoin every week.",
+      "durationSec": 4.7,
       "canvas": "deep",
       "accent": "gold",
       "sfx": "chime",

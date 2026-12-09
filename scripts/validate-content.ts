@@ -256,10 +256,10 @@ export function lintShortForRetention(short: ShortScript): RetentionLintResult {
   }
 
   // 2. Visual pacing: total scene count
-  if (short.scenes.length < 8) {
+  if (short.scenes.length < 7) {
     warnings.push({
       code: "scene-count",
-      message: `Only ${short.scenes.length} scene(s) (< 8 recommended visual beats for high retention)`,
+      message: `Only ${short.scenes.length} scene(s) (< 7 recommended visual beats for smooth narrative flow)`,
     });
   }
 
@@ -289,25 +289,25 @@ export function lintShortForRetention(short: ShortScript): RetentionLintResult {
     }
 
     // 4. Visual pacing: per-scene duration ceiling
-    if (scene.durationSec > 5.0 || estSpeechSec > 5.2) {
+    if (scene.durationSec > 7.2 || estSpeechSec > 7.4) {
       warnings.push({
         code: "scene-duration",
         sceneId: scene.id,
-        message: `Scene "${scene.id}" feels slow (durationSec=${scene.durationSec}s, est speech ~${estSpeechSec}s; keep beats <= 5.0s)`,
+        message: `Scene "${scene.id}" feels slow (durationSec=${scene.durationSec}s, est speech ~${estSpeechSec}s; keep beats <= 7.2s)`,
       });
     }
 
-    // 5. Sentence breathability: max 16 words per spoken sentence
+    // 5. Sentence breathability: max 18 words per spoken sentence
     const sentences = splitSpokenSentences(scene.narration);
     for (const sentence of sentences) {
       const words = countWords(sentence);
-      if (words > 16) {
+      if (words > 18) {
         const preview =
           sentence.length > 56 ? `${sentence.slice(0, 53).trimEnd()}...` : sentence;
         warnings.push({
           code: "sentence-length",
           sceneId: scene.id,
-          message: `Scene "${scene.id}" has a ${words}-word sentence (> 16 words max): "${preview}"`,
+          message: `Scene "${scene.id}" has a ${words}-word sentence (> 18 words max): "${preview}"`,
         });
       }
     }
@@ -316,15 +316,15 @@ export function lintShortForRetention(short: ShortScript): RetentionLintResult {
   // 6. Total runtime sweet spot (non-first scenes absorb transition overlap so total equals sum of spoken beats)
   const estimatedDurationSec = Number(Math.max(0, sumEstSpeechSec).toFixed(1));
 
-  if (estimatedDurationSec < 30) {
+  if (estimatedDurationSec < 34) {
     warnings.push({
       code: "total-runtime",
-      message: `Estimated runtime ~${estimatedDurationSec}s (< 30s sweet-spot floor)`,
+      message: `Estimated runtime ~${estimatedDurationSec}s (< 34s sweet-spot floor)`,
     });
-  } else if (estimatedDurationSec > 52) {
+  } else if (estimatedDurationSec > 56) {
     warnings.push({
       code: "total-runtime",
-      message: `Estimated runtime ~${estimatedDurationSec}s (> 52s sweet-spot ceiling)`,
+      message: `Estimated runtime ~${estimatedDurationSec}s (> 56s sweet-spot ceiling)`,
     });
   }
 

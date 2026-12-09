@@ -93,7 +93,7 @@ export const SplitCompareScene: React.FC<Props> = ({
         ? palette.soft
         : palette.main;
     const badgeBorder = isCrimsonOnAlert
-      ? COLORS.ink
+      ? COLORS.cream
       : palette.main;
     const badgeText = isCrimsonOnAlert
       ? COLORS.ink
@@ -102,6 +102,10 @@ export const SplitCompareScene: React.FC<Props> = ({
         : tone === "gold"
           ? COLORS.ink
           : "#FFFFFF";
+
+    const cardBorderColor = isCrimsonOnAlert
+      ? COLORS.cream
+      : canvasTheme.cardBorder;
 
     const markerBg = isCrimsonOnAlert
       ? COLORS.highlighterYellow
@@ -125,7 +129,7 @@ export const SplitCompareScene: React.FC<Props> = ({
           opacity: cardSpring,
           transform: `translateY(${interpolate(cardSpring, [0, 1], [30, 0])}px)`,
           backgroundColor: canvasTheme.cardBg,
-          border: `2.5px solid ${canvasTheme.cardBorder}`,
+          border: `2.5px solid ${cardBorderColor}`,
           borderTop: `8px solid ${topStripColor}`,
           borderRadius: isCompactPortrait ? 20 : 24,
           padding: isCompactPortrait

@@ -6,9 +6,9 @@ import type {
 } from "../schema/episode";
 
 export const DEFAULT_FPS = 30;
-export const BREATH_PAD_SEC = 0.1;
-export const SCENE_TRANSITION_FRAMES = 7;
-export const DEFAULT_WPM = 178;
+export const BREATH_PAD_SEC = 0.22;
+export const SCENE_TRANSITION_FRAMES = 13;
+export const DEFAULT_WPM = 170;
 
 export interface CaptionChunk {
   words: WordTiming[];

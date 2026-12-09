@@ -189,16 +189,14 @@ function makeValidShort(): ShortScript {
 
 function makePlainEnglishShort(): ShortScript {
   const narrations = [
-    "Ever wonder why your grocery cart costs twice as much today?",
-    "Prices did not just climb alone. Your money got stretched thinner.",
-    "Over the last twenty years, trillions of new bills were printed.",
-    "Every extra bill quietly shrinks the hours you worked to save.",
-    "Paper money has no upper limit. Bitcoin has one fixed ceiling.",
-    "Only twenty-one million bitcoin will ever exist in all of history.",
-    "Thousands of independent computers check that math every ten minutes.",
-    "No bank or politician can secretly add extra coins overnight.",
-    "Your savings represent your time. You deserve rules that never move.",
-    "Next up, see what happens when banks hit the print button.",
+    "Ever wonder why your grocery cart costs twice as much for the exact same food?",
+    "Prices did not just climb alone. The money in your pocket got stretched much thinner.",
+    "Over the last twenty years, trillions of brand-new bills were printed into everyday life.",
+    "Every extra bill quietly shrinks the hours you worked so hard to put aside.",
+    "Paper money has no upper limit at all. Bitcoin runs on one fixed rule.",
+    "Only twenty-one million bitcoin will ever exist, locked into open math from day one.",
+    "Thousands of independent computers check that rule every ten minutes right out in the open.",
+    "Your savings represent your time. Follow along to see what happens when banks hit print.",
   ];
 
   const moods = [
@@ -210,8 +208,6 @@ function makePlainEnglishShort(): ShortScript {
     "deep",
     "light",
     "deep",
-    "pop",
-    "deep",
   ] as const;
 
   const icons = [
@@ -220,11 +216,9 @@ function makePlainEnglishShort(): ShortScript {
     "snowball",
     "clock",
     "scale",
-    "lock",
+    "bitcoin",
     "globe",
     "shield",
-    "bolt",
-    "bottle",
   ] as const;
 
   return ShortScriptSchema.parse({
@@ -233,7 +227,7 @@ function makePlainEnglishShort(): ShortScript {
     locale: "en",
     series: "PLAIN MONEY",
     title: "Why Your Grocery Cart Costs More",
-    hook: "Ever wonder why your grocery cart costs twice as much today?",
+    hook: "Ever wonder why your grocery cart costs twice as much for the exact same food?",
     bridge: "everyday-economics",
     cta: {
       headline: "Protect Your Time",
@@ -250,7 +244,7 @@ function makePlainEnglishShort(): ShortScript {
       accent: idx % 2 === 0 ? ("orange" as const) : ("cobalt" as const),
       canvas: moods[idx],
       sfx: idx === narrations.length - 1 ? ("chime" as const) : ("pop" as const),
-      durationSec: 3.9,
+      durationSec: 5.2,
       narration,
       visual: {
         icon: icons[idx],
@@ -263,14 +257,14 @@ function makePlainEnglishShort(): ShortScript {
   });
 }
 
-test("ShortScriptSchema accepts all 8 scene types, canvas/sfx/accents, and enforces 100-char youtubeTitle max", () => {
+test("ShortScriptSchema accepts all 8 scene types, bitcoin icon, canvas/sfx/accents, and enforces 100-char youtubeTitle max", () => {
   const short = makeValidShort();
   const parsed = ShortScriptSchema.parse(short);
   assert.equal(parsed.id, short.id);
   assert.equal(parsed.scenes.length, 7);
   assert.equal(parsed.locale, "en");
 
-  // Validate new punch-beat scene, canvas moods, sfx cues, and orange/cobalt accents
+  // Validate new punch-beat scene with bitcoin icon, canvas moods, sfx cues, and orange/cobalt accents
   const withPunchBeat = makeValidShort();
   withPunchBeat.scenes.push({
     id: "s8-punch",
@@ -278,14 +272,14 @@ test("ShortScriptSchema accepts all 8 scene types, canvas/sfx/accents, and enfor
     accent: "orange",
     canvas: "pop",
     sfx: "pop",
-    durationSec: 3.4,
-    narration: "Here is the one rule nobody explains.",
+    durationSec: 4.8,
+    narration: "Here is the one fixed rule nobody explains.",
     visual: {
-      icon: "flame",
+      icon: "bitcoin",
       kicker: "PLAIN MONEY",
-      headline: "One Rule Changes Everything",
-      highlightWord: "Rule",
-      subtext: "Built into open code.",
+      headline: "21 Million Forever",
+      highlightWord: "21 Million",
+      subtext: "Built into open math.",
     },
   });
   withPunchBeat.scenes[0] = {
@@ -307,6 +301,9 @@ test("ShortScriptSchema accepts all 8 scene types, canvas/sfx/accents, and enfor
   assert.equal(parsedEight.scenes[7]?.type, "punch-beat");
   assert.equal(parsedEight.scenes[7]?.canvas, "pop");
   assert.equal(parsedEight.scenes[7]?.sfx, "pop");
+  if (parsedEight.scenes[7]?.type === "punch-beat") {
+    assert.equal(parsedEight.scenes[7].visual.icon, "bitcoin");
+  }
 
   const overlongTitle = makeValidShort();
   overlongTitle.social.youtubeTitle = "A".repeat(101);
@@ -381,9 +378,9 @@ test("ShortScriptSchema accepts all 4 diagram-flow modes", () => {
 });
 
 test("TimingManifestSchema validates safe relative audioFile paths and computes zero-overlap transition total frames", () => {
-  assert.equal(BREATH_PAD_SEC, 0.1);
-  assert.equal(SCENE_TRANSITION_FRAMES, 7);
-  assert.equal(DEFAULT_WPM, 178);
+  assert.equal(BREATH_PAD_SEC, 0.22);
+  assert.equal(SCENE_TRANSITION_FRAMES, 13);
+  assert.equal(DEFAULT_WPM, 170);
   assert.equal(getSceneAudioOffsetFrames(0), 0);
   assert.equal(getSceneAudioOffsetFrames(1), SCENE_TRANSITION_FRAMES);
 
@@ -404,7 +401,7 @@ test("TimingManifestSchema validates safe relative audioFile paths and computes 
 
   assert.equal(manifest.fps, 30);
 
-  // Each scene idx > 0 reserves SCENE_TRANSITION_FRAMES so voices never collide on 7-frame cuts;
+  // Each scene idx > 0 reserves SCENE_TRANSITION_FRAMES so voices never collide on 13-frame cuts;
   // total duration equals the exact sum of spoken scene frames.
   const spokenSum = short.scenes.reduce(
     (sum, scene) => sum + getSceneSpokenFrames(scene, manifest, 30),
@@ -416,6 +413,7 @@ test("TimingManifestSchema validates safe relative audioFile paths and computes 
   );
   const expectedOverlap = (short.scenes.length - 1) * SCENE_TRANSITION_FRAMES;
   assert.equal(spokenSum, 1320);
+  assert.equal(expectedOverlap, 78);
   assert.equal(sequenceSum, 1320 + expectedOverlap);
   assert.equal(getTotalDurationFrames(short, manifest, 30), 1320);
 
@@ -434,15 +432,15 @@ test("TimingManifestSchema validates safe relative audioFile paths and computes 
     );
   }
 
-  // Verify the same invariant scales cleanly for a 10-scene short
-  const tenSceneShort = makePlainEnglishShort();
-  const tenSpokenSum = tenSceneShort.scenes.reduce(
+  // Verify the same invariant scales cleanly for an 8-scene smooth-flow short
+  const eightSceneShort = makePlainEnglishShort();
+  const eightSpokenSum = eightSceneShort.scenes.reduce(
     (sum, scene) => sum + getSceneSpokenFrames(scene, null, 30),
     0
   );
-  const tenSpans = getSceneTimelineSpans(tenSceneShort, null, 30);
-  assert.equal(getTotalDurationFrames(tenSceneShort, null, 30), tenSpokenSum);
-  assert.equal(tenSpans[tenSpans.length - 1]?.endFrame, tenSpokenSum);
+  const eightSpans = getSceneTimelineSpans(eightSceneShort, null, 30);
+  assert.equal(getTotalDurationFrames(eightSceneShort, null, 30), eightSpokenSum);
+  assert.equal(eightSpans[eightSpans.length - 1]?.endFrame, eightSpokenSum);
 
   // Reject unsafe audioFile paths
   const badPaths = [
@@ -497,21 +495,45 @@ test("chunkWordTimings preserves all words in compact caption chunks", () => {
   assert.equal(reconstructed, narration);
 });
 
-test("lintShortForRetention catches jargon, slow scenes, and long sentences while passing clean plain-English scripts", () => {
+test("lintShortForRetention enforces smooth-flow thresholds and catches jargon, slow scenes, and long sentences", () => {
   const cleanShort = makePlainEnglishShort();
   const cleanLint = lintShortForRetention(cleanShort);
   assert.deepEqual(cleanLint.warnings, []);
   assert.ok(
-    cleanLint.estimatedDurationSec >= 30 && cleanLint.estimatedDurationSec <= 52
+    cleanLint.estimatedDurationSec >= 34 && cleanLint.estimatedDurationSec <= 56
   );
 
-  // Build a script that violates jargon, scene-count, scene-duration, and sentence-length
+  // Verify 7 scenes, <= 7.2s duration, and an 18-word conversational sentence pass cleanly
+  const sevenSceneSmooth = makePlainEnglishShort();
+  sevenSceneSmooth.scenes = sevenSceneSmooth.scenes.slice(0, 7);
+  sevenSceneSmooth.scenes[0] = {
+    id: "beat-1",
+    type: "punch-beat",
+    accent: "orange",
+    canvas: "pop",
+    sfx: "pop",
+    durationSec: 6.8,
+    narration:
+      "Ever notice how the exact same weekly trip to your neighborhood grocery store costs much more every year?",
+    visual: {
+      icon: "flame",
+      kicker: "PLAIN MONEY",
+      headline: "Why Carts Cost More",
+      highlightWord: "Cost",
+      subtext: "A familiar everyday check.",
+    },
+  };
+  const sevenLint = lintShortForRetention(sevenSceneSmooth);
+  assert.deepEqual(sevenLint.warnings, []);
+
+  // Build a script that violates jargon, scene-count (< 7), scene-duration (> 7.2s), and sentence-length (> 18 words)
   const jargonyShort = makeValidShort();
+  jargonyShort.scenes = jargonyShort.scenes.slice(0, 6);
   jargonyShort.scenes[0] = {
     id: "s1-hook",
     type: "title-card",
     accent: "gold",
-    durationSec: 6.5,
+    durationSec: 7.8,
     narration:
       "When national GDP rises alongside fiat debasement and quiet purchasing power dilution, ordinary people rarely notice how fast their savings disappear every year.",
     visual: {
@@ -524,11 +546,11 @@ test("lintShortForRetention catches jargon, slow scenes, and long sentences whil
   const lint = lintShortForRetention(jargonyShort);
   const codes = new Set(lint.warnings.map((w) => w.code));
   assert.ok(codes.has("jargon"), "Expected jargon warnings");
-  assert.ok(codes.has("scene-count"), "Expected scene-count warning (< 8 scenes)");
-  assert.ok(codes.has("scene-duration"), "Expected scene-duration warning (> 5.0s)");
+  assert.ok(codes.has("scene-count"), "Expected scene-count warning (< 7 scenes)");
+  assert.ok(codes.has("scene-duration"), "Expected scene-duration warning (> 7.2s)");
   assert.ok(
     codes.has("sentence-length"),
-    "Expected sentence-length warning (> 16 words)"
+    "Expected sentence-length warning (> 18 words)"
   );
 
   const jargonMessages = lint.warnings
@@ -737,8 +759,8 @@ test("voice, provider, and rate validators reject invalid inputs", () => {
   assert.equal(parseRequestedProvider("MACOS-SAY"), "macos-say");
   assert.throws(() => parseRequestedProvider("bogus"), /Invalid provider/);
 
-  assert.equal(DEFAULT_SPEECH_RATE_WPM, 182);
-  assert.equal(parseRateWpm("182", "DEFAULT_SPEECH_RATE"), 182);
+  assert.equal(DEFAULT_SPEECH_RATE_WPM, 170);
+  assert.equal(parseRateWpm("170", "DEFAULT_SPEECH_RATE"), 170);
   assert.throws(() => parseRateWpm("abc", "MACOS_RATE"), /Invalid MACOS_RATE/);
   assert.throws(() => parseRateWpm(500, "--rate"), /Invalid --rate/);
 });
@@ -784,9 +806,11 @@ test("edge-tts multilingual voice defaults, rateWpmToEdgeDelta, pitch formatting
 
   assert.equal(rateWpmToEdgeDelta(165), "+0%");
   assert.equal(rateWpmToEdgeDelta(150), "-9%");
+  assert.equal(rateWpmToEdgeDelta(170), "+3%");
+  assert.equal(rateWpmToEdgeDelta(170, 1), "+4%");
+  assert.equal(rateWpmToEdgeDelta(170, -3), "+0%");
+  assert.equal(rateWpmToEdgeDelta(170, -1), "+2%");
   assert.equal(rateWpmToEdgeDelta(182), "+10%");
-  assert.equal(rateWpmToEdgeDelta(182, 2), "+12%");
-  assert.equal(rateWpmToEdgeDelta(182, -4), "+6%");
   assert.equal(rateWpmToEdgeDelta(80), "-30%");
   assert.equal(rateWpmToEdgeDelta(300), "+40%");
 
@@ -860,10 +884,10 @@ test("buildLocalizedTemplate and enforceLocalizationInvariants lock structural f
     accent: "orange",
     canvas: "pop",
     sfx: "pop",
-    durationSec: 3.6,
+    durationSec: 4.5,
     narration: "One rule never moves.",
     visual: {
-      icon: "lock",
+      icon: "bitcoin",
       kicker: "PLAIN MONEY",
       headline: "Fixed Rules",
       highlightWord: "Fixed",
@@ -911,6 +935,6 @@ test("buildLocalizedTemplate and enforceLocalizationInvariants lock structural f
   assert.equal(lockedPunch.canvas, "pop");
   assert.equal(lockedPunch.sfx, "pop");
   if (lockedPunch.type === "punch-beat") {
-    assert.equal(lockedPunch.visual.icon, "lock");
+    assert.equal(lockedPunch.visual.icon, "bitcoin");
   }
 });

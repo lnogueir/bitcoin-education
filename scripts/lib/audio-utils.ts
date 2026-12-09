@@ -10,7 +10,7 @@ const THIS_DIR = path.dirname(fileURLToPath(import.meta.url));
 const EDGE_TTS_SYNTH_SCRIPT = path.join(THIS_DIR, "edge_tts_synth.py");
 
 export const BROADCAST_MASTERING_FILTERCHAIN =
-  "highpass=f=80,silenceremove=start_periods=1:start_duration=0.005:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_duration=0.04:start_threshold=-42dB,areverse,acompressor=threshold=-18dB:ratio=3:attack=5:release=60,loudnorm=I=-16:TP=-1.5:LRA=9";
+  "highpass=f=80,silenceremove=start_periods=1:start_duration=0.004:start_threshold=-46dB,areverse,silenceremove=start_periods=1:start_duration=0.004:start_threshold=-46dB,areverse,acompressor=threshold=-18dB:ratio=3:attack=5:release=60,loudnorm=I=-16:TP=-1.5:LRA=9";
 
 export interface InstalledVoice {
   name: string;
@@ -162,7 +162,7 @@ export function synthesizeMacOsWav(params: {
 /**
  * Converts a target speaking rate (WPM) relative to 165 WPM into the signed
  * percentage format expected by `edge-tts --rate`, clamped to `-30%..+40%`.
- * At the default Shorts rate of 182 WPM this yields `+10%`.
+ * At the default conversational Shorts rate of 170 WPM this yields `+3%`.
  */
 export function rateWpmToEdgeDelta(
   rateWpm: number,
@@ -338,7 +338,7 @@ export function synthesizeEdgeTts(
   text: string,
   outMp3Path: string,
   voice: string,
-  rateWpm = 182,
+  rateWpm = 170,
   options: EdgeTtsSynthesisOptions = {}
 ): EdgeTtsSynthesisResult {
   const safeVoice = assertValidVoiceName(voice);
@@ -485,7 +485,7 @@ function detectLeadingSilenceSec(audioPath: string): number {
       "-i",
       audioPath,
       "-af",
-      "silencedetect=noise=-42dB:d=0.02",
+      "silencedetect=noise=-46dB:d=0.02",
       "-f",
       "null",
       "-",

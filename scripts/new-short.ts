@@ -33,13 +33,13 @@ function buildStarterShort(params: {
   const { episode, id, title, bridge, locale, sourceLines } = params;
   const hookLine =
     sourceLines[0] ??
-    "Ever wonder why your paycheck buys less every single year?";
+    "Ever wonder why your grocery bill climbs even when you buy the exact same food?";
   const bodyLine =
     sourceLines[1] ??
-    "Prices are not rising by accident. The money itself is shrinking.";
+    "Prices are not rising on their own. The money in your pocket is quietly shrinking every year.";
   const insightLine =
     sourceLines[2] ??
-    "Thousands of computers check the math every ten minutes in plain sight.";
+    "Thousands of everyday computers check that rule every ten minutes right out in the open.";
 
   const rawYoutubeTitle = `${title} | Plain Money`;
   const youtubeTitle =
@@ -71,7 +71,7 @@ function buildStarterShort(params: {
         accent: "orange",
         canvas: "pop",
         sfx: "pop",
-        durationSec: 3.5,
+        durationSec: 4.5,
         narration: hookLine,
         visual: {
           icon: "flame",
@@ -87,7 +87,7 @@ function buildStarterShort(params: {
         accent: "cobalt",
         canvas: "light",
         sfx: "whoosh",
-        durationSec: 3.8,
+        durationSec: 5.2,
         narration: bodyLine,
         visual: {
           icon: "money",
@@ -103,9 +103,9 @@ function buildStarterShort(params: {
         accent: "gold",
         canvas: "deep",
         sfx: "pop",
-        durationSec: 4.2,
+        durationSec: 5.2,
         narration:
-          "Over the past few decades, trillions of brand-new dollars flooded the system.",
+          "Over the past few decades, trillions of brand-new dollars were added right into the system.",
         visual: {
           kicker: "NEW SUPPLY",
           value: "$21.2T",
@@ -126,9 +126,9 @@ function buildStarterShort(params: {
         accent: "crimson",
         canvas: "alert",
         sfx: "pop",
-        durationSec: 3.8,
+        durationSec: 5.0,
         narration:
-          "When extra money gets printed, your saved hours quietly lose value.",
+          "Every time extra bills get printed, the hours you worked to save slowly buy less.",
         visual: {
           icon: "clock",
           kicker: "THE REAL COST",
@@ -143,9 +143,9 @@ function buildStarterShort(params: {
         accent: "crimson",
         canvas: "light",
         sfx: "tick",
-        durationSec: 4.5,
+        durationSec: 5.4,
         narration:
-          "Paper bills have no limit. Bitcoin has one hard rule nobody can break.",
+          "Paper money has no upper limit at all. Bitcoin runs on one fixed rule nobody can break.",
         visual: {
           heading: "TWO MONEY RULES",
           left: {
@@ -171,20 +171,20 @@ function buildStarterShort(params: {
         },
       },
       {
-        id: "cap-proof",
+        id: "bitcoin-payoff",
         type: "punch-beat",
-        accent: "gold",
+        accent: "orange",
         canvas: "deep",
         sfx: "pop",
-        durationSec: 3.8,
+        durationSec: 5.2,
         narration:
-          "Only twenty-one million bitcoin will ever exist. Not a single coin more.",
+          "Only twenty-one million bitcoin will ever exist, locked into open math from the very first day.",
         visual: {
-          icon: "lock",
-          kicker: "LOCKED MATH",
+          icon: "bitcoin",
+          kicker: "FIXED SUPPLY",
           headline: "21 Million Forever",
           highlightWord: "21 Million",
-          subtext: "Built into open code from day one.",
+          subtext: "Open math no bank or politician can change.",
         },
       },
       {
@@ -193,7 +193,7 @@ function buildStarterShort(params: {
         accent: "cobalt",
         canvas: "light",
         sfx: "tick",
-        durationSec: 4.2,
+        durationSec: 5.0,
         narration: insightLine,
         visual: {
           heading: "OPEN CHECKS",
@@ -202,51 +202,17 @@ function buildStarterShort(params: {
         },
       },
       {
-        id: "no-shortcut",
-        type: "punch-beat",
-        accent: "emerald",
-        canvas: "deep",
-        sfx: "whoosh",
-        durationSec: 3.8,
-        narration:
-          "No bank, boss, or politician can print an extra batch overnight.",
-        visual: {
-          icon: "shield",
-          kicker: "FAIR RULES",
-          headline: "Same Rules For Everyone",
-          highlightWord: "Everyone",
-          subtext: "Verify it yourself from any laptop.",
-        },
-      },
-      {
-        id: "takeaway",
-        type: "punch-beat",
-        accent: "orange",
-        canvas: "pop",
-        sfx: "pop",
-        durationSec: 3.6,
-        narration:
-          "Your savings represent your time. You deserve rules that never move.",
-        visual: {
-          icon: "bolt",
-          kicker: "BOTTOM LINE",
-          headline: "Guard Your Time",
-          highlightWord: "Time",
-          subtext: "Understand the rules before playing the game.",
-        },
-      },
-      {
         id: "closing-cta",
         type: "call-to-action",
         accent: "emerald",
         canvas: "deep",
         sfx: "chime",
-        durationSec: 3.8,
+        durationSec: 4.8,
         narration:
-          "Next up, see what happens when banks hit the print button.",
+          "Your savings are your stored time. Follow Plain Money to see what happens when banks hit print.",
         visual: {
           headline: "Follow Plain Money",
-          subline: "Clear money truths in under 45 seconds.",
+          subline: "Clear money truths in under a minute.",
           thesisTag: "PLAIN MONEY",
         },
       },

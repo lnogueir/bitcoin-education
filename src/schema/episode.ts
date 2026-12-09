@@ -147,6 +147,7 @@ export const PunchBeatIconSchema = z.enum([
   "shield",
   "clock",
   "globe",
+  "bitcoin",
 ]);
 
 export const PunchBeatVisualSchema = z.object({

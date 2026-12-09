@@ -39,7 +39,7 @@ import {
 } from "./lib/audio-utils";
 import { syncShortsRegistry } from "./sync-registry";
 
-export const DEFAULT_SPEECH_RATE_WPM = 182;
+export const DEFAULT_SPEECH_RATE_WPM = 170;
 
 export type RequestedProvider =
   | "auto"
@@ -110,55 +110,55 @@ interface SceneProsodyProfile {
 }
 
 const BASE_OPENAI_INSTRUCTIONS =
-  "Speak like a sharp, warm, energetic YouTube explainer host talking to a curious friend. Crisp articulation, lively natural emphasis on key words, brisk conversational pacing, never monotone or robotic.";
+  "Speak like a sharp, warm, friendly YouTube explainer host talking to a curious friend. Use a warm, natural, unhurried conversational rhythm — smooth phrasing between connected thoughts, lively natural emphasis on key words, crisp articulation, never choppy, monotone, or rushed.";
 
 function getSceneProsody(sceneType: Scene["type"]): SceneProsodyProfile {
   switch (sceneType) {
     case "punch-beat":
     case "title-card":
       return {
-        edgeExtraRatePct: 2,
+        edgeExtraRatePct: 1,
         edgePitchHz: 1,
         openAiDirection:
-          "Deliver this line with bright curiosity, clean punch, and immediate forward pull.",
-        elevenStability: 0.42,
-        elevenStyle: 0.42,
+          "Deliver this beat with warm curiosity and clear forward flow without rushing.",
+        elevenStability: 0.45,
+        elevenStyle: 0.36,
       };
     case "quote-moment":
       return {
-        edgeExtraRatePct: -4,
+        edgeExtraRatePct: -3,
         edgePitchHz: 0,
         openAiDirection:
-          "Ease the tempo slightly with thoughtful warmth and quiet emphasis on the key idea.",
+          "Ease the tempo slightly with thoughtful warmth and steady weight on the key idea.",
         elevenStability: 0.62,
         elevenStyle: 0.25,
       };
     case "stat-reveal":
       return {
-        edgeExtraRatePct: 1,
-        edgePitchHz: 1,
-        openAiDirection:
-          "Land the numbers cleanly with crisp clarity and subtle amazement.",
-        elevenStability: 0.48,
-        elevenStyle: 0.38,
-      };
-    case "call-to-action":
-      return {
         edgeExtraRatePct: 0,
         edgePitchHz: 0,
         openAiDirection:
-          "Close with warm conversational energy and an intriguing hook into the next episode.",
-        elevenStability: 0.48,
-        elevenStyle: 0.36,
+          "Land the numbers cleanly with calm clarity and natural emphasis.",
+        elevenStability: 0.5,
+        elevenStyle: 0.34,
+      };
+    case "call-to-action":
+      return {
+        edgeExtraRatePct: -1,
+        edgePitchHz: 0,
+        openAiDirection:
+          "Close with warm, relaxed conversational energy and an inviting bridge into the next episode.",
+        elevenStability: 0.52,
+        elevenStyle: 0.32,
       };
     default:
       return {
         edgeExtraRatePct: 0,
         edgePitchHz: 0,
         openAiDirection:
-          "Keep the explanation crisp, conversational, and visually engaging.",
-        elevenStability: 0.5,
-        elevenStyle: 0.32,
+          "Keep the explanation smooth, conversational, and naturally connected.",
+        elevenStability: 0.52,
+        elevenStyle: 0.3,
       };
   }
 }

@@ -4,7 +4,7 @@
   "locale": "en",
   "series": "PLAIN MONEY",
   "title": "A Peaceful Exit for Half the World",
-  "hook": "You tap a card and don't think twice. For half the world, money isn't that safe.",
+  "hook": "You tap a card and forget it. For half the planet, banking isn't safe.",
   "bridge": "human-rights",
   "cta": {
     "headline": "Money Is a Human Right",
@@ -12,126 +12,64 @@
   },
   "social": {
     "youtubeTitle": "4 Billion People Can't Trust Their Banks. Here's Their Exit.",
-    "description": "More than four billion people live under unchecked governments where bank accounts freeze overnight and local cash collapses. Plain Money explores why open money matters far beyond investing.",
+    "description": "Over four billion people live under unchecked governments where bank accounts freeze overnight and local cash collapses. Plain Money explores why Bitcoin is a peaceful exit far beyond investing.",
     "hashtags": ["#PlainMoney", "#HumanRights", "#Money", "#Bitcoin", "#Freedom"]
   },
   "scenes": [
     {
       "id": "hook",
       "type": "punch-beat",
-      "narration": "You tap a card and don't think twice.",
-      "durationSec": 2.8,
-      "canvas": "light",
-      "accent": "cobalt",
+      "narration": "You tap a card and forget it. For half the planet, banking isn't safe.",
+      "durationSec": 5.0,
+      "canvas": "deep",
+      "accent": "gold",
       "sfx": "pop",
       "visual": {
         "icon": "money",
-        "kicker": "IN STABLE COUNTRIES",
+        "kicker": "TWO DIFFERENT WORLDS",
         "headline": "Tap. Pay. Forget.",
         "highlightWord": "Forget.",
-        "subtext": "Banking feels totally invisible"
-      }
-    },
-    {
-      "id": "other-half",
-      "type": "punch-beat",
-      "narration": "For half the world, money isn't that safe.",
-      "durationSec": 2.8,
-      "canvas": "alert",
-      "accent": "ivory",
-      "sfx": "tick",
-      "visual": {
-        "icon": "globe",
-        "kicker": "EVERYWHERE ELSE",
-        "headline": "Half the World Isn't Safe",
-        "highlightWord": "Half",
-        "subtext": "Savings can disappear fast"
+        "subtext": "Half the world can't trust their bank"
       }
     },
     {
       "id": "global-reality",
       "type": "stat-reveal",
-      "narration": "Over four billion people live under strict, unchecked local governments.",
-      "durationSec": 3.5,
-      "canvas": "deep",
-      "accent": "crimson",
+      "narration": "Over four billion people live under unchecked governments. Runaway prices can wipe out life savings in months.",
+      "durationSec": 6.1,
+      "canvas": "alert",
+      "accent": "ivory",
       "sfx": "pop",
       "visual": {
         "kicker": "GLOBAL REALITY",
         "value": "4B+",
         "unit": "PEOPLE",
-        "label": "Live under unchecked governments",
-        "sublabel": "Where bank accounts freeze overnight"
-      }
-    },
-    {
-      "id": "wiped-savings",
-      "type": "punch-beat",
-      "narration": "In dozens of nations, runaway prices wipe out life savings.",
-      "durationSec": 3.5,
-      "canvas": "alert",
-      "accent": "gold",
-      "sfx": "tick",
-      "visual": {
-        "icon": "flame",
-        "kicker": "BROKEN CASH",
-        "headline": "Life Savings Wiped Out",
-        "highlightWord": "Wiped",
-        "subtext": "Years of work gone in months"
+        "label": "Live under unchecked local governments",
+        "sublabel": "Where savings crash and banks freeze"
       }
     },
     {
       "id": "frozen-accounts",
       "type": "punch-beat",
-      "narration": "Speak up, and a bank can freeze your account overnight.",
-      "durationSec": 3.5,
+      "narration": "Speak out, and banks freeze your account overnight. Try fleeing a crisis, and borders block cash.",
+      "durationSec": 5.8,
       "canvas": "light",
       "accent": "crimson",
-      "sfx": "pop",
+      "sfx": "tick",
       "visual": {
         "icon": "lock",
         "kicker": "INSTANT SHUTOFF",
-        "headline": "Accounts Frozen Overnight",
+        "headline": "Frozen Overnight",
         "highlightWord": "Frozen",
-        "subtext": "Reporters and families locked out"
-      }
-    },
-    {
-      "id": "border-trap",
-      "type": "title-card",
-      "narration": "Try leaving a crisis, and borders block your cash.",
-      "durationSec": 3.1,
-      "canvas": "deep",
-      "accent": "gold",
-      "sfx": "whoosh",
-      "visual": {
-        "kicker": "TRAPPED AT HOME",
-        "headline": "Borders Block Your Cash",
-        "subtitle": "When rulers own the banks, you can't leave"
-      }
-    },
-    {
-      "id": "human-right",
-      "type": "punch-beat",
-      "narration": "The UN calls owning your own property a basic human right.",
-      "durationSec": 3.8,
-      "canvas": "pop",
-      "accent": "ivory",
-      "sfx": "chime",
-      "visual": {
-        "icon": "shield",
-        "kicker": "UN ARTICLE 17 · 1948",
-        "headline": "Your Property Is a Right",
-        "highlightWord": "Right",
-        "subtext": "No ruler should take it unfairly"
+        "subtext": "Reporters and families locked out fast"
       }
     },
     {
       "id": "control-vs-freedom",
       "type": "split-compare",
-      "narration": "When money isn't tied to politics, that power shifts back.",
-      "durationSec": 3.5,
-      "canvas": "light",
+      "narration": "The UN calls owning your property a human right. Open money makes that right real again.",
+      "durationSec": 5.8,
+      "canvas": "deep",
       "accent": "emerald",
       "sfx": "whoosh",
       "visual": {
@@ -161,10 +99,10 @@
     {
       "id": "neutral-network",
       "type": "diagram-flow",
-      "narration": "A nurse in Lagos gets the same rules as Swiss bankers.",
-      "durationSec": 3.8,
-      "canvas": "deep",
-      "accent": "emerald",
+      "narration": "A nurse in Lagos gets the exact same open rules as a Swiss banker.",
+      "durationSec": 5.0,
+      "canvas": "light",
+      "accent": "cobalt",
       "sfx": "whoosh",
       "visual": {
         "heading": "Equal Rules Everywhere",
@@ -174,31 +112,31 @@
       }
     },
     {
-      "id": "peaceful-exit",
+      "id": "bitcoin-exit",
       "type": "punch-beat",
-      "narration": "Bitcoin isn't a violent fight. It's a peaceful exit.",
-      "durationSec": 3.1,
+      "narration": "Bitcoin isn't a violent fight. It is a peaceful exit, giving anyone on Earth real freedom.",
+      "durationSec": 5.8,
       "canvas": "pop",
       "accent": "ivory",
       "sfx": "pop",
       "visual": {
-        "icon": "globe",
-        "kicker": "QUIET PROTECTION",
+        "icon": "bitcoin",
+        "kicker": "FREEDOM TECHNOLOGY",
         "headline": "A Peaceful Exit",
         "highlightWord": "Peaceful",
-        "subtext": "Freedom technology for everyday people"
+        "subtext": "Open savings no border can stop"
       }
     },
     {
       "id": "human-lens",
       "type": "punch-beat",
-      "narration": "You don't need crypto hype to care about human freedom.",
-      "durationSec": 3.5,
+      "narration": "You don't need crypto hype to care about human freedom. For billions, it's a lifeline.",
+      "durationSec": 5.4,
       "canvas": "light",
-      "accent": "cobalt",
+      "accent": "emerald",
       "sfx": "tick",
       "visual": {
-        "icon": "scale",
+        "icon": "globe",
         "kicker": "BEYOND INVESTING",
         "headline": "Freedom, Not Hype",
         "highlightWord": "Freedom,",
@@ -208,8 +146,8 @@
     {
       "id": "cta",
       "type": "call-to-action",
-      "narration": "Next series: America's debt snowball, explained with 100 water bottles.",
-      "durationSec": 3.5,
+      "narration": "Next series: America's debt snowball, explained with 100 water bottles. Follow Plain Money.",
+      "durationSec": 4.7,
       "canvas": "deep",
       "accent": "gold",
       "sfx": "chime",

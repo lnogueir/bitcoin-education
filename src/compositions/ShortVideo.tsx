@@ -4,14 +4,13 @@ import {
   Audio,
   Sequence,
   interpolate,
-  spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
 import { TransitionSeries, springTiming } from "@remotion/transitions";
+import { fade } from "@remotion/transitions/fade";
 import { slide } from "@remotion/transitions/slide";
-import { wipe } from "@remotion/transitions/wipe";
 import type {
   Scene,
   ShortScript,
@@ -84,25 +83,17 @@ const SceneStageSlide: React.FC<{
   audioFile,
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
 
-  // Subtle living camera push-in (1.0 -> 1.045) + micro impact punch on entry (1.03 -> 1.0)
+  // Silky editorial camera push-in (1.0 -> 1.03) with no jumpy entry jolt
   const pushScale = interpolate(
     frame,
     [0, Math.max(1, durationFrames)],
-    [1.0, 1.045],
+    [1.0, 1.03],
     {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     }
   );
-  const entryPunch = spring({
-    frame,
-    fps,
-    config: { damping: 14, stiffness: 240, mass: 0.6 },
-  });
-  const impactScale = interpolate(entryPunch, [0, 1], [1.03, 1.0]);
-  const combinedScale = pushScale * impactScale;
 
   return (
     <AbsoluteFill>
@@ -112,7 +103,7 @@ const SceneStageSlide: React.FC<{
         sceneIndex={sceneIndex}
       />
 
-      {/* Voiceover + captions start at audioOffsetFrames so adjacent scenes NEVER collide on cuts */}
+      {/* Voiceover starts at audioOffsetFrames so adjacent scenes NEVER overlap on transitions */}
       {audioFile && (
         <Sequence
           from={audioOffsetFrames}
@@ -123,10 +114,10 @@ const SceneStageSlide: React.FC<{
         </Sequence>
       )}
 
-      {/* Living camera stage wrapper */}
+      {/* Smooth living camera stage wrapper */}
       <AbsoluteFill
         style={{
-          transform: `scale(${combinedScale})`,
+          transform: `scale(${pushScale})`,
           transformOrigin: "50% 45%",
         }}
       >
@@ -182,11 +173,12 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
     [spans]
   );
 
-  // Active scene theme for TopChrome (prefers newly entering scene during transition overlap)
-  let activeIdx = spans.length - 1;
+  // Active scene theme for TopChrome switches cleanly at the 50% transition midpoint
+  const midpointOffset = Math.floor(SCENE_TRANSITION_FRAMES / 2);
+  let activeIdx = 0;
   for (let i = 0; i < spans.length; i++) {
     const s = spans[i];
-    if (s && frame >= s.startFrame && frame < s.endFrame) {
+    if (s && frame >= s.startFrame + (i > 0 ? midpointOffset : 0)) {
       activeIdx = i;
     }
   }
@@ -202,7 +194,7 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
     []
   );
 
-  // Ambient bed volume: ducked to 0.09 during speech, 0.15 during transitions, smooth 30f fade-out
+  // Warm ambient bed: ducked to 0.09 during speech, gently swelling to 0.14 on transitions, 30f fade-out
   const bedVolume = (f: number): number => {
     const fadeOutStart = Math.max(0, totalFrames - 30);
     const fadeMultiplier =
@@ -220,18 +212,18 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
         f < s.startFrame + SCENE_TRANSITION_FRAMES + 4
     );
 
-    const baseVol = inTransition ? 0.15 : 0.09;
+    const baseVol = inTransition ? 0.14 : 0.09;
     return baseVol * fadeMultiplier;
   };
 
   return (
     <AbsoluteFill>
-      {/* Layer 2: Subtle ambient pulse music bed */}
+      {/* Layer 2: Warm ambient pulse music bed */}
       {musicEnabled && (
         <Audio src={staticFile(musicBedFile)} loop volume={bedVolume} />
       )}
 
-      {/* Layer 3: Tactile transition whoosh + beat SFX cues (clamped to totalFrames) */}
+      {/* Layer 3: Subtle transition air + gentle beat SFX cues (clamped to totalFrames) */}
       {sfxEnabled &&
         spans.map((span, idx) => {
           const beatCue = resolveSceneSfxCue(span.scene);
@@ -251,7 +243,7 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
                   durationInFrames={whooshDur}
                   name={`sfx-whoosh-${span.id}`}
                 >
-                  <Audio src={staticFile("audio-fx/whoosh.wav")} volume={0.18} />
+                  <Audio src={staticFile("audio-fx/whoosh.wav")} volume={0.11} />
                 </Sequence>
               )}
               {beatCue &&
@@ -264,7 +256,7 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
                   >
                     <Audio
                       src={staticFile(`audio-fx/${beatCue}.wav`)}
-                      volume={0.2}
+                      volume={0.16}
                     />
                   </Sequence>
                 )}
@@ -272,7 +264,7 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
           );
         })}
 
-      {/* Visual & Voiceover TransitionSeries */}
+      {/* Smooth TransitionSeries: alternating gentle fade() and smooth slide(from-right) */}
       <TransitionSeries>
         {spans.map((span, idx) => {
           const theme =
@@ -280,7 +272,7 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
             resolveCanvasTheme(span.scene.canvas, span.scene.accent, idx);
           const audioFile = timing?.scenes?.[span.scene.id]?.audioFile;
           const isLast = idx === spans.length - 1;
-          const transitionVariant = idx % 3;
+          const useFade = idx % 2 === 0;
 
           return (
             <React.Fragment key={span.id}>
@@ -300,21 +292,15 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
                 />
               </TransitionSeries.Sequence>
 
-              {!isLast && transitionVariant === 0 && (
+              {!isLast && useFade && (
+                <TransitionSeries.Transition
+                  presentation={fade()}
+                  timing={transitionTiming}
+                />
+              )}
+              {!isLast && !useFade && (
                 <TransitionSeries.Transition
                   presentation={slide({ direction: "from-right" })}
-                  timing={transitionTiming}
-                />
-              )}
-              {!isLast && transitionVariant === 1 && (
-                <TransitionSeries.Transition
-                  presentation={slide({ direction: "from-bottom" })}
-                  timing={transitionTiming}
-                />
-              )}
-              {!isLast && transitionVariant === 2 && (
-                <TransitionSeries.Transition
-                  presentation={wipe({ direction: "from-left" })}
                   timing={transitionTiming}
                 />
               )}

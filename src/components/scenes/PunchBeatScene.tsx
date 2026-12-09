@@ -5,6 +5,7 @@ import type {
   PunchBeatScene as PunchBeatSceneType,
 } from "../../schema/episode";
 import { FONTS, getLayoutMetrics, type CanvasTheme } from "../../lib/theme";
+import { BitcoinLogo } from "../BitcoinLogo";
 
 interface Props {
   scene: PunchBeatSceneType;
@@ -121,6 +122,8 @@ const PunchIconSvg: React.FC<{
           <path d="M10 32H54M14 21H50M14 43H50" />
         </svg>
       );
+    case "bitcoin":
+      return <BitcoinLogo size={size} variant="coin" glow />;
   }
 };
 
@@ -238,31 +241,73 @@ export const PunchBeatScene: React.FC<Props> = ({
         gap: layout.isPortrait ? 34 : 24,
       }}
     >
-      {/* Editorial Vector Emblem */}
-      {icon && (
+      {/* Editorial Vector Emblem (or prominent glowing Bitcoin coin for icon === "bitcoin") */}
+      {icon === "bitcoin" ? (
         <div
           style={{
+            position: "relative",
             opacity: iconSpring,
             transform: `translateY(${floatY}px) scale(${iconSpring * iconPulse})`,
-            width: layout.isPortrait ? 132 : 112,
-            height: layout.isPortrait ? 132 : 112,
-            borderRadius: 30,
-            backgroundColor: canvasTheme.cardBg,
-            border: `3px solid ${canvasTheme.cardBorder}`,
-            boxShadow: canvasTheme.cardShadow,
+            width: layout.isPortrait ? 168 : 144,
+            height: layout.isPortrait ? 168 : 144,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
           }}
         >
-          <PunchIconSvg
-            icon={icon}
-            stroke={canvasTheme.inkPrimary}
-            fill={iconCutoutFill}
-            accent={canvasTheme.accent}
-            size={layout.isPortrait ? 80 : 68}
+          <div
+            style={
+              canvasTheme.mood === "pop"
+                ? {
+                    position: "absolute",
+                    inset: 4,
+                    borderRadius: 999,
+                    backgroundColor: "#111318",
+                    border: "4px solid #FAF6EE",
+                    boxShadow: "0 14px 36px rgba(17, 19, 24, 0.35)",
+                  }
+                : {
+                    position: "absolute",
+                    inset: 0,
+                    borderRadius: 999,
+                    backgroundColor: "rgba(247, 147, 26, 0.16)",
+                    border: "3px solid rgba(247, 147, 26, 0.45)",
+                    transform: `scale(${interpolate(Math.sin(frame * 0.1), [-1, 1], [0.96, 1.08])})`,
+                  }
+            }
+          />
+          <BitcoinLogo
+            size={layout.isPortrait ? 132 : 112}
+            variant="coin"
+            glow={canvasTheme.mood !== "pop"}
           />
         </div>
+      ) : (
+        icon && (
+          <div
+            style={{
+              opacity: iconSpring,
+              transform: `translateY(${floatY}px) scale(${iconSpring * iconPulse})`,
+              width: layout.isPortrait ? 132 : 112,
+              height: layout.isPortrait ? 132 : 112,
+              borderRadius: 30,
+              backgroundColor: canvasTheme.cardBg,
+              border: `3px solid ${canvasTheme.cardBorder}`,
+              boxShadow: canvasTheme.cardShadow,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <PunchIconSvg
+              icon={icon}
+              stroke={canvasTheme.inkPrimary}
+              fill={iconCutoutFill}
+              accent={canvasTheme.accent}
+              size={layout.isPortrait ? 80 : 68}
+            />
+          </div>
+        )
       )}
 
       {/* Kicker Stamp */}

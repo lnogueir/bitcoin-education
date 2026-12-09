@@ -711,6 +711,8 @@ const AssetMatrix: React.FC<{
           config: { damping: 14, stiffness: 165 },
         });
         const y = startY + rIdx * rowH;
+        const isBitcoinRow =
+          Boolean(row.highlight) || row.name.toLowerCase().includes("bitcoin");
 
         return (
           <g key={`${row.name}-${rIdx}`} opacity={rowSpring}>
@@ -724,8 +726,37 @@ const AssetMatrix: React.FC<{
               stroke={row.highlight ? theme.inkPrimary : theme.cardBorder}
               strokeWidth={row.highlight ? 3 : 1.5}
             />
+            {isBitcoinRow && (
+              <g transform={`translate(44, ${y - 17}) scale(0.56)`}>
+                <circle
+                  cx="32"
+                  cy="32"
+                  r="30.5"
+                  fill={
+                    row.highlight && theme.mood === "pop"
+                      ? "#F7931A"
+                      : row.highlight
+                        ? "#111318"
+                        : "#F7931A"
+                  }
+                />
+                <g transform="rotate(14 32 32)">
+                  <path
+                    d="M 19.2 17.0 L 26.0 17.0 L 26.0 11.2 L 29.5 11.2 L 29.5 17.0 L 32.5 17.0 L 32.5 11.2 L 36.0 11.2 L 36.0 17.0 C 42.2 17.1 45.0 20.4 45.0 24.3 C 45.0 27.6 43.0 29.8 39.8 30.8 C 44.0 31.8 46.4 34.8 46.4 39.0 C 46.4 44.1 42.6 46.9 36.0 47.0 L 36.0 52.8 L 32.5 52.8 L 32.5 47.0 L 29.5 47.0 L 29.5 52.8 L 26.0 52.8 L 26.0 47.0 L 19.2 47.0 L 19.2 43.4 L 22.4 43.4 L 22.4 20.6 L 19.2 20.6 Z M 27.6 21.2 L 34.5 21.2 C 37.9 21.2 39.5 22.7 39.5 25.0 C 39.5 27.4 37.9 28.8 34.5 28.8 L 27.6 28.8 Z M 27.6 33.4 L 35.6 33.4 C 39.4 33.4 41.1 35.1 41.1 38.0 C 41.1 40.9 39.4 42.6 35.6 42.6 L 27.6 42.6 Z"
+                    fill={
+                      row.highlight && theme.mood === "pop"
+                        ? "#FFFFFF"
+                        : row.highlight
+                          ? "#FAF6EE"
+                          : "#FFFFFF"
+                    }
+                    fillRule="evenodd"
+                  />
+                </g>
+              </g>
+            )}
             <text
-              x={48}
+              x={isBitcoinRow ? 92 : 48}
               y={y + 9}
               fill={row.highlight ? theme.captionPillText : theme.inkPrimary}
               fontFamily={FONTS.display}
